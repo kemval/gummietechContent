@@ -2,10 +2,10 @@
   "post_type": "signal",
   "domain": "Security Roundup",
   "colorway": "bloom",
-  "hook": "A tooth‑mounted sensor can read your silent words — plus 4 more",
+  "hook": "A tooth sensor decodes 50 silent commands — plus 4 more",
   "items": [
     {
-      "claim": "Exposed Palo Alto firewalls are compromised using chained PHP2Shell and Fragnesia bugs",
+      "claim": "Attackers are chaining PHP2Shell and Fragnesia bugs against Palo Alto firewalls with internet-exposed management interfaces",
       "attribution": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-fragnesia-flaw-exploited-in-pan-os-attacks/",
       "cve": "CVE-2026-109618",
@@ -30,7 +30,7 @@
       "beat": "ai"
     },
     {
-      "claim": "A tiny tooth‑mounted sensor can recognize silently mouthed words using AI",
+      "claim": "A tooth‑mounted sensor recognizes 50 silently mouthed commands in tests with 15 people",
       "attribution": "Tech Xplore",
       "source_url": "https://techxplore.com/news/2026-11-gadget-straight-james-bond-tiny.html",
       "peer_reviewed": false,
@@ -60,17 +60,17 @@
     "#hardware",
     "#gummietech"
   ],
-  "alt_text": "Slide 1 says exposed Palo Alto firewalls are compromised using chained PHP2Shell and Fragnesia bugs; slide 2 says SYS010 malware adds a browser extension that steals Gmail and Outlook emails; slide 3 says Anthropic lets users turn Claude Artifacts into native Mac and Windows apps; slide 4 says a tiny tooth‑mounted sensor can recognize silently mouthed words using AI; slide 5 says Pin16 firmware lets e‑paper price tags display rotating images via Bluetooth.",
+  "alt_text": "Slide 1 says attackers are chaining PHP2Shell and Fragnesia bugs against Palo Alto firewalls with internet-exposed management interfaces; slide 2 says SYS010 malware adds a browser extension that steals Gmail and Outlook emails; slide 3 says Anthropic lets users turn Claude Artifacts into native Mac and Windows apps; slide 4 says a tooth‑mounted sensor recognizes 50 silently mouthed commands in tests with 15 people; slide 5 says Pin16 firmware lets e‑paper price tags display rotating images via Bluetooth.",
   "es": {
-    "domain": "seguridad",
-    "hook": "Un sensor montado en el diente puede leer tus palabras silenciosas — y 4 más",
+    "domain": "resumen de seguridad",
+    "hook": "Un sensor dental decodifica 50 comandos en silencio — y 4 más",
     "items": [
-      "Los firewalls de Palo Alto expuestos son comprometidos mediante vulnerabilidades encadenadas de PHP2Shell y Fragnesia",
-      "El malware SYS010 añade una extensión de navegador que roba correos de Gmail y Outlook",
-      "Anthropic permite a los usuarios convertir Claude Artifacts en aplicaciones nativas para Mac y Windows",
-      "Un sensor diminuto montado en el diente puede reconocer palabras pronunciadas en silencio usando IA",
-      "El firmware Pin16 permite que las etiquetas de precio de papel electrónico muestren imágenes rotativas vía Bluetooth"
+      "Ataques: Los atacantes están encadenando vulnerabilidades PHP2Shell y Fragnesia contra firewalls de Palo Alto con interfaces de gestión expuestas a Internet",
+      "Malware SYS010: El malware SYS010 añade una extensión de navegador que roba correos electrónicos de Gmail y Outlook",
+      "Anthropic: Anthropic permite a los usuarios convertir Claude Artifacts en aplicaciones nativas para Mac y Windows",
+      "Sensor dental: Un sensor montado en el diente reconoce 50 comandos pronunciados en silencio en pruebas con 15 personas",
+      "Firmware Pin16: El firmware Pin16 permite que las etiquetas de precio de papel electrónico muestren imágenes rotativas mediante Bluetooth"
     ],
-    "_en": "20594fe1eca10c2f"
+    "_en": "6d15a5fcc2645927"
   }
 }
