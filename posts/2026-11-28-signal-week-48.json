@@ -2,7 +2,7 @@
   "post_type": "signal",
   "domain": "Security Roundup",
   "colorway": "bloom",
-  "hook": "A tooth sensor decodes 50 silent commands — plus 4 more",
+  "hook": "A mouth sensor decodes 50 silent commands — plus 4 more",
   "items": [
     {
       "claim": "Attackers are chaining PHP2Shell and Fragnesia bugs against Palo Alto firewalls with internet-exposed management interfaces",
@@ -22,7 +22,7 @@
       "beat": "security"
     },
     {
-      "claim": "Anthropic lets users turn Claude Artifacts into native Mac and Windows apps",
+      "claim": "Anthropic lets users install Claude Artifacts as Mac and Windows apps, now in beta",
       "attribution": "The Decoder",
       "source_url": "https://the-decoder.com/anthropic-turns-claude-artifacts-into-standalone-desktop-apps-for-macos-and-windows/",
       "peer_reviewed": false,
@@ -30,7 +30,7 @@
       "beat": "ai"
     },
     {
-      "claim": "A tooth‑mounted sensor recognizes 50 silently mouthed commands in tests with 15 people",
+      "claim": "A cheek-side molar sensor recognizes 50 silently mouthed commands in tests with 15 people",
       "attribution": "Tech Xplore",
       "source_url": "https://techxplore.com/news/2026-11-gadget-straight-james-bond-tiny.html",
       "peer_reviewed": false,
@@ -46,12 +46,12 @@
       "beat": "software"
     }
   ],
-  "caption": "From firewalls under attack to a tooth‑sensor that hears you, this week shows how everyday tech can become a target or a tool. Anthropic’s new desktop‑app feature also blurs the line between chat and software. Which breakthrough would you try first, the silent‑speech sensor or the price‑tag picture frame?",
+  "caption": "From firewalls under attack to a mouth sensor that hears you, this week shows how everyday tech can become a target or a tool. Anthropic’s new desktop‑app feature also blurs the line between chat and software. Which breakthrough would you try first, the silent‑speech sensor or the price‑tag picture frame?",
   "keywords": [
     "Palo Alto exploit",
     "SYS010 malware",
     "Claude Artifacts",
-    "tooth sensor speech",
+    "silent speech sensor",
     "e‑paper price tag"
   ],
   "hashtags": [
@@ -60,17 +60,17 @@
     "#hardware",
     "#gummietech"
   ],
-  "alt_text": "Slide 1 says attackers are chaining PHP2Shell and Fragnesia bugs against Palo Alto firewalls with internet-exposed management interfaces; slide 2 says SYS010 malware adds a browser extension that steals Gmail and Outlook emails; slide 3 says Anthropic lets users turn Claude Artifacts into native Mac and Windows apps; slide 4 says a tooth‑mounted sensor recognizes 50 silently mouthed commands in tests with 15 people; slide 5 says Pin16 firmware lets e‑paper price tags display rotating images via Bluetooth.",
+  "alt_text": "Slide 1 says attackers are chaining PHP2Shell and Fragnesia bugs against Palo Alto firewalls with internet-exposed management interfaces; slide 2 says SYS010 malware adds a browser extension that steals Gmail and Outlook emails; slide 3 says Anthropic lets users install Claude Artifacts as Mac and Windows apps, now in beta; slide 4 says a cheek-side molar sensor recognizes 50 silently mouthed commands in tests with 15 people; slide 5 says Pin16 firmware lets e‑paper price tags display rotating images via Bluetooth.",
   "es": {
-    "domain": "resumen de seguridad",
-    "hook": "Un sensor dental decodifica 50 comandos en silencio — y 4 más",
+    "domain": "seguridad",
+    "hook": "Un sensor bucal decodifica 50 comandos silenciosos, y 4 más",
     "items": [
-      "Ataques: Los atacantes están encadenando vulnerabilidades PHP2Shell y Fragnesia contra firewalls de Palo Alto con interfaces de gestión expuestas a Internet",
-      "Malware SYS010: El malware SYS010 añade una extensión de navegador que roba correos electrónicos de Gmail y Outlook",
-      "Anthropic: Anthropic permite a los usuarios convertir Claude Artifacts en aplicaciones nativas para Mac y Windows",
-      "Sensor dental: Un sensor montado en el diente reconoce 50 comandos pronunciados en silencio en pruebas con 15 personas",
-      "Firmware Pin16: El firmware Pin16 permite que las etiquetas de precio de papel electrónico muestren imágenes rotativas mediante Bluetooth"
+      "Ataques: los atacantes están encadenando vulnerabilidades PHP2Shell y Fragnesia contra firewalls de Palo Alto con interfaces de gestión expuestas a Internet",
+      "Malware SYS010: el malware SYS010 añade una extensión de navegador que roba correos electrónicos de Gmail y Outlook",
+      "Claude Artifacts: Anthropic permite a los usuarios instalar Claude Artifacts como aplicaciones para Mac y Windows, ahora en versión beta",
+      "Sensor de molar: un sensor colocado en la zona de la molar lateral reconoce 50 comandos pronunciados en silencio en pruebas con 15 personas",
+      "Firmware Pin16: el firmware Pin16 permite que las etiquetas de papel electrónico para precios muestren imágenes rotativas mediante Bluetooth"
     ],
-    "_en": "6d15a5fcc2645927"
+    "_en": "cea61ce992e0e596"
   }
 }
