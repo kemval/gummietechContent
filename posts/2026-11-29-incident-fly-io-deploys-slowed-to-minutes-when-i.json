@@ -1,0 +1,49 @@
+{
+  "post_type": "incident",
+  "domain": "Cloud infrastructure",
+  "colorway": "bloom",
+  "hook": "Fly.io deploys slowed to minutes when image pulls overwhelmed its servers.",
+  "what_broke": "In Fly.io's IAD region, Machines that were created or updated took minutes to start, not seconds. Some deploys timed out.",
+  "timeline": [
+    "The day before: A cleanup reset all of these hosts' disks to the same level at the same moment.",
+    "Over about 12 hours: Hosts closed for disk pressure went from 46 to roughly 110, out of about 290.",
+    "Within about ten minutes: After the flyd restart, hosts closed for disk pressure dropped from about 110 to 1."
+  ],
+  "root_cause": "Image pulls saturated the registry's network. Separately, hosts filled their disks with images past 90%, where placement stops using them.",
+  "the_fix": "Fly.io enabled TCP offloading on all eight registry workers, temporarily raised its CPU overcommit limit, and restarted its orchestrator, flyd, to reclaim images.",
+  "the_catch": "The disk fix is only a restart. Fly.io says nothing stops those hosts filling again, and a faster registry makes them fill faster.",
+  "caption": "Two problems arrived together, and both came from a flood of image pulls. Have you ever waited on a deploy that crawled, or has yours always been quick?",
+  "keywords": [
+    "Fly.io",
+    "image pulls",
+    "deploys",
+    "disk space",
+    "post-mortem"
+  ],
+  "hashtags": [
+    "#incidentreport",
+    "#devops",
+    "#cloud",
+    "#infrastructure",
+    "#gummietech"
+  ],
+  "alt_text": "Incident report slides on Fly.io's slow deploys in its IAD region: what broke, a timeline, the root cause, the fix and the catch.",
+  "source_url": "https://fly.io/infra-log/slow-image-pulls-iad/",
+  "attribution": "Fly.io, “Slow image pulls and full root disks block deploys in IAD”, 27 Nov 2026",
+  "peer_reviewed": false,
+  "incident_report": true,
+  "es": {
+    "domain": "infraestructura en la nube",
+    "hook": "Los despliegues en Fly.io se ralentizaron hasta minutos cuando las descargas de imágenes saturaron sus servidores.",
+    "what_broke": "En la región IAD de Fly.io, las máquinas que se creaban o actualizaban tardaban varios minutos en iniciarse, no segundos. Algunos despliegues se agotaron.",
+    "timeline": [
+      "El día anterior: una limpieza reinició los discos de todos esos hosts al mismo nivel simultáneamente.",
+      "Durante aproximadamente 12 horas: los hosts que se cerraron por presión de disco pasaron de 46 a alrededor de 110, de un total de unos 290.",
+      "En unos diez minutos: después del reinicio de flyd, el número de hosts cerrados por presión de disco cayó de alrededor de 110 a 1."
+    ],
+    "root_cause": "Las descargas de imágenes saturaron la red del registro. Por otro lado, los hosts llenaron sus discos con imágenes por encima del 90 %, punto en el que el placement deja de utilizarlos.",
+    "the_fix": "Fly.io activó el offloading de TCP en los ocho trabajadores del registro, elevó temporalmente su límite de sobreasignación de CPU y reinició su orquestador, flyd, para recuperar imágenes.",
+    "the_catch": "La solución del disco es solo un reinicio. Fly.io dice que nada impide que esos hosts se vuelvan a llenar, y un registro más rápido los hará llenarse más rápidamente.",
+    "_en": "945828d6317b111a"
+  }
+}
