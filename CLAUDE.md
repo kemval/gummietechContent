@@ -302,6 +302,7 @@ copy them into a third place:
 --blush: #F9A8D4;   /* field, sparing */
 --sky:   #7FB2E5;   /* field */
 --amber: #F2B441;   /* field */
+--night: #121212;   /* the catch's field only (owner, 2026-11-29) */
 ```
 
 **Every carousel format and the reel are on design v2** (`slides.css`, 2026-09-28), **with v3's grid layer** (2026-09-30: hairline rules, a same-hue backdrop, outline ghosts, keyword callouts — see the note): Hubot
@@ -337,7 +338,7 @@ tech subject, so the grid varies by topic; `vary()` handles collisions:
 
 Invariants (`render.rhythm()` is them as code): `--ink` is the type on
 light slides; slide 2 is cream; the catch is the second-to-last
-slide and drops to `--ink`; first and last slides share a field; the middle
+slide and drops to `--night` (near-black, since 2026-11-29; it was `--ink`); first and last slides share a field; the middle
 alternates support and lead; every lead/support hue clears 4.5:1 against
 `--ink` (asserted in `tests/`); **no two consecutive posts share a field**
 (`render.vary()`, deterministic, comparing colour pairs, not names). `render.py --colorway <name>` overrides at
