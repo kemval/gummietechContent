@@ -45,5 +45,8 @@
     "the_catch": "El entrenamiento requiere Apple Silicon o una GPU de NVIDIA o AMD; sin una, Songe solo registra. Este es el README del creador, no un estudio.",
     "_en": "812cd37efb77a6e4"
   },
-  "published_at": "2026-11-26"
+  "published_at": "2026-11-26",
+  "metrics": {
+    "asked_at": "2026-11-29"
+  }
 }
