@@ -1,0 +1,24 @@
+{
+  "post_type": "guide",
+  "domain": "Privacy",
+  "colorway": "bloom",
+  "hook": "Stop every iPhone app from asking to track you, in four taps",
+  "what_it_does": "One iPhone setting refuses every app's request to track you across other companies' apps and websites, before the app can ask.",
+  "steps": [
+    "Open Settings and tap Privacy & Security.",
+    "Tap Tracking.",
+    "Turn off Allow Apps to Request to Track.",
+    "Check the apps listed below it: each one is now set to not track."
+  ],
+  "the_catch": "It stops the tracking identifier, not every kind of data collection. An app can still collect what you give it inside the app.",
+  "source_post": "era",
+  "steps_source": "https://support.apple.com/en-us/102420",
+  "caption": "One setting, four taps, and apps stop asking to follow you around. Have you turned it on already?",
+  "keywords": ["privacy", "iPhone", "tracking"],
+  "hashtags": ["#privacy", "#iphone", "#gummietech"],
+  "alt_text": "A seven-slide carousel showing how to turn off app tracking requests on an iPhone, step by step.",
+  "source_url": "https://support.apple.com/en-us/102420",
+  "attribution": "Apple Support",
+  "peer_reviewed": false,
+  "announcement": true
+}

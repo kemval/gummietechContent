@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 The weekly carousels Claude writes: Tuesday's glossary term, Thursday's
-Breakdown, and on Sunday, alternating by ISO week, "Can I run it?" or the
-Incident Report. What weekly.yml decides in code, around the one step a
-model does.
+Breakdown, and on Sunday, in turn by ISO week, "Can I run it?", the
+Incident Report or "Step by step". What weekly.yml decides in code, around
+the one step a model does.
 
     python src/weekly.py due <kind>             # exit 0 if this week still owes one
     python src/weekly.py brief <kind> [menu]           # the writer's instructions
@@ -12,7 +12,7 @@ model does.
 [menu] is a JSON file: the brief saves an incident's recent candidates
 there, and finish checks the pick and copies its credit from it.
 
-<kind> is a key of KINDS: glossary, breakdown, reference or incident.
+<kind> is a key of KINDS: glossary, breakdown, reference, incident or guide.
 
 Neither is drafted by draft.py's free-tier model. A definition and a
 mechanism are exactly where a model invents a confident one, and docs §4
@@ -27,7 +27,8 @@ model is decided here, before and after it writes:
     is a fresh published AI post, or Signal item, the writer picks from a
     list; an incident is a recent post-mortem the writer picks from a list
     code fetched from feeds/incidents.yaml, or else the next evergreen row
-    marked as one
+    marked as one; a guide's tool is a recent published post, or Signal
+    item, the writer picks from a list
   - a repeated term, a missing field, a mechanism of the wrong length
   - the credit. source_url, doi, attribution, peer_reviewed,
     announcement and news_report are copied
@@ -83,6 +84,13 @@ MAX_TIME_WORDS = 4
 # post rather than taking a Sunday of its own.
 BENCHMARK_LINES = (2, 3)
 
+# A guide's steps, one slide each: fewer is not a walkthrough, more is a
+# manual nobody finishes on a phone. Its menu reaches back GUIDE_DAYS, not
+# FRESH_DAYS: a useful free tool is still useful a month on, and a week's
+# posts are mostly news, not tools.
+GUIDE_STEPS = (3, 5)
+GUIDE_DAYS = 30
+
 
 class Kind(NamedTuple):
     """One weekly carousel Claude writes.
@@ -95,23 +103,27 @@ class Kind(NamedTuple):
     weekday: int            # date.weekday(): Monday is 0
 
 
+SUNDAY = ("reference", "incident", "guide")
+
 KINDS: dict[str, Kind] = {
     "glossary":  Kind("term", ("term", "sheet"), 1),      # Tuesday
     "breakdown": Kind("breakdown", ("breakdown",), 3),    # Thursday
-    # One Sunday, one post: either kind fills it. 2026-11-29: no candidate
+    # One Sunday, one post: any of its kinds fills it. 2026-11-29: no candidate
     # for the reference had downloadable weights, so weekly.yml wrote the
     # incident instead, and the reference's later firings must see Sunday
     # as filled rather than fail again.
-    "reference": Kind("reference", ("reference", "incident"), 6),  # even weeks
-    "incident":  Kind("incident", ("reference", "incident"), 6),   # odd weeks
+    "reference": Kind("reference", SUNDAY, 6),
+    "incident":  Kind("incident", SUNDAY, 6),
+    "guide":     Kind("guide", SUNDAY, 6),
 }
 
 
 def scheduled(day: date) -> str:
     """The kind written on this day, or "" for a day with none.
 
-    Two kinds share Sunday, and they take turns by ISO week, in KINDS order:
-    week 42 of 2026, the first Sunday with any, is a reference. The gate in
+    Three kinds share Sunday, and they take turns by ISO week, in KINDS
+    order: week 42 of 2026, the first Sunday with any, is a reference, and
+    week 48 is still one (42 and 48 are both 0 modulo 2 and 3). The gate in
     weekly.yml and watch.check_weekly() both ask here, so they agree about
     whose Sunday it is.
     """
@@ -275,6 +287,42 @@ def sources(today: date, directory: Path = POSTS_DIR) -> list[tuple[str, dict]]:
             elif post.get("post_type") == "run":
                 runs.append((path.stem, post))
     return fresh + runs
+
+
+def guide_sources(today: date,
+                  directory: Path = POSTS_DIR) -> list[tuple[str, dict]]:
+    """What this Sunday's "Step by step" may be built on, newest first.
+
+    Published Drops, run posts and Signal items from the last GUIDE_DAYS,
+    on any beat, whose source no guide covers yet (posts/rejected/ too, so
+    a tool turned down at the gate does not come back). Code cannot tell
+    from a record whether a story is about a free tool anyone can use, so
+    the writer chooses from this list and reads the maker's own page.
+    """
+    covered = {str(post.get("source_url", "")).strip().lower()
+               for post in every_post(directory)
+               if post.get("post_type") == "guide"} - {""}
+
+    def fits(record: dict, stem: str) -> bool:
+        try:
+            drafted = date.fromisoformat(stem[:10])
+        except ValueError:
+            return False
+        url = str(record.get("source_url", "")).strip().lower()
+        return (bool(url) and url not in covered
+                and 0 <= (today - drafted).days <= GUIDE_DAYS)
+
+    found = []
+    for path, post in reversed(posts(directory)):
+        if not post.get("published_at"):
+            continue
+        if post.get("post_type") == "signal":
+            found += [(item_ref(path.stem, n), item) for n, item
+                      in enumerate(post.get("items") or [], start=1)
+                      if isinstance(item, dict) and fits(item, path.stem)]
+        elif post.get("post_type") in ("drop", "run") and fits(post, path.stem):
+            found.append((path.stem, post))
+    return found
 
 
 def resolve(ref: str, directory: Path = POSTS_DIR) -> dict:
@@ -499,6 +547,16 @@ def brief(name: str, directory: Path = POSTS_DIR,
                                       rungs=len(LADDER), words=MAX_RUNG_WORDS,
                                       lo=BENCHMARK_LINES[0],
                                       hi=BENCHMARK_LINES[1])
+    if name == "guide":
+        found = guide_sources(today or date.today(), directory)
+        if not found:
+            raise SystemExit(f"No published post from the last {GUIDE_DAYS} "
+                             "days is left without a guide. Write this "
+                             "Sunday's by hand, or skip it.")
+        menu = [f"  - {ref}  —  {rec.get('hook') or rec.get('claim', '')}  "
+                f"({rec.get('source_url', '')})" for ref, rec in found]
+        return GUIDE_BRIEF.format(menu="\n".join(menu), lo=GUIDE_STEPS[0],
+                                  hi=GUIDE_STEPS[1])
     if name == "incident":
         recent = recent_incidents(today or date.today(), directory)
         if menu is not None:
@@ -734,6 +792,56 @@ keywords, hashtags, alt_text.
 Finish by printing source_pick, the hook and one line on the root cause.
 """.replace("{rules}", SHARED_RULES)
 
+GUIDE_BRIEF = """\
+Write this Sunday's "Step by step" for @gummietech, an Instagram account on
+technology. It shows one free, practical tool anyone can use (an app, a
+setting, an open-source utility) and how to start using it, one step per
+slide. The point is a post people save and then follow on their own phone
+or computer.
+
+Read first:
+  - src/formats.py, the "guide" entry
+  - docs/voice.md
+
+Published posts and Signal items you may build on (ref, then cover line or
+claim, then source), newest first:
+{{menu}}
+
+Then:
+  1. Pick the first one above that is about a tool a reader can use today
+     for free (a free tier that covers every step counts), without writing
+     code: privacy, security and everyday-use tools first. A cloud feature
+     behind a subscription, a product announced but not out yet, a library
+     for developers, or a story that only mentions a tool does not qualify.
+     If none of them qualifies, say so in your final message and write
+     nothing.
+  2. Find the maker's own instructions: its help page, its README or its
+     store listing, and read it in full. The steps come from there and
+     nowhere else; a step from memory or from coverage is the error the
+     fact-check blocks most. If you cannot read the maker's own
+     instructions, pick the next one rather than writing from coverage.
+  3. Write /tmp/weekly/draft.json with exactly these fields: post_type
+     ("guide"), domain, colorway, hook, what_it_does, steps, the_catch,
+     source_post (the ref above, exactly as written), steps_source,
+     caption, keywords, hashtags, alt_text.
+
+  - hook says what the reader gets, not the tool's name alone: "Stop apps
+    tracking you across iPhone apps in four taps".
+  - what_it_does is what the tool does for the reader, in the source's
+    own facts, and on which platforms.
+  - steps is a list of {{lo}} to {{hi}} strings, one slide each, in order.
+    Each starts with a capital and a verb ("Open Settings, then Privacy")
+    and names the buttons and menus as the maker's page names them.
+  - steps_source is the URL of the maker's page the steps come from.
+  - the_catch is a limit the source states: what it cannot do, what costs
+    money, which platforms it does not support. A caveat you infer is the
+    error the fact-check blocks most.
+  - caption ends in a one-word question, such as "Already using it?"
+
+{{rules}}
+Finish by printing the ref you built on, steps_source and the hook.
+""".replace("{{rules}}", SHARED_RULES).replace("{{", "{").replace("}}", "}")
+
 INCIDENT_FALLBACK = """\
 If none of them qualifies, tell evergreen row #{rank} of
      docs/evergreen_queue.md instead, "{title}", and set source_pick to
@@ -819,6 +927,8 @@ def problems(name: str, post: dict, directory: Path = POSTS_DIR,
                 elif what.strip()[:1].islower():
                     found.append(f"timeline[{n}]'s sentence starts with a "
                                  f"capital: {what.strip()[:30]!r}")
+    if name == "guide":
+        found.extend(guide_problems(post, directory, today))
     if name == "breakdown":
         steps = post.get("mechanism")
         if not (isinstance(steps, list) and 2 <= len(steps) <= 3
@@ -887,13 +997,39 @@ def reference_problems(post: dict, directory: Path,
     return found
 
 
+def guide_problems(post: dict, directory: Path,
+                   today: date | None = None) -> list[str]:
+    """Why a "Step by step" draft is not this Sunday's guide."""
+    found = []
+    ref = str(post.get("source_post", "")).strip()
+    if ref and ref not in {r for r, _ in guide_sources(today or date.today(),
+                                                       directory)}:
+        found.append(f"source_post {ref!r} is not one of the posts the brief "
+                     f"offered")
+    lo, hi = GUIDE_STEPS
+    steps = post.get("steps")
+    if not (isinstance(steps, list) and lo <= len(steps) <= hi
+            and all(isinstance(s, str) and s.strip() for s in steps)):
+        found.append(f"steps must be a list of {lo} to {hi} non-empty "
+                     f"strings — one slide each")
+    elif low := [n for n, s in enumerate(steps, start=1)
+                 if s.strip()[:1].islower()]:
+        found.append(f"each step starts with a capital: steps "
+                     f"{', '.join(map(str, low))}")
+    where = str(post.get("steps_source", "")).strip()
+    if where and not re.match(r"https?://\S+$", where):
+        found.append(f"steps_source must be the URL of the maker's page the "
+                     f"steps come from, not {where[:40]!r}")
+    return found
+
+
 def built_from(name: str, post: dict, directory: Path,
                menu: list[dict] | None = None) -> tuple[str, dict]:
     """The published post (or Signal item) whose credit this draft carries:
     its name, for the log, and its record."""
     if name == "glossary":
         stem = str(post["example_post"]).strip()
-    elif name == "reference":
+    elif name in ("reference", "guide"):
         ref = str(post["source_post"]).strip()
         return ref, resolve(ref, directory)
     elif name == "incident":
@@ -946,7 +1082,7 @@ def finish(name: str, draft: Path, today: date,
     post["hashtags"] = hashtags(post.get("hashtags"))
     words = post["term"] if name == "glossary" else post["hook"]
     prefix = {"glossary": "glossary-", "reference": "reference-",
-              "incident": "incident-"}.get(name, "")
+              "incident": "incident-", "guide": "guide-"}.get(name, "")
     filed = f"{today.isoformat()}-{prefix}{slug(words)}"[:STEM_LIMIT].rstrip("-")
     path = directory / f"{filed}.json"
     path.write_text(json.dumps(post, indent=2, ensure_ascii=False) + "\n")

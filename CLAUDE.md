@@ -77,8 +77,8 @@ Gemini or Groq free tiers — never point `ingest.py` or `score.py` at a paid AP
                      ingest.yml (feeds+scoring, 2h) · daily.yml (draft →
                      commit, Mon/Wed/Fri, Wed as `--run`; the Signal Sat) ·
                      weekly.yml (Claude writes Tue's term, Thu's
-                     Breakdown, Sun's "Can I run it?" or Incident
-                     Report by ISO week → commit) ·
+                     Breakdown, Sun's "Can I run it?", Incident
+                     Report or Step by step by ISO week → commit) ·
                      review.yml (fact-check · auto-fix ×2 · render
                      · proof · slide-proof · send — called, never scheduled) · recheck.yml (run
                      review.yml again on a held post) · fix.yml (apply the
@@ -142,6 +142,7 @@ templates/
   breakdown.html     8–10 slides; signal.html — the weekly roundup
   sheet.html         the cheat sheet, and Sunday's reference with its catch
   incident.html      Sunday's Incident Report, 8–9 slides
+  guide.html         Sunday's Step by step, 7–9 slides
   run.html           a Drop + the code slide; term.html — the glossary
   build.html         The Build's 9:16 kit, inside the reel and 4:5 grid crops
   reel.html          the same slides swiped through at 1080x1920
@@ -386,7 +387,7 @@ does not state. A source that cannot be read is a hold, not a pass.
 
 ```json
 {
-  "post_type": "drop | run | breakdown | term | sheet | reference | incident | signal",
+  "post_type": "drop | run | breakdown | term | sheet | reference | incident | guide | signal",
   "domain": "2-3 word field label, e.g. AI research, materials, astronomy",
   "colorway": "signal | orbit | bloom | ember",
   "hook": "",
@@ -539,9 +540,13 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
   of uncovered post-mortem-like entries from `feeds/incidents.yaml` —
   `ingest: false`, so ingest.py never scores those status pages — and
   Claude picks one that states a cause and a fix, else the next uncovered
-  evergreen row marked as one, which code picks. Either kind fills the
-  Sunday, and a scheduled reference with no open-weights candidate is
-  written as the incident instead, in the same run (2026-11-29).
+  evergreen row marked as one, which code picks. A guide (Step by step,
+  2026-11-29) shows one free tool anyone can use: code lists published
+  posts from the last `GUIDE_DAYS` (30) no guide covers, Claude picks one,
+  and its steps come from the maker's own page (`steps_source`), which the
+  fact-check reads every step against. The three take turns by ISO week,
+  any of them fills the Sunday, and a scheduled reference or guide with no
+  candidate is written as the incident instead, in the same run.
   → `docs/decisions/sunday-rotation.md`
 - `review.yml` is the one reusable review; callers commit before calling it.
   Its only commit is the auto-fix's, so every caller grants `contents: write`.

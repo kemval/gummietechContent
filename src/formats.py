@@ -85,6 +85,11 @@ class Format(NamedTuple):
 
     `en`/`es` are what the web archive calls the format, on each post's tag
     and on the filter that lists every post of it.
+
+    `instructions` says the post tells the reader what to do, so "you" is
+    its voice even when its credit is a maker's release: wording.py's
+    reader rule guards against promising access, and a guide's tool is one
+    the fact-check has checked is free and out.
     """
     template: str
     sections: tuple[Section, ...]
@@ -94,6 +99,7 @@ class Format(NamedTuple):
     by_hand: bool = False
     en: str = ""
     es: str = ""
+    instructions: bool = False
 
 
 # The hardware ladder of Sunday's "Can I run it?": the same machines, in this
@@ -240,6 +246,21 @@ FORMATS: dict[str, Format] = {
         Section("the_fix",    "The fix",     "El arreglo"),
         Section("the_catch",  "The catch",   "El detalle"),
     ), by_hand=True, en="Incident report", es="Informe de incidente"),
+    # Sunday's "Step by step" (2026-11-29): one free, practical tool anyone
+    # can use (an app, a setting, an open-source utility), what it does, and
+    # how to start, one step per slide. It is built on a published post or
+    # Signal item (`source_post`, whose credit weekly.finish() copies), but
+    # the steps come from the maker's own instructions, `steps_source`, which
+    # is never rendered: it is what the fact-check reads every step against,
+    # because a step the maker does not give is the error this format would
+    # otherwise publish weekly. The catch is a limit the source states: what
+    # it cannot do, what costs money, which platforms it skips.
+    "guide": Format("guide.html", (
+        Section("what_it_does", "What it does", "Qué hace"),
+        Section("steps",        "Step by step", "Paso a paso", many=True),
+        Section("the_catch",    "The catch",    "El detalle"),
+    ), record=(*RECORD, "source_post", "steps_source"),
+        by_hand=True, en="Step by step", es="Paso a paso", instructions=True),
     # A Drop whose paper ships its code, with one slide on running it. The
     # repo is required, and it is code_link()'s, never the model's: a run
     # post pointing at an invented repo is the worst wrong credit there is.

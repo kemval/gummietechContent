@@ -141,3 +141,21 @@ def test_an_incident_fills_a_reference_sunday(tmp_path):
     (tmp_path / "2026-11-29-incident-x.json").write_text(
         json.dumps({"post_type": "incident"}))
     assert weekly.due(weekly.KINDS["reference"], sunday, tmp_path)
+
+
+def test_a_guide_is_built_on_an_offered_post_with_its_steps_from_the_maker(tmp_path):
+    # 2026-11-29: the guide's first draft rule. A pick outside the menu, a
+    # step list too short to follow, and steps with no maker's page are the
+    # three ways a guide goes out unchecked.
+    (tmp_path / "2026-11-27-a-tool.json").write_text(json.dumps(
+        {"post_type": "drop", "published_at": "2026-11-27",
+         "source_url": "https://example.com/tool", "hook": "A free tool"}))
+    today = date(2026, 11, 29)
+    assert [r for r, _ in weekly.guide_sources(today, tmp_path)] == ["2026-11-27-a-tool"]
+    good = {"source_post": "2026-11-27-a-tool",
+            "steps": ["Open it.", "Tap Start.", "Turn on Block."],
+            "steps_source": "https://example.com/help"}
+    assert weekly.guide_problems(good, tmp_path, today) == []
+    bad = {"source_post": "2026-11-01-elsewhere", "steps": ["Open it."],
+           "steps_source": "the README"}
+    assert len(weekly.guide_problems(bad, tmp_path, today)) == 3

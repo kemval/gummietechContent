@@ -351,3 +351,12 @@ def test_a_ghost_word_under_the_text_and_over_chrome_passes():
                                    ("dd", box(392, 600, 400, 40)),
                                    ("lbl", box(60, 1050, 200, 20))), report)
     assert report.verdict == "PASS"
+
+
+def test_a_guide_may_speak_to_the_reader_about_a_makers_tool():
+    # 2026-11-29: the first guide fixture, credited to a maker's own page,
+    # was flagged for every "you" — but telling the reader what to do is the
+    # format. The maker's figure rule still holds.
+    from wording import problems
+    assert problems("Open Settings on your iPhone.", True, instructions=True) == []
+    assert problems("It is 40% faster.", True, instructions=True)

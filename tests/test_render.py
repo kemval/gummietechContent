@@ -115,6 +115,9 @@ MINIMAL = {
                   "figure_sources": ["MacBook Air, 16 GB: https://x.org"]},
     "incident": {"what_broke": "W 2x.", "timeline": ["T1.", "T2."],
                  "root_cause": "R.", "the_fix": "F.", "the_catch": "C."},
+    "guide": {"what_it_does": "W 2x.", "steps": ["S1.", "S2.", "S3."],
+              "the_catch": "C.", "source_post": "2026-09-01-the-example",
+              "steps_source": "https://x.org/help"},
     "run": {"what_happened": "W.", "try_it": "A GPU 2x.", "why_it_matters": "Y.",
             "the_catch": "C.", "code_url": "https://github.com/a/b"},
 }
