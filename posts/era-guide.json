@@ -14,11 +14,32 @@
   "source_post": "era",
   "steps_source": "https://support.apple.com/en-us/102420",
   "caption": "One setting, four taps, and apps stop asking to follow you around. Have you turned it on already?",
-  "keywords": ["privacy", "iPhone", "tracking"],
-  "hashtags": ["#privacy", "#iphone", "#gummietech"],
+  "keywords": [
+    "privacy",
+    "iPhone",
+    "tracking"
+  ],
+  "hashtags": [
+    "#privacy",
+    "#iphone",
+    "#gummietech"
+  ],
   "alt_text": "A seven-slide carousel showing how to turn off app tracking requests on an iPhone, step by step.",
   "source_url": "https://support.apple.com/en-us/102420",
   "attribution": "Apple Support",
   "peer_reviewed": false,
-  "announcement": true
+  "announcement": true,
+  "es": {
+    "domain": "Privacidad",
+    "hook": "Haz que ninguna app del iPhone te pida rastrearte, en cuatro toques",
+    "what_it_does": "Un ajuste del iPhone rechaza la solicitud de cada app para rastrearte entre apps y sitios web de otras empresas, antes de que la app pueda preguntar.",
+    "steps": [
+      "Abre Ajustes y toca Privacidad y seguridad.",
+      "Toca Rastreo.",
+      "Desactiva Permitir que las apps soliciten rastrearte.",
+      "Revisa las apps de la lista: cada una queda configurada para no rastrear."
+    ],
+    "the_catch": "Detiene el identificador de rastreo, no toda recolección de datos. Una app aún puede recoger lo que le das dentro de ella.",
+    "_en": "bdbc016055e5ead8"
+  }
 }
