@@ -98,8 +98,12 @@ class Kind(NamedTuple):
 KINDS: dict[str, Kind] = {
     "glossary":  Kind("term", ("term", "sheet"), 1),      # Tuesday
     "breakdown": Kind("breakdown", ("breakdown",), 3),    # Thursday
-    "reference": Kind("reference", ("reference",), 6),    # Sunday, even weeks
-    "incident":  Kind("incident", ("incident",), 6),      # Sunday, odd weeks
+    # One Sunday, one post: either kind fills it. 2026-11-29: no candidate
+    # for the reference had downloadable weights, so weekly.yml wrote the
+    # incident instead, and the reference's later firings must see Sunday
+    # as filled rather than fail again.
+    "reference": Kind("reference", ("reference", "incident"), 6),  # even weeks
+    "incident":  Kind("incident", ("reference", "incident"), 6),   # odd weeks
 }
 
 

@@ -98,14 +98,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
-    env:
-      KIND: ${{ needs.gate.outputs.kind }}
-
+    # KIND lives in GITHUB_ENV, not the job's env:, so the incident
+    # fallback below can change it for every step after it.
     outputs:
       post: ${{ steps.file.outputs.post }}
 
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Take the kind the gate chose
+        env:
+          GATE_KIND: ${{ needs.gate.outputs.kind }}
+        run: echo "KIND=$GATE_KIND" >> "$GITHUB_ENV"
 
       # The same stop fix.yml makes: without the token there is no writer,
       # and the action's own failure would read as a broken workflow rather
@@ -180,9 +184,52 @@ jobs:
               }
             }
 
+      # A reference needs a model whose weights anyone can download, and
+      # some weeks no candidate has them: on 2026-11-29 the writer, rightly,
+      # wrote nothing and the run failed, leaving Sunday empty. A scheduled
+      # Sunday then tells an incident instead — either fills the slot
+      # (weekly.KINDS). A dispatched reference is a person's ask, so it
+      # still fails. The incident's brief exits non-zero, with what to do,
+      # when it has no subject either.
+      - name: Fall back to the incident
+        id: fallback
+        if: github.event_name == 'schedule' && env.KIND == 'reference'
+        run: |
+          if [ -s /tmp/weekly/draft.json ]; then
+            echo "used=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::notice::No candidate for the reference has downloadable weights; writing this Sunday's incident instead."
+          python3 src/weekly.py brief incident /tmp/weekly/menu.json | tee /tmp/weekly/brief.md
+          echo "KIND=incident" >> "$GITHUB_ENV"
+          echo "used=true" >> "$GITHUB_OUTPUT"
+
+      - name: Write the incident instead
+        if: steps.fallback.outputs.used == 'true'
+        uses: anthropics/claude-code-action@1d6de8cb0c237e7c15e9e1bdf973826ebae490cc # v1.0.248
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Read /tmp/weekly/brief.md and do exactly what it says.
+          show_full_output: true
+          claude_args: |
+            --max-turns 40
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,Bash(curl:*)"
+          settings: |
+            {
+              "permissions": {
+                "allow": ["Read(//tmp/weekly/**)", "Write(//tmp/weekly/**)",
+                          "Edit(//tmp/weekly/**)"],
+                "deny": ["Write(posts/**)", "Edit(posts/**)",
+                         "Write(src/**)", "Edit(src/**)",
+                         "Write(.github/**)", "Edit(.github/**)",
+                         "Write(templates/**)", "Edit(templates/**)"]
+              }
+            }
+
       # The settings above are the writer's contract; this does not depend
       # on the writer honouring them. A prompt is an instruction, a diff is a
-      # fact.
+      # fact. After the fallback, so it covers both writers.
       - name: Check the writer changed nothing in the repo
         run: |
           if [ -n "$(git status --porcelain)" ]; then
