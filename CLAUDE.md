@@ -539,7 +539,9 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
   of uncovered post-mortem-like entries from `feeds/incidents.yaml` —
   `ingest: false`, so ingest.py never scores those status pages — and
   Claude picks one that states a cause and a fix, else the next uncovered
-  evergreen row marked as one, which code picks.
+  evergreen row marked as one, which code picks. Either kind fills the
+  Sunday, and a scheduled reference with no open-weights candidate is
+  written as the incident instead, in the same run (2026-11-29).
   → `docs/decisions/sunday-rotation.md`
 - `review.yml` is the one reusable review; callers commit before calling it.
   Its only commit is the auto-fix's, so every caller grants `contents: write`.

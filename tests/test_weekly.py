@@ -130,3 +130,14 @@ def test_older_run_posts_still_stand_in_behind_a_fresh_post(tmp_path):
             "source_url": f"https://x.org/{stem}", "published_at": stem[:10]}))
     refs = [ref for ref, _ in weekly.sources(date(2026, 11, 15), tmp_path)]
     assert refs == ["2026-11-11-privacy-drop", "2026-10-07-old-run"]
+
+
+def test_an_incident_fills_a_reference_sunday(tmp_path):
+    # 2026-11-29: no candidate had downloadable weights, so weekly.yml wrote
+    # the incident in the reference's place; the reference's later firings
+    # must find Sunday filled instead of failing again.
+    sunday = date(2026, 11, 29)
+    assert weekly.scheduled(sunday) == "reference"
+    (tmp_path / "2026-11-29-incident-x.json").write_text(
+        json.dumps({"post_type": "incident"}))
+    assert weekly.due(weekly.KINDS["reference"], sunday, tmp_path)

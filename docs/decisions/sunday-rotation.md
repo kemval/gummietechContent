@@ -156,6 +156,27 @@ whose page is the operator's own and states a cause and a fix, or answers
 - **The write job installs requirements.txt before the brief** now, for
   feedparser and yaml. `due` still runs on the bare runner.
 
+## A reference with no subject tells the incident (2026-11-29)
+
+Week 48's six candidates were cloud features, app updates and two utilities,
+with no model whose weights anyone can download. The writer, rightly,
+wrote nothing, and the run failed. Its three later firings would have spent
+Claude quota failing the same way, and Sunday went empty.
+
+- **One Sunday, one post.** Both kinds' `slot` is `("reference",
+  "incident")`, so either one fills the Sunday for `due` and for
+  `watch.check_weekly()`.
+- **The workflow switches, not the writer.** When a scheduled reference
+  leaves no draft, `weekly.yml` writes the incident's brief, sets `KIND`
+  to incident in `GITHUB_ENV` and runs a second writer. One brief per
+  session keeps each writer's instructions single-minded. A reference
+  dispatched by hand still fails, because a person asked for that kind.
+- **The rotation does not move.** The next week is still whatever its ISO
+  week says, so two incidents can run back to back.
+- **Widening the reference past models was rejected.** On 2026-11-15
+  tinyworldformer's ladder had five identical rungs and was held. A tool
+  that runs anywhere gives a ladder that compares nothing.
+
 ## Not built yet
 
 Hype Check and True or false?, phase 4 of the 2026-10-12 plan. Each would
