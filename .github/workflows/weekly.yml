@@ -1,8 +1,8 @@
 name: weekly
 
 # The weekly carousels Claude writes: the glossary term on Tuesday, the
-# Breakdown on Thursday, and on Sunday "Can I run it?" or the Incident
-# Report, turn about by ISO week. Each is then reviewed like any Drop.
+# Breakdown on Thursday, and on Sunday "Can I run it?", the Incident
+# Report or "Step by step", in turn by ISO week. Each is then reviewed like any Drop.
 #
 # Neither is drafted by draft.py's free-tier model: a definition and a
 # mechanism are exactly where a model invents a confident one, and docs §4
@@ -34,7 +34,7 @@ on:
       kind:
         description: Which post to write.
         type: choice
-        options: [glossary, breakdown, reference, incident]
+        options: [glossary, breakdown, reference, incident, guide]
         required: true
       force:
         description: >
@@ -184,22 +184,22 @@ jobs:
               }
             }
 
-      # A reference needs a model whose weights anyone can download, and
-      # some weeks no candidate has them: on 2026-11-29 the writer, rightly,
-      # wrote nothing and the run failed, leaving Sunday empty. A scheduled
-      # Sunday then tells an incident instead — either fills the slot
-      # (weekly.KINDS). A dispatched reference is a person's ask, so it
-      # still fails. The incident's brief exits non-zero, with what to do,
+      # A reference needs a model whose weights anyone can download, and a
+      # guide a free tool, and some weeks no candidate has either: on
+      # 2026-11-29 the writer, rightly, wrote nothing and the run failed,
+      # leaving Sunday empty. A scheduled Sunday then tells an incident
+      # instead — any Sunday kind fills the slot (weekly.KINDS). A
+      # dispatched one is a person's ask, so it still fails. The incident's brief exits non-zero, with what to do,
       # when it has no subject either.
       - name: Fall back to the incident
         id: fallback
-        if: github.event_name == 'schedule' && env.KIND == 'reference'
+        if: github.event_name == 'schedule' && (env.KIND == 'reference' || env.KIND == 'guide')
         run: |
           if [ -s /tmp/weekly/draft.json ]; then
             echo "used=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "::notice::No candidate for the reference has downloadable weights; writing this Sunday's incident instead."
+          echo "::notice::No candidate for the $KIND qualified; writing this Sunday's incident instead."
           python3 src/weekly.py brief incident /tmp/weekly/menu.json | tee /tmp/weekly/brief.md
           echo "KIND=incident" >> "$GITHUB_ENV"
           echo "used=true" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>gummietech — Step by step</title>
+<style>
+{% include 'slides.css' %}
+</style>
+</head>
+<body style="--lead: var(--{{ lead }})" data-palette="{{ lead }} {{ support }}">
+{#
+   Sunday's "Step by step": cover → what it does → the steps, one slide per
+   step (3–5) → the catch → CTA. Seven to nine slides; the count follows
+   `steps`, as a Breakdown's follows its mechanism.
+
+   The steps borrow the Breakdown's step dots and its "n/N" ghost, because a
+   reader following along on their own phone needs to see where they are.
+   `steps_source` is not on a slide: it is the fact-check's, not the
+   reader's.
+#}
+{% import 'slide_parts.html' as parts with context %}
+{% set steps = steps or [] %}
+{% set n = 4 + steps|length %}
+{% set fields = rhythm(n) %}
+
+<!-- 1. COVER -->
+{{ parts.cover("step by step", n, fields[0], [
+     ("domain", domain, false),
+     ("status", parts.status(), true),
+     ("source", attribution, false)]) }}
+
+<!-- 2. WHAT IT DOES — the rest slide -->
+<div class="slide {{ fields[1] }}" id="slide-2"><div class="frame">
+  {{ parts.corners("step by step", 2, n, domain) }}
+  <div class="body top">
+    {{ parts.sec(1, t("What it does", "Qué hace")) }}
+    <p class="text display">{{ parts.boxed(what_it_does) }}</p>
+  </div>
+  <div class="giant ghost" aria-hidden="true" data-anchor="bottom">{{ t("(free)", "(gratis)") }}</div>
+</div></div>
+
+<!-- 3..n-2. THE STEPS, one slide per step -->
+{% for step in steps %}
+{% set at = loop.index + 2 %}{% set current = loop.index %}
+<div class="slide {{ fields[at - 1] }}" id="slide-{{ at }}"><div class="frame">
+  {{ parts.corners("step by step", at, n, domain) }}
+  <div class="body top">
+    {{ parts.sec(2, t("Step by step", "Paso a paso")) }}
+    <div class="steps">{% for _ in steps %}<i class="{{ 'on' if loop.index <= current }}"></i>{% endfor %}</div>
+    <p class="text">{{ parts.boxed(step) }}</p>
+  </div>
+  <div class="giant ghost" aria-hidden="true" data-anchor="bottom">{{ loop.index }}/{{ steps|length }}</div>
+</div></div>
+{% endfor %}
+
+<!-- THE CATCH — the dark slide -->
+{{ parts.catch("step by step", n - 1, n, fields[n - 2], 3, t("The catch", "El detalle")) }}
+
+<!-- CTA + SOURCE -->
+{{ parts.follow("step by step", n, fields[n - 1], [("source", attribution)]) }}
+
+<script>
+{% include 'slides_layout.js' %}
+</script>
+</body>
+</html>

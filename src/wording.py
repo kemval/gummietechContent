@@ -55,8 +55,13 @@ CREDIT_RE = re.compile(r"\b(says?|said|reports?|reported|claims?|claimed|"
 SENTENCE_RE = re.compile(r"(?:[^.!?]|[.!?](?=\S))+[.!?]*")
 
 
-def problems(text: str, announcement: bool, roundup: bool = False) -> list[str]:
+def problems(text: str, announcement: bool, roundup: bool = False,
+             instructions: bool = False) -> list[str]:
     """The words in `text` that break a checkable voice rule, as labels.
+
+    `instructions` (a guide, formats.Format.instructions) lifts the reader
+    rule alone: "Open Settings" and "your phone" are the format, and its
+    tool is checked to be free and out. A maker's figure still needs "says".
 
     A question is exempt from the reader and figure rules: every caption ends by asking
     the reader something ("Would you use it?"), and a question promises
@@ -70,8 +75,10 @@ def problems(text: str, announcement: bool, roundup: bool = False) -> list[str]:
         for sentence in SENTENCE_RE.findall(text):
             if sentence.rstrip().endswith("?"):
                 continue
-            found += [f'speaks to the reader about a maker\'s release '
-                      f'("{m.group(0)}")' for m in READER_RE.finditer(sentence)]
+            if not instructions:
+                found += [f'speaks to the reader about a maker\'s release '
+                          f'("{m.group(0)}")'
+                          for m in READER_RE.finditer(sentence)]
             if (figure := FIGURE_RE.search(sentence)) and \
                     not CREDIT_RE.search(sentence):
                 found.append(f'states the maker\'s figure as fact '

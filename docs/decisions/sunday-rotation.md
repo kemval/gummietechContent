@@ -177,6 +177,28 @@ Claude quota failing the same way, and Sunday went empty.
   tinyworldformer's ladder had five identical rungs and was held. A tool
   that runs anywhere gives a ladder that compares nothing.
 
+## Step by step, the third kind (2026-11-29)
+
+The owner asked, the same day, whether "Can I run it?" could take any
+runnable tool. It could not (above), so the tool got a format of its own.
+
+- **A third Sunday kind, `guide`.** `scheduled()` takes turns over three
+  ISO weeks in KINDS order. Week 48 is a reference either way, and past
+  Sundays are history, so nothing already posted changes its slot.
+- **Its menu reaches back `GUIDE_DAYS` (30)**, any beat, Drops, run posts
+  and Signal items no guide covers (rejected ones included). A useful
+  free tool is still useful a month on; news is not.
+- **`steps_source` is the maker's page**, never rendered, for the
+  fact-check (its guide section) to read every step against: the menu
+  names and the order are where a confident wrong guide gets in.
+- **`instructions` on the Format** lifts wording.py's reader rule for it.
+  That rule stops "you can" promising access to a maker's release; a
+  guide's tool is checked to be free and out, and "Open Settings" is the
+  format. The figure rule still holds.
+- **It falls back to the incident too**, in the same workflow step as the
+  reference.
+- **`posts/era-guide.json` is its fixture** in check.yml.
+
 ## Not built yet
 
 Hype Check and True or false?, phase 4 of the 2026-10-12 plan. Each would
