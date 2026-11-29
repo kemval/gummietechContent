@@ -27,7 +27,7 @@ def test_the_invariants_hold_at_every_length(count):
     assert len(fields) == count
     assert fields[0] == fields[-1] == "pink", "the bookends share the lead"
     assert fields[1] == "cream", "slide 2 is the rest slide"
-    assert fields[-2] == "dark", "the catch drops to ink"
+    assert fields[-2] == "dark", "the catch goes dark"
     assert fields.count("dark") == 1, "only the catch is dark"
     assert fields.count("cream") == 1, "only the rest slide is cream"
 

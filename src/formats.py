@@ -77,7 +77,7 @@ class Format(NamedTuple):
 
     `record` is what the post itself must carry; `entries` is what each object
     inside a `key` section must carry. `catch` says whether the format has a
-    slide that drops to --ink — the dark slide *is* the catch, so a format
+    slide that drops to --night — the dark slide *is* the catch, so a format
     with no single caveat has none. `by_hand` says draft.py does not write
     it — a person does, or for a term or a Breakdown weekly.yml — so it is
     never a Drop day's Drop, and "Another story" cannot draft another in its

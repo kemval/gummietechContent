@@ -298,7 +298,7 @@ def check_rhythm(slides: list[dict], lead: str, support: str,
     wanted = 1 if has_catch else 0
     if len(dark) != wanted:
         report.block("colorway",
-                     f"{len(dark)} slide(s) drop to ink, expected {wanted}: "
+                     f"{len(dark)} slide(s) go dark, expected {wanted}: "
                      f"the dark slide is the catch, and this format "
                      f"{'has one' if has_catch else 'has none'}")
         return

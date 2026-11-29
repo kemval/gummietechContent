@@ -144,7 +144,7 @@ def test_a_breakdown_that_moved_its_catch_for_a_recap_passes():
 
 
 def test_two_dark_slides_are_a_block():
-    """The catch is the one slide that drops to ink, in every format."""
+    """The catch is the one slide that goes dark, in every format."""
     report = proof.Report()
     proof.check_rhythm(fields_to_slides(
         ["pink", "cream", "dark", "olive", "dark", "pink"]),

@@ -72,7 +72,7 @@ MIN_SLIDES = 4
 
 # Field hues by topic family: (lead, support). The five-slide sequence is
 # always lead - cream - support - dark - lead: the hook and CTA bookend the
-# post, slide 2 is the cream rest slide, and the catch always drops to ink.
+# post, slide 2 is the cream rest slide, and the catch always drops to --night.
 # Only the hues vary per post. That is what lets the color suit the subject
 # while the grid still reads as one account.
 #
@@ -394,7 +394,7 @@ def rhythm(lead: str, support: str, count: int,
       - the first and last slides share the lead field — the hook and the CTA
         bookend the post
       - slide 2 is always --cream, the rest slide
-      - the catch always drops to --ink, and it is the only slide that does
+      - the catch always drops to --night, and it is the only slide that does
       - everything else alternates support and lead, and no two neighbouring
         slides ever share a field
 
