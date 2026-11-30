@@ -8,10 +8,10 @@
     "Researchers built a graphite that lets batteries charge way faster.",
     "The team says the new material speeds charging dramatically."
   ],
-  "what_happened": "James Tour’s lab created a synthetic graphite that can be produced in a fraction of a second and enables much faster battery charging.",
-  "why_it_matters": "Batteries could charge far quicker, helping electric cars and phones refill in minutes instead of hours.",
-  "the_catch": "",
-  "caption": "A new synthetic graphite that can be made in a fraction of a second speeds up lithium‑ion battery charging. Fast or slow?",
+  "what_happened": "Rice University's James Tour and colleagues made graphite from petroleum coke in about 0.2 seconds, using one electrical pulse and a little nickel.",
+  "why_it_matters": "In lithium-ion tests the graphite tolerated charging equivalent to about four minutes, and kept 80% of capacity after 1,000 full cycles.",
+  "the_catch": "Temperature must be controlled: too much heat drove off the nickel, too little gave less ordered graphite. The authors call this the “Goldilocks region.”",
+  "caption": "A new synthetic graphite that can be made in about 0.2 seconds. Fast or slow?",
   "keywords": [
     "graphite",
     "charging",
@@ -25,9 +25,17 @@
   ],
   "alt_text": "The carousel explains that a newly developed synthetic graphite can be produced in a split second and lets lithium‑ion batteries charge much faster.",
   "source_url": "https://techxplore.com/news/2026-11-synthetic-graphite-paves-rapid-ev.html",
-  "attribution": "Rice University",
+  "attribution": "Zhu et al., Advanced Materials (2026)",
   "peer_reviewed": false,
   "news_report": true,
   "beat": "engineering",
-  "picked_because": "Readers would miss learning about a breakthrough that could dramatically speed up EV charging for millions of drivers."
+  "picked_because": "Readers would miss learning about a breakthrough that could dramatically speed up EV charging for millions of drivers.",
+  "es": {
+    "domain": "almacenamiento de energía",
+    "hook": "El grafito sintético ahora se produce en una fracción de segundo.",
+    "what_happened": "James Tour, de la Universidad de Rice, y sus colegas produjeron grafito a partir de coque de petróleo en aproximadamente 0,2 segundos, usando un solo pulso eléctrico y una pequeña cantidad de níquel.",
+    "why_it_matters": "En pruebas con baterías de ion de litio, el grafito soportó una carga equivalente a aproximadamente cuatro minutos y mantuvo el 80 % de su capacidad tras 1 000 ciclos completos.",
+    "the_catch": "Debes controlar la temperatura: demasiado calor hace que el níquel se desprenda, mientras que poco calor produce grafito menos ordenado. Los autores la denominan “región Goldilocks”.",
+    "_en": "e66a59753647a1b7"
+  }
 }
