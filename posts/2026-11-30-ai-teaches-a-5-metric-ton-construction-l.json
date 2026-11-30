@@ -1,0 +1,33 @@
+{
+  "post_type": "drop",
+  "domain": "construction robotics",
+  "colorway": "ember",
+  "hook": "A 5‑metric‑ton construction loader learned acrobatic moves.",
+  "hooks": [
+    "A 5‑metric‑ton construction loader learned acrobatic moves.",
+    "AI taught the big loader to flip and spin.",
+    "The loader is 5 metric tons, the story notes."
+  ],
+  "what_happened": "AI was used to train a 5‑metric‑ton construction loader to perform acrobatic maneuvers.",
+  "why_it_matters": "It demonstrates that AI can command massive, hydraulically complex machines to execute precise movements.",
+  "the_catch": "",
+  "caption": "AI has taught a 5‑metric‑ton construction loader to perform acrobatic moves, showing precise control of heavy machinery. Cool or scary?",
+  "keywords": [
+    "AI",
+    "construction",
+    "loader"
+  ],
+  "hashtags": [
+    "#ai",
+    "#construction",
+    "#robotics",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that AI taught a 5‑metric‑ton construction loader to perform acrobatic moves, highlighting precise control of heavy machinery.",
+  "source_url": "https://techxplore.com/news/2026-11-ai-metric-ton-loader-acrobatics.html",
+  "attribution": "Tech Xplore",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "automation",
+  "picked_because": "Readers would miss learning about AI that can safely automate and enhance heavy construction equipment, a shift that could improve site efficiency and safety."
+}

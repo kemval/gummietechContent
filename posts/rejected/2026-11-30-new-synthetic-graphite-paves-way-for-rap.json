@@ -36,5 +36,9 @@
     "why_it_matters": "En pruebas de laboratorio con baterías de ion de litio, el grafito soportó una velocidad de carga equivalente a una carga de cuatro minutos y mantuvo el 80 % de su capacidad tras 1 000 ciclos.",
     "the_catch": "La temperatura debe ajustarse: si está demasiado alta, se pierde gran parte del níquel; si está demasiado baja, el grafito queda menos ordenado.",
     "_en": "8af9443b8f6057de"
+  },
+  "rejected": {
+    "at": "2026-11-30",
+    "reason": ""
   }
 }
