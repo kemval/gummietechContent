@@ -2,16 +2,16 @@
   "post_type": "drop",
   "domain": "AI presentations",
   "colorway": "signal",
-  "hook": "A tool builds editable presentation slides from plain text.",
+  "hook": "A system builds editable, visually rich slides from a presentation request.",
   "hooks": [
-    "A tool builds editable presentation slides from plain text.",
+    "A system builds editable, visually rich slides from a presentation request.",
     "It lets you create visual slides without manual design.",
     "The method shows AI can produce code and graphics together."
   ],
-  "what_happened": "The authors present a system that co‑generates editable, visually rich presentation slides directly from text prompts.",
+  "what_happened": "The authors present SlidesWeaver, a system that co-generates editable, visually rich slides from a presentation request.",
   "why_it_matters": "The authors report it keeps text and shapes editable while still making visually rich slides, unlike image-based methods that flatten content into pixels.",
-  "the_catch": "The authors say Topology First is limited by current inpainting models, which may introduce visual drift or imperfect adherence to the grounded structure.",
-  "caption": "Researchers introduced a method to co‑generate editable, visually rich presentation slides from text prompts. Editable or static slides?",
+  "the_catch": "The authors say SlidesWeaver's Topology First route is limited by current inpainting models, which may cause visual drift or imperfect adherence to the grounded structure.",
+  "caption": "Researchers introduced SlidesWeaver, a system that co-generates editable, visually rich slides from a presentation request. Editable or static slides?",
   "keywords": [
     "presentation",
     "editable",
@@ -23,7 +23,7 @@
     "#slides",
     "#gummietech"
   ],
-  "alt_text": "The carousel explains a new AI system that creates editable, visually rich presentation slides from text prompts.",
+  "alt_text": "The carousel explains a new AI system that creates editable, visually rich presentation slides from a presentation request.",
   "source_url": "https://arxiv.org/abs/2611.28010",
   "attribution": "Zhou et al., arXiv (2026)",
   "peer_reviewed": false,
@@ -31,10 +31,10 @@
   "picked_because": "They would miss a new AI that can automatically create fully editable, visually rich slide decks, cutting hours of manual work for anyone who makes presentations.",
   "es": {
     "domain": "presentaciones de IA",
-    "hook": "Una herramienta crea diapositivas de presentación editables a partir de texto plano.",
-    "what_happened": "Los autores presentan un sistema que co-genera diapositivas de presentación editables y visualmente ricas directamente a partir de indicaciones de texto.",
-    "why_it_matters": "Los autores informan que mantiene el texto y las formas editables mientras produce diapositivas visualmente ricas, a diferencia de los métodos basados en imágenes que aplanan el contenido en píxeles.",
-    "the_catch": "Los autores dicen que Topology First está limitado por los modelos de inpainting actuales, los cuales pueden introducir desviaciones visuales o una adherencia imperfecta a la estructura subyacente.",
-    "_en": "6f6e842461563ad0"
+    "hook": "Un sistema crea diapositivas editables y visualmente ricas a partir de una solicitud de presentación.",
+    "what_happened": "Los autores presentan SlidesWeaver, un sistema que cogenera diapositivas editables y visualmente ricas a partir de una solicitud de presentación.",
+    "why_it_matters": "Los autores informan que mantiene el texto y las formas editables mientras sigue produciendo diapositivas visualmente ricas, a diferencia de los métodos basados en imágenes, que aplanan el contenido en píxeles.",
+    "the_catch": "Los autores dicen que la ruta Topology First de SlidesWeaver está limitada por los modelos de inpainting actuales, lo que puede provocar desviación visual o una adherencia imperfecta a la estructura fundamentada.",
+    "_en": "f456f86559096af5"
   }
 }
