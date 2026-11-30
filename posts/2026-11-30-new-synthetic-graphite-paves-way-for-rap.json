@@ -1,0 +1,33 @@
+{
+  "post_type": "drop",
+  "domain": "energy storage",
+  "colorway": "ember",
+  "hook": "Synthetic graphite can now be made in a split second.",
+  "hooks": [
+    "Synthetic graphite can now be made in a split second.",
+    "Researchers built a graphite that lets batteries charge way faster.",
+    "The team says the new material speeds charging dramatically."
+  ],
+  "what_happened": "James Tour’s lab created a synthetic graphite that can be produced in a fraction of a second and enables much faster battery charging.",
+  "why_it_matters": "Batteries could charge far quicker, helping electric cars and phones refill in minutes instead of hours.",
+  "the_catch": "",
+  "caption": "A new synthetic graphite that can be made in a fraction of a second speeds up lithium‑ion battery charging. Fast or slow?",
+  "keywords": [
+    "graphite",
+    "charging",
+    "ev"
+  ],
+  "hashtags": [
+    "#syntheticgraphite",
+    "#batterytech",
+    "#evcharging",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that a newly developed synthetic graphite can be produced in a split second and lets lithium‑ion batteries charge much faster.",
+  "source_url": "https://techxplore.com/news/2026-11-synthetic-graphite-paves-rapid-ev.html",
+  "attribution": "Rice University",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "engineering",
+  "picked_because": "Readers would miss learning about a breakthrough that could dramatically speed up EV charging for millions of drivers."
+}
