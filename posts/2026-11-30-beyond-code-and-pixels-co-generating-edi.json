@@ -9,8 +9,8 @@
     "The method shows AI can produce code and graphics together."
   ],
   "what_happened": "The authors present a system that co‑generates editable, visually rich presentation slides directly from text prompts.",
-  "why_it_matters": "It lets users create full‑featured slides quickly while keeping full editability for later tweaks.",
-  "the_catch": "",
+  "why_it_matters": "The authors report it keeps text and shapes editable while still making visually rich slides, unlike image-based methods that flatten content into pixels.",
+  "the_catch": "The authors say Topology First is limited by current inpainting models, which may introduce visual drift or imperfect adherence to the grounded structure.",
   "caption": "Researchers introduced a method to co‑generate editable, visually rich presentation slides from text prompts. Editable or static slides?",
   "keywords": [
     "presentation",
@@ -28,5 +28,13 @@
   "attribution": "Zhou et al., arXiv (2026)",
   "peer_reviewed": false,
   "beat": "ai",
-  "picked_because": "They would miss a new AI that can automatically create fully editable, visually rich slide decks, cutting hours of manual work for anyone who makes presentations."
+  "picked_because": "They would miss a new AI that can automatically create fully editable, visually rich slide decks, cutting hours of manual work for anyone who makes presentations.",
+  "es": {
+    "domain": "presentaciones de IA",
+    "hook": "Una herramienta crea diapositivas de presentación editables a partir de texto plano.",
+    "what_happened": "Los autores presentan un sistema que co-genera diapositivas de presentación editables y visualmente ricas directamente a partir de indicaciones de texto.",
+    "why_it_matters": "Los autores informan que mantiene el texto y las formas editables mientras produce diapositivas visualmente ricas, a diferencia de los métodos basados en imágenes que aplanan el contenido en píxeles.",
+    "the_catch": "Los autores dicen que Topology First está limitado por los modelos de inpainting actuales, los cuales pueden introducir desviaciones visuales o una adherencia imperfecta a la estructura subyacente.",
+    "_en": "6f6e842461563ad0"
+  }
 }
