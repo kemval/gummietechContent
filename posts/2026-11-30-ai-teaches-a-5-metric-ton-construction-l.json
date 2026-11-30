@@ -9,9 +9,9 @@
     "The loader is 5 metric tons, the story notes."
   ],
   "what_happened": "AI was used to train a 5‑metric‑ton construction loader to perform acrobatic maneuvers.",
-  "why_it_matters": "It demonstrates that AI can command massive, hydraulically complex machines to execute precise movements.",
-  "the_catch": "",
-  "caption": "AI has taught a 5‑metric‑ton construction loader to perform acrobatic moves, showing precise control of heavy machinery. Cool or scary?",
+  "why_it_matters": "Reinforcement learning in simulation can transfer to heavy, hydraulic machines that are dangerous to test physically.",
+  "the_catch": "The controllers need further testing before use on loaders doing routine construction work.",
+  "caption": "AI has taught a 5‑metric‑ton construction loader to perform acrobatic moves, showing dynamic control of heavy machinery. Cool or scary?",
   "keywords": [
     "AI",
     "construction",
@@ -23,11 +23,19 @@
     "#robotics",
     "#gummietech"
   ],
-  "alt_text": "The carousel explains that AI taught a 5‑metric‑ton construction loader to perform acrobatic moves, highlighting precise control of heavy machinery.",
+  "alt_text": "The carousel explains that AI taught a 5‑metric‑ton construction loader to perform acrobatic moves, highlighting dynamic control of heavy machinery.",
   "source_url": "https://techxplore.com/news/2026-11-ai-metric-ton-loader-acrobatics.html",
-  "attribution": "Tech Xplore",
-  "peer_reviewed": false,
-  "news_report": true,
+  "attribution": "Lorentz et al., Science Robotics (2026)",
+  "peer_reviewed": true,
+  "doi": "10.1126/scirobotics.aef0894",
   "beat": "automation",
-  "picked_because": "Readers would miss learning about AI that can safely automate and enhance heavy construction equipment, a shift that could improve site efficiency and safety."
+  "picked_because": "Readers would miss learning about AI that can safely automate and enhance heavy construction equipment, a shift that could improve site efficiency and safety.",
+  "es": {
+    "domain": "robótica de construcción",
+    "hook": "Una cargadora de construcción de 5 toneladas métricas aprendió a realizar maniobras acrobáticas.",
+    "what_happened": "Se utilizó IA para entrenar a una cargadora de construcción de 5 toneladas métricas para que realizara maniobras acrobáticas.",
+    "why_it_matters": "El aprendizaje por refuerzo en simulación puede transferirse a máquinas hidráulicas pesadas, que son peligrosas de probar físicamente.",
+    "the_catch": "Los controladores requieren pruebas adicionales antes de usarse en cargadoras que realicen trabajos de construcción rutinarios.",
+    "_en": "9e4fafb8c96c10ba"
+  }
 }
