@@ -37,5 +37,9 @@
     "why_it_matters": "El aprendizaje por refuerzo en simulación puede transferirse a máquinas hidráulicas pesadas, que son peligrosas de probar físicamente.",
     "the_catch": "Los controladores requieren pruebas adicionales antes de usarse en cargadoras que realicen trabajos de construcción rutinarios.",
     "_en": "9e4fafb8c96c10ba"
+  },
+  "rejected": {
+    "at": "2026-11-30",
+    "reason": ""
   }
 }

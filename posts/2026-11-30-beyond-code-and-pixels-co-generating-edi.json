@@ -1,0 +1,32 @@
+{
+  "post_type": "drop",
+  "domain": "AI presentations",
+  "colorway": "signal",
+  "hook": "A tool builds editable presentation slides from plain text.",
+  "hooks": [
+    "A tool builds editable presentation slides from plain text.",
+    "It lets you create visual slides without manual design.",
+    "The method shows AI can produce code and graphics together."
+  ],
+  "what_happened": "The authors present a system that co‑generates editable, visually rich presentation slides directly from text prompts.",
+  "why_it_matters": "It lets users create full‑featured slides quickly while keeping full editability for later tweaks.",
+  "the_catch": "",
+  "caption": "Researchers introduced a method to co‑generate editable, visually rich presentation slides from text prompts. Editable or static slides?",
+  "keywords": [
+    "presentation",
+    "editable",
+    "ai"
+  ],
+  "hashtags": [
+    "#presentationai",
+    "#editable",
+    "#slides",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains a new AI system that creates editable, visually rich presentation slides from text prompts.",
+  "source_url": "https://arxiv.org/abs/2611.28010",
+  "attribution": "Zhou et al., arXiv (2026)",
+  "peer_reviewed": false,
+  "beat": "ai",
+  "picked_because": "They would miss a new AI that can automatically create fully editable, visually rich slide decks, cutting hours of manual work for anyone who makes presentations."
+}
