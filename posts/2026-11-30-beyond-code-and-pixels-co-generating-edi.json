@@ -5,8 +5,8 @@
   "hook": "A system builds editable, visually rich slides from a presentation request.",
   "hooks": [
     "A system builds editable, visually rich slides from a presentation request.",
-    "It lets you create visual slides without manual design.",
-    "The method shows AI can produce code and graphics together."
+    "SlidesWeaver builds editable, visually rich slides from a presentation request.",
+    "Slide decks stay editable text and shapes, not flattened pixels."
   ],
   "what_happened": "The authors present SlidesWeaver, a system that co-generates editable, visually rich slides from a presentation request.",
   "why_it_matters": "The authors report it keeps text and shapes editable while still making visually rich slides, unlike image-based methods that flatten content into pixels.",
