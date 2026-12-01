@@ -4,7 +4,7 @@
   "colorway": "bloom",
   "hook": "Infostealer: malware that quietly takes data from your device.",
   "term": "Infostealer",
-  "definition": "Malware that steals data from an infected device, such as the mail you read or the sessions you are signed in to.",
+  "definition": "Malware that steals data from an infected device. Remus reads your unread Gmail; malware like it could also steal session cookies.",
   "example": "Remus, an infostealer, downloads a module that installs a fake Google Sheets Chrome extension, which checks Gmail every minute and sends unread mail to attackers.",
   "the_catch": "Changing your password does not remove it. The extension stays installed and can read your mail again when you sign back in on that device.",
   "example_post": "2026-11-27-malware-steals-gmail-messages-using-a-fa",
@@ -28,11 +28,11 @@
   "beat": "security",
   "es": {
     "domain": "seguridad",
-    "hook": "Infostealer: malware que extrae datos de tu dispositivo silenciosamente.",
+    "hook": "Infostealer: malware que silenciosamente toma datos de tu dispositivo.",
     "term": "Infostealer",
-    "definition": "Malware que roba datos de un dispositivo infectado, como el correo que lees o las sesiones en las que has iniciado sesión.",
-    "example": "Remus, un infostealer, descarga un módulo que instala una extensión falsa de Google Sheets para Chrome, la cual revisa Gmail cada minuto y envía el correo no leído a los atacantes.",
-    "the_catch": "Cambiar tu contraseña no lo elimina. La extensión sigue instalada y puede leer tu correo nuevamente cuando vuelvas a iniciar sesión en ese dispositivo.",
-    "_en": "78165ed7e3285284"
+    "definition": "Malware que roba datos de un dispositivo infectado. Remus lee los correos no leídos de tu Gmail; un malware similar también podría robar cookies de sesión.",
+    "example": "Remus, un infostealer, descarga un módulo que instala una extensión falsa de Google Sheets para Chrome, la cual revisa Gmail cada minuto y envía los mensajes no leídos a los atacantes.",
+    "the_catch": "Cambiar tu contraseña no lo elimina. La extensión permanece instalada y puede volver a leer tu correo cuando inicies sesión nuevamente en ese dispositivo.",
+    "_en": "39851619f0b3f42c"
   }
 }
