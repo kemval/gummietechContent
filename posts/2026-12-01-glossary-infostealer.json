@@ -34,5 +34,6 @@
     "example": "Remus, un infostealer, descarga un módulo que instala una extensión falsa de Chrome para Google Sheets, la cual revisa Gmail cada minuto y envía los correos no leídos a los atacantes.",
     "the_catch": "Cambiar tu contraseña no lo elimina. La extensión permanece instalada y puede volver a leer tu correo cuando vuelvas a iniciar sesión en ese dispositivo.",
     "_en": "ae8e40b7fb7d1471"
-  }
+  },
+  "published_at": "2026-12-01"
 }
