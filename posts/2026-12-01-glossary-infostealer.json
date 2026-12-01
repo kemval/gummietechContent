@@ -2,9 +2,9 @@
   "post_type": "term",
   "domain": "security",
   "colorway": "bloom",
-  "hook": "Infostealer: malware that quietly takes data from your device.",
+  "hook": "Infostealer: malware that reads your data, like Gmail, from your device.",
   "term": "Infostealer",
-  "definition": "Malware that steals data from an infected device. Remus reads your unread Gmail; malware like it could also steal session cookies.",
+  "definition": "Malware that steals data from a device. Remus, an infostealer, sends your unread Gmail to attackers while you're signed in.",
   "example": "Remus, an infostealer, downloads a module that installs a fake Google Sheets Chrome extension, which checks Gmail every minute and sends unread mail to attackers.",
   "the_catch": "Changing your password does not remove it. The extension stays installed and can read your mail again when you sign back in on that device.",
   "example_post": "2026-11-27-malware-steals-gmail-messages-using-a-fa",
@@ -28,11 +28,11 @@
   "beat": "security",
   "es": {
     "domain": "seguridad",
-    "hook": "Infostealer: malware que silenciosamente toma datos de tu dispositivo.",
+    "hook": "Infostealer: malware que lee tus datos, como Gmail, desde tu dispositivo.",
     "term": "Infostealer",
-    "definition": "Malware que roba datos de un dispositivo infectado. Remus lee los correos no leídos de tu Gmail; un malware similar también podría robar cookies de sesión.",
-    "example": "Remus, un infostealer, descarga un módulo que instala una extensión falsa de Google Sheets para Chrome, la cual revisa Gmail cada minuto y envía los mensajes no leídos a los atacantes.",
-    "the_catch": "Cambiar tu contraseña no lo elimina. La extensión permanece instalada y puede volver a leer tu correo cuando inicies sesión nuevamente en ese dispositivo.",
-    "_en": "39851619f0b3f42c"
+    "definition": "Malware que roba datos de un dispositivo. Remus, un infostealer, envía tu Gmail sin leer a los atacantes mientras mantienes la sesión iniciada.",
+    "example": "Remus, un infostealer, descarga un módulo que instala una extensión falsa de Google Sheets en Chrome, la cual revisa Gmail cada minuto y envía el correo sin leer a los atacantes.",
+    "the_catch": "Cambiar tu contraseña no lo elimina. La extensión permanece instalada y puede volver a leer tu Gmail cuando vuelvas a iniciar sesión en ese dispositivo.",
+    "_en": "a72dcff408338fde"
   }
 }
