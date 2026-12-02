@@ -5,7 +5,7 @@
   "hook": "YouTube Ad Punisher reloads videos the moment an ad appears.",
   "hooks": [
     "YouTube Ad Punisher reloads videos the moment an ad appears.",
-    "Two reloads and the ad is gone."
+    "Its README claims two reloads and the ad is gone."
   ],
   "what_happened": "Its README says the extension records your playback time, reloads the page, and seeks back, so the video plays without the ad.",
   "why_it_matters": "The maker says it avoids anti-adblock detection and keeps your place, though some ads need up to three reloads.",
