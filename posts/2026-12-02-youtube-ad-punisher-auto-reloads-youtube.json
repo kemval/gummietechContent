@@ -1,0 +1,43 @@
+{
+  "post_type": "drop",
+  "domain": "browser extensions",
+  "colorway": "orbit",
+  "hook": "YouTube Ad Punisher reloads videos the moment an ad appears.",
+  "hooks": [
+    "YouTube Ad Punisher reloads videos the moment an ad appears.",
+    "Two reloads and the ad is gone."
+  ],
+  "what_happened": "The extension detects an ad, records the playback time, reloads the page, and seeks back so the video continues without ads.",
+  "why_it_matters": "It lets you watch YouTube without interruptions and without losing your place, even when ad blockers are blocked.",
+  "what_to_do": "Clone the repo with `git clone https://github.com/antonpictures/youtube-punisher.git`",
+  "the_catch": "Safari support is experimental and may not work reliably.",
+  "caption": "YouTube Ad Punisher automatically reloads a video when an ad appears, preserving your playback position so you watch ad‑free. Ever lost your place because of an ad?",
+  "keywords": [
+    "YouTube",
+    "ad blocker",
+    "extension"
+  ],
+  "hashtags": [
+    "#youtube",
+    "#adblock",
+    "#chromeextension",
+    "#gummietech"
+  ],
+  "alt_text": "The slides explain how YouTube Ad Punisher detects ads, captures the timestamp, reloads the page, and resumes playback without ads.",
+  "source_url": "https://github.com/antonpictures/youtube-punisher",
+  "code_url": "https://github.com/antonpictures/youtube-punisher",
+  "attribution": "GitHub",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "software",
+  "picked_because": "They would miss an easy tool that automatically skips YouTube ads by reloading the page, saving time and bandwidth for the massive YouTube audience.",
+  "es": {
+    "domain": "extensiones de navegador",
+    "hook": "YouTube Ad Punisher recarga los vídeos en el instante en que aparece un anuncio.",
+    "what_happened": "La extensión detecta un anuncio, registra el tiempo de reproducción, recarga la página y retrocede la reproducción para que el vídeo continúe sin anuncios.",
+    "why_it_matters": "Te permite ver YouTube sin interrupciones y sin perder tu posición, incluso cuando los bloqueadores de anuncios son bloqueados por la página.",
+    "what_to_do": "Clona el repositorio con `git clone https://github.com/antonpictures/youtube-punisher.git`",
+    "the_catch": "El soporte para Safari es experimental y puede no funcionar de forma fiable.",
+    "_en": "73438cdacdacb116"
+  }
+}
