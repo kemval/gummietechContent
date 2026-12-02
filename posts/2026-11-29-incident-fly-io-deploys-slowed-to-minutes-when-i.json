@@ -46,5 +46,8 @@
     "the_catch": "La solución del disco es solo un reinicio. Fly.io dice que nada impide que esos hosts se vuelvan a llenar, y un registro más rápido los hará llenarse más rápidamente.",
     "_en": "945828d6317b111a"
   },
-  "published_at": "2026-11-29"
+  "published_at": "2026-11-29",
+  "metrics": {
+    "asked_at": "2026-12-02"
+  }
 }

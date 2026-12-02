@@ -39,5 +39,6 @@
     "what_to_do": "Clona el repositorio, abre chrome://extensions, activa el modo de desarrollador y, a continuación, pulsa \"Cargar sin empaquetar\" y selecciona la carpeta youtube-punisher",
     "the_catch": "El soporte para Safari es experimental y puede no funcionar de forma fiable",
     "_en": "9284bc6375f91386"
-  }
+  },
+  "published_at": "2026-12-02"
 }
