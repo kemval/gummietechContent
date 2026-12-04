@@ -32,11 +32,13 @@ Decided by the owner on 2026-10-16 ("ciencia ya no"), with the beats settled on 
 
 | | beats (`score.py`) | what it covers |
 |---|---|---|
-| **Priority** | `ai`, `software`, `security`, `automation`, `robotics`, `computing`, `engineering` | AI and agents, programming and tools, flaws, patches, scams and privacy, data engineering and data science, chips, robots, and energy, batteries, materials and manufacturing *for technology* |
-| **Secondary** | `quantum`, `space` | quantum computing, and space as technology (rockets, satellites), drafted only when no priority row is left |
+| **Priority** | `ai`, `software`, `security`, `computing` | AI and agents, programming and tools, flaws, patches, scams and privacy, data engineering and data science, chips |
+| **Secondary** | `automation`, `robotics`, `engineering`, `quantum`, `space` | robots, energy, batteries, materials, vehicles and manufacturing (secondary since 2026-12-04), quantum computing, and space as technology (rockets, satellites): drafted only when no priority row is left |
 | **Out** | `science` | biology, medicine, physics, astronomy, climate, ecology, chemistry, mathematics: never queued |
 
 Mixed tech outlets (Ars Technica, MIT Technology Review, Tech Xplore, New Atlas) stay, and the beat filters out the science they carry. Pure-science sources were removed from `feeds/` (listed in `feeds/tier1_primary.yaml`). The mechanics are in `docs/decisions/tech-first.md`.
+
+**Known technology first (2026-12-04).** In one week the account drafted a Ford recall, a construction loader, a graphite process, a Tech Xplore storage prototype, an arXiv slide generator and a one-person YouTube extension from GitHub, and the owner did not want any of them. What the account posts first: launches in products people already know, open models from major labs, security only when millions are exposed, and the stories the tech world is talking about. Robots, materials and vehicles went to the secondary beats, and university press releases, papers and Show HN projects are kept for last: their feeds are marked `secondary: true` (Tech Xplore, ScienceDaily, MIT News, Nature Materials, Show HN and all of Tier 2), still read and scored, but drafted only when no other feed has a priority row left.
 
 ---
 
@@ -300,7 +302,7 @@ Every item scored 1–10 on four axes, plus relevance, which can lift it. Only i
 - **Visual potential** — is there an image, diagram, or video? No visual = hard to post. A diagram of how a system works, a benchmark chart or a before/after of a model's output counts — software is not text-only by default.
 - **Explainability** — can a smart non-expert get it in 5 slides?
 - **Surprise** — does it violate an intuition? This is the share driver.
-- **Relevance** (a lift, not an axis) — can a person who uses technology act on this: patch, avoid, download, turn on? (Since 2026-11-05; it asked "would they want to know this today?" before, which lifted makers' spec sheets.) At 8 or above it *is* the item's score; below, the mean of the four axes stands. It can raise a launch, never sink a finding.
+- **Relevance** (a lift, not an axis) — does this change something for many people, in a product or platform they already know? 9–10 is a launch from a maker millions use, an open model from a major lab, or a flaw or scam in something millions use; 7–8 a story the whole tech press is covering, or a major release of an established project; a personal project, a Show HN, a niche flaw or breach and a prototype nobody can use stay at 5 or below; vehicle and appliance recalls at 3 or below. (Since 2026-12-04. From 2026-11-05 it asked "can the reader act on this?", which lifted every flaw, recall and free repository; before that, "would they want to know this today?", which lifted makers' spec sheets.) At 8 or above it *is* the item's score; below, the mean of the four axes stands. It can raise a launch, never sink a finding.
 
 Reject automatically: funding rounds and acquisitions, hiring, firings and company drama, customer stories, opinion pieces, listicles, announcements that state no concrete capability, anything already covered by three or more large accounts. A release that publishes how it works — technical report, paper, method — scores on what it shows.
 
@@ -442,9 +444,9 @@ All sources below are free. Anything paid is flagged.
 
 Journalists write *from* these. Reading them directly puts you level with reporters and ahead of aggregators.
 
-**Company newsrooms** — for AI and tech, news drops here first: OpenAI, Google DeepMind, Google Research, Google's AI blog, Anthropic (news and research), Mistral, xAI, Cohere, Microsoft Research, NVIDIA (newsroom and developer blog), Apple (newsroom and Machine Learning Research), AWS Machine Learning, GitHub (AI blog and Copilot changelog), Hugging Face, Cloudflare, Waymo. Each declares where it `announces`, so its own page is labelled an announcement by code. Meta AI, Qwen, Z.ai and Xiaomi MiMo publish no live feed (2026-10-17); their launches arrive through Hacker News.
+**Company newsrooms** — for AI and tech, news drops here first: OpenAI, Google DeepMind, Google Research, Google's AI blog, Anthropic (news and research), Mistral, Cohere, Microsoft Research, NVIDIA (newsroom and developer blog), Apple (newsroom and Machine Learning Research), AWS Machine Learning, GitHub (AI blog and Copilot changelog), Hugging Face, Cloudflare, Waymo. Each declares where it `announces`, so its own page is labelled an announcement by code. Meta AI, Qwen, Z.ai, Xiaomi MiMo and, since 2026-12-04, xAI publish no live feed; their launches arrive through Hacker News.
 
-**Institutions and journals, tech only:** MIT News, NASA Technology, IEEE Spectrum, Nature Materials. The research-institution, journal and science-press feeds were removed on 2026-10-16 (Caltech, Berkeley, Max Planck, CERN, Fermilab, NASA and ESA science, Nature News, Science, Cell, PNAS, PLOS, Quanta, Scientific American, Phys.org).
+**Institutions and journals, tech only:** MIT News, NASA Technology, IEEE Spectrum, Nature Materials (MIT News and Nature Materials kept for last since 2026-12-04, see §0.1). The research-institution, journal and science-press feeds were removed on 2026-10-16 (Caltech, Berkeley, Max Planck, CERN, Fermilab, NASA and ESA science, Nature News, Science, Cell, PNAS, PLOS, Quanta, Scientific American, Phys.org).
 
 Most expose RSS at `/news/feed`, `/rss`, or `/feed`. Verify each URL loads before saving — publishers move these.
 
@@ -452,7 +454,9 @@ Most expose RSS at `/news/feed`, `/rss`, or `/feed`. Verify each URL loads befor
 
 Built 2026-09-19 as `feeds/tier2_preprints.yaml`. Since 2026-10-16 it is
 technology only: arXiv `cs.RO`, `cs.CL`, `cs.LG`, `cs.AI`, `cond-mat.mtrl-sci`,
-`quant-ph` and `physics.app-ph`, plus Hugging Face Daily Papers. The
+`quant-ph` and `physics.app-ph`, plus Hugging Face Daily Papers. Since
+2026-12-04 every Tier 2 feed is `secondary: true`: a Drop takes a paper only
+when no other feed has a priority row left (§0.1). The
 astronomy, biophysics and bioRxiv feeds were removed, and `quant-ph`'s physics
 is named `science` by the beat and never queued. The history below is how the
 tier was first built. This is the tier where the plan and the build diverge
