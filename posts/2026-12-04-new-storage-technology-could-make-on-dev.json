@@ -10,7 +10,7 @@
   ],
   "what_happened": "KAIST researchers created a storage device that also performs the computations needed for AI, letting personal assistants analyze data locally.",
   "why_it_matters": "It lets AI assistants quickly examine medical records and financial documents without sending them to external servers.",
-  "the_catch": "",
+  "the_catch": "Speed and power figures come mostly from simulation, backed by an FPGA prototype; the 2.12 W power figure is an estimate.",
   "caption": "A KAIST‑developed storage device can perform AI computations itself, enabling faster on‑device analysis of personal data. Local or cloud?",
   "keywords": [
     "edge AI",
@@ -25,9 +25,17 @@
   ],
   "alt_text": "The carousel explains that a new storage device can compute AI tasks itself, speeding up on‑device assistants.",
   "source_url": "https://techxplore.com/news/2026-11-storage-technology-device-ai-faster.html",
-  "attribution": "Tech Xplore",
+  "attribution": "Kang et al., MICRO (2026)",
   "peer_reviewed": false,
   "news_report": true,
   "beat": "computing",
-  "picked_because": "Readers would miss a breakthrough that lets personal devices run AI locally, improving speed and privacy for everyday apps"
+  "picked_because": "Readers would miss a breakthrough that lets personal devices run AI locally, improving speed and privacy for everyday apps",
+  "es": {
+    "domain": "ia de borde",
+    "hook": "Una unidad de almacenamiento que también ejecuta cálculos de IA.",
+    "what_happened": "Los investigadores de KAIST crearon una unidad de almacenamiento que también realiza los cálculos necesarios para la IA, lo que permite a los asistentes personales analizar datos localmente.",
+    "why_it_matters": "Los asistentes de IA pueden examinar rápidamente registros médicos y documentos financieros sin enviarlos a servidores externos.",
+    "the_catch": "Las cifras de velocidad y consumo provienen mayormente de simulaciones, respaldadas por un prototipo de FPGA; la cifra de potencia de 2,12 W es una estimación",
+    "_en": "faa51162760b625b"
+  }
 }
