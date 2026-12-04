@@ -122,10 +122,17 @@
 # study", and a Signal may carry it. ScienceDaily is left out on purpose:
 # it reprints institutions' press releases, which are not reporting.
 
+# `secondary: true` (2026-12-04) keeps a feed read and scored, but
+# draft.pick_row() takes its rows only when no other feed has one left on a
+# priority beat (verify_feeds.secondary_sources()). The owner found
+# university press releases, papers and one-person Show HN projects dry next
+# to launches and stories people already know. Remove the key to undo it.
+
 feeds:
 
   # --- research institutions ---
   - name: MIT News
+    secondary: true
     url: https://news.mit.edu/rss/feed
     topic: general
 
@@ -244,14 +251,17 @@ feeds:
   - name: GitHub Blog AI & ML
     url: https://github.blog/ai-and-ml/feed/
     topic: ai
-    announces: [github.blog/ai-and-ml/]
+    # 2026-12-04: links moved to blog.github.com, filed under whatever
+    # section the post belongs to (security/, news-insights/, ai-and-ml/),
+    # so the whole blog is the prefix; github.blog stays for older links.
+    announces: [github.blog/ai-and-ml/, blog.github.com/]
 
   # The Copilot label only; the full changelog is mostly minor UI changes.
   # github.blog/news-insights/product-news/feed/ was 129 days stale.
   - name: GitHub Changelog Copilot
     url: https://github.blog/changelog/label/copilot/feed/
     topic: ai
-    announces: [github.blog/changelog/]
+    announces: [github.blog/changelog/, blog.github.com/changelog/]
 
   # THIRD-PARTY. These three labs publish no feed (see the block at the top
   # of this file). github.com/Olshansk/rss-feeds (MIT) scrapes their news
@@ -366,10 +376,12 @@ feeds:
   # --- journals / science press ---
 
   - name: Nature Materials
+    secondary: true
     url: https://www.nature.com/nmat.rss
     topic: materials
 
   - name: Science Daily - Top Tech
+    secondary: true
     url: https://www.sciencedaily.com/rss/top/technology.xml
     topic: tech
 
@@ -411,6 +423,7 @@ feeds:
   # Science X's engineering/computing newsroom — same publisher as Phys.org,
   # measured zero URL overlap with it (different host).
   - name: Tech Xplore
+    secondary: true
     url: https://techxplore.com/rss-feed/
     topic: tech
     reports: [techxplore.com/news/]
