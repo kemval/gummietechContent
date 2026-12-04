@@ -5,11 +5,11 @@
   "hook": "A storage drive that also runs AI calculations.",
   "hooks": [
     "A storage drive that also runs AI calculations.",
-    "KAIST built a storage chip that does the computing itself.",
+    "KAIST built a drive that does the AI computing itself.",
     "The new device speeds up AI responses on personal devices."
   ],
-  "what_happened": "KAIST researchers created a storage device that also performs the computations needed for AI, letting personal assistants analyze data locally.",
-  "why_it_matters": "It lets AI assistants quickly examine medical records and financial documents without sending them to external servers.",
+  "what_happened": "KAIST researchers built an SSD that runs the attention step of retrieval-augmented AI inside the drive, so personal devices can answer from local data.",
+  "why_it_matters": "It keeps private data on the device: an assistant can search your files without sending them to outside servers.",
   "the_catch": "Speed and power figures come mostly from simulation, backed by an FPGA prototype; the 2.12 W power figure is an estimate.",
   "caption": "A KAIST‑developed storage device can perform AI computations itself, enabling faster on‑device analysis of personal data. Local or cloud?",
   "keywords": [
@@ -26,16 +26,16 @@
   "alt_text": "The carousel explains that a new storage device can compute AI tasks itself, speeding up on‑device assistants.",
   "source_url": "https://techxplore.com/news/2026-11-storage-technology-device-ai-faster.html",
   "attribution": "Kang et al., MICRO (2026)",
-  "peer_reviewed": false,
-  "news_report": true,
+  "peer_reviewed": true,
+  "news_report": false,
   "beat": "computing",
   "picked_because": "Readers would miss a breakthrough that lets personal devices run AI locally, improving speed and privacy for everyday apps",
   "es": {
-    "domain": "ia de borde",
-    "hook": "Una unidad de almacenamiento que también ejecuta cálculos de IA.",
-    "what_happened": "Los investigadores de KAIST crearon una unidad de almacenamiento que también realiza los cálculos necesarios para la IA, lo que permite a los asistentes personales analizar datos localmente.",
-    "why_it_matters": "Los asistentes de IA pueden examinar rápidamente registros médicos y documentos financieros sin enviarlos a servidores externos.",
-    "the_catch": "Las cifras de velocidad y consumo provienen mayormente de simulaciones, respaldadas por un prototipo de FPGA; la cifra de potencia de 2,12 W es una estimación",
-    "_en": "faa51162760b625b"
+    "domain": "ia en el borde",
+    "hook": "Una unidad de almacenamiento que también realiza cálculos de IA.",
+    "what_happened": "Los investigadores de KAIST construyeron un SSD que ejecuta, dentro del propio disco, el paso de atención de una IA aumentada con recuperación, para que los dispositivos personales puedan responder usando datos locales.",
+    "why_it_matters": "Así, los datos privados permanecen en el dispositivo: un asistente puede buscar en tus archivos sin enviarlos a servidores externos.",
+    "the_catch": "Las cifras de velocidad y consumo provienen mayormente de simulaciones, respaldadas por un prototipo de FPGA; la cifra de consumo de 2,12 W es una estimación.",
+    "_en": "1f42a2745af9ccc8"
   }
 }
