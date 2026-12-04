@@ -2,7 +2,7 @@
   "post_type": "drop",
   "domain": "auto safety",
   "colorway": "ember",
-  "hook": "Ford Bronco Sport exhaust cracks let carbon monoxide into the cabin.",
+  "hook": "Ford Bronco Sport exhaust cracks can let carbon monoxide into the cabin.",
   "hooks": [
     "Ford Bronco Sport exhaust cracks let carbon monoxide into the cabin.",
     "Ford says around 18 percent of these Escapes and Bronco Sports may be affected."
@@ -31,10 +31,10 @@
   "picked_because": "Readers would miss learning about a dangerous Ford recall that could expose drivers to carbon‑monoxide poisoning from exhaust leaks.",
   "es": {
     "domain": "seguridad automotriz",
-    "hook": "Las grietas del escape del Ford Bronco Sport dejan entrar monóxido de carbono en la cabina",
-    "what_happened": "Ford está retirando del mercado 270 179 unidades del Escape y 433 973 del Bronco Sport porque grietas en el cono de entrada del convertidor catalítico pueden dejar pasar monóxido de carbono a la cabina",
-    "why_it_matters": "Ford indica que, con el motor en ralentí mientras el vehículo está detenido, el monóxido de carbono en la cabina puede alcanzar niveles peligrosos. Dos personas murieron por intoxicación de monóxido de carbono",
+    "hook": "Las grietas en el escape del Ford Bronco Sport pueden permitir que el monóxido de carbono entre en la cabina.",
+    "what_happened": "Ford está realizando un recall de 270 179 unidades del Escape y 433 973 del Bronco Sport porque grietas en el cono de entrada del convertidor catalítico pueden permitir que el monóxido de carbono entre en la cabina.",
+    "why_it_matters": "Ford indica que mantener el motor en ralentí mientras el vehículo está detenido puede elevar el nivel de monóxido de carbono en la cabina a niveles peligrosos. Dos personas murieron por intoxicación por monóxido de carbono.",
     "the_catch": "Ford no espera una solución hasta el próximo año.",
-    "_en": "b74270df9c5bba95"
+    "_en": "76e7b75d32505829"
   }
 }
