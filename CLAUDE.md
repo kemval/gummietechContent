@@ -200,7 +200,7 @@ card; GitHub Models was retired 2026-07-30.
 to about eight runs a day; a daily cron always runs but 3–6 hours late.
 Nothing here may depend on punctual execution. A workflow that must land
 near an hour asks several times and gates the extra firings to no-ops
-(`daily.yml`'s shape); never tighten the interval instead.
+(`daily.yml`'s shape); never tighten the interval instead. Each weekday is its own cron line, so a firing that lands a day late is gated by the day it was for (`src/firing.py`, from `github.event.schedule`).
 → `docs/decisions/scheduler.md`
 
 **The runner is pinned to `ubuntu-24.04`, and `ubuntu-latest` is the bug.**
@@ -235,7 +235,11 @@ moved under it. → `docs/decisions/sheet-growth.md`
 **The account is technology only (2026-10-16), and the score is not where
 that lives.** `score.py` names each item's `beat`, and a `science` beat is
 never queued (`OUT_OF_SCOPE`); `draft.pick_row()` prefers `PRIORITY_BEATS`,
-then `SECONDARY_BEATS` (quantum, space). Do not move either into the score.
+then `SECONDARY_BEATS` (automation, robotics, engineering since
+2026-12-04; quantum, space). A feed marked `secondary: true` in `feeds/`
+(Tech Xplore, ScienceDaily, MIT News, Show HN, every arXiv list —
+`verify_feeds.secondary_sources()`) waits with them whatever its beat. Do
+not move either into the score.
 **Inside that, the pick varies (2026-11-16):** a Drop passes over the beats
 of the last `VARY_LAST_DROPS` (2) Drops, a Signal over a beat it already
 has `SIGNAL_PER_BEAT` (2) of — preferences, dropped when nothing else is
@@ -249,8 +253,10 @@ failure leaves the score's.
 → `docs/decisions/tech-first.md`, `docs/decisions/voice-and-selection.md`
 
 **Launches are news, and the voice is a doc.** `score.py` also asks for
-`relevance` (can someone who uses technology act on this — a fix to apply,
-a scam to avoid, a free tool to use? since 2026-11-05) — a lift,
+`relevance` (does it change something for many people, in a product they
+know — a launch from a maker millions use, an open model from a major lab,
+a flaw or scam in something millions use? since 2026-12-04; small projects
+and niche flaws are capped at 5, recalls at 3) — a lift,
 not a fifth axis: at `LIFT_AT` (8) it becomes the score, below it the mean
 of the four axes stands. Averaging it in was measured and gutted the queue.
 Funding, personnel news, drama, customer stories and capability-free

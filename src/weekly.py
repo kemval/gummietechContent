@@ -9,6 +9,8 @@ the one step a model does.
     python src/weekly.py brief <kind> [menu]           # the writer's instructions
     python src/weekly.py finish <kind> <draft> [menu]  # refuse a bad draft, or file it
 
+    due and finish take --day YYYY-MM-DD: the day a late cron firing was for.
+
 [menu] is a JSON file: the brief saves an incident's recent candidates
 there, and finish checks the pick and copies its credit from it.
 
@@ -63,8 +65,11 @@ POSTS_DIR = REPO_ROOT / "posts"
 CREDIT = ("source_url", "doi", "attribution", "peer_reviewed", "announcement",
           "news_report", "incident_report")
 
-# draft.PRIORITY_BEATS, restated rather than imported: draft.py pulls in the
-# LLM clients and gspread, and this runs before pip install. Posts drafted
+# Every technology beat a published Drop may carry: draft.PRIORITY_BEATS plus
+# the automation, robotics and engineering it moved to SECONDARY_BEATS on
+# 2026-12-04 (a published one is still worth explaining). Restated rather
+# than imported: draft.py pulls in the LLM clients and gspread, and this
+# runs before pip install. Posts drafted
 # before score.py named a beat have none, so the signal colorway — AI,
 # computing, software, robotics — stands in for it.
 TECH_BEATS = frozenset({"ai", "software", "security", "automation", "robotics",
@@ -1093,12 +1098,21 @@ def finish(name: str, draft: Path, today: date,
 
 
 def main(argv: list[str]) -> int:
+    # `--day YYYY-MM-DD` is the day the cron firing was for (firing.py),
+    # which a late firing's runner clock is not: due asks about that day's
+    # week and finish dates the file by it, so Sunday's post written on
+    # Monday still fills Sunday's week.
+    day = date.today()
+    if "--day" in argv:
+        at = argv.index("--day")
+        day = date.fromisoformat(argv[at + 1])
+        argv = argv[:at] + argv[at + 2:]
     command, name = (argv[1:3] + ["", ""])[:2]
     if name not in KINDS:
         print(__doc__, file=sys.stderr)
         return 2
     if command == "due":
-        found = due(KINDS[name], date.today())
+        found = due(KINDS[name], day)
         if found:
             print(f"This week already has one: {', '.join(p.name for p in found)}")
             return 1
@@ -1111,7 +1125,7 @@ def main(argv: list[str]) -> int:
         return 0
     if command == "finish" and len(argv) in (4, 5):
         menu = read_menu(Path(argv[4]) if len(argv) == 5 else None)
-        return finish(name, Path(argv[3]), date.today(), menu=menu)
+        return finish(name, Path(argv[3]), day, menu=menu)
     print(__doc__, file=sys.stderr)
     return 2
 

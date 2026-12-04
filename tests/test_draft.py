@@ -336,9 +336,10 @@ COL = {name: i for i, name in enumerate(HEADER)}
 
 def sheet_row(title: str, score: float, topic: str = "general",
               beat: str = "", status: str = "queued",
-              age_days: float = 1, published: str | None = None) -> list[str]:
+              age_days: float = 1, published: str | None = None,
+              source: str = "src") -> list[str]:
     when = (datetime.now(timezone.utc) - timedelta(days=age_days)).isoformat()
-    return [f"https://x/{title}", title, "", "src", topic,
+    return [f"https://x/{title}", title, "", source, topic,
             when if published is None else published, "",
             status, str(score), "", beat]
 
@@ -375,13 +376,42 @@ def test_science_is_taken_when_nothing_tech_is_queued():
 def test_quantum_and_space_wait_for_the_priority_beats():
     """2026-10-17: the owner made them secondary — technology, but second."""
     rows = [HEADER, sheet_row("rocket", 9.5, beat="space"),
-            sheet_row("battery", 8.0, beat="engineering"),
+            sheet_row("browser", 8.0, beat="software"),
             sheet_row("fossil", 9.9, beat="science")]
     _, item = draft.pick_row(rows, COL, None)
-    assert item["title"] == "battery"
+    assert item["title"] == "browser"
     rows[2][COL["status"]] = "drafted"
     _, item = draft.pick_row(rows, COL, None)
     assert item["title"] == "rocket"
+
+
+def test_a_car_recall_waits_for_the_priority_beats():
+    """2026-12-04: a Ford recall (engineering), a construction loader and a
+    graphite process were drafted in one week; the owner turned all three
+    down as off-topic."""
+    rows = [HEADER, sheet_row("ford-recall", 9.5, beat="engineering"),
+            sheet_row("loader", 9.0, beat="robotics"),
+            sheet_row("gemini-mac", 8.0, beat="ai")]
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "gemini-mac"
+    rows[3][COL["status"]] = "drafted"
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "ford-recall"
+
+
+def test_a_secondary_feed_waits_whatever_its_beat(monkeypatch):
+    """2026-12-04: Tech Xplore's press releases, arXiv papers and Show HN
+    repositories are read, but a Drop takes them last."""
+    monkeypatch.setattr(draft, "SECONDARY_SOURCES", frozenset({"Tech Xplore"}))
+    rows = [HEADER, sheet_row("storage-ai", 9.5, beat="computing",
+                              source="Tech Xplore"),
+            sheet_row("chrome-fix", 8.0, beat="security", source="Ars Technica"),
+            sheet_row("rocket", 9.9, beat="space")]
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "chrome-fix"
+    rows[2][COL["status"]] = "drafted"
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "rocket"     # both secondary: the score decides
 
 
 def test_a_tie_goes_to_the_newest_row():

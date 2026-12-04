@@ -28,7 +28,11 @@ on:
     # 06:17 UTC = 00:17 in America/Costa_Rica, which has no DST. Tuesday is
     # the glossary, Thursday the Breakdown, Sunday (cron's 0) a reference or
     # an incident — weekly.scheduled() says which.
-    - cron: '17 6,8,10,12 * * 0,2,4'
+    # One line per weekday, so `github.event.schedule` says which day a
+    # firing was for even when it lands the next day (src/firing.py).
+    - cron: '17 6,8,10,12 * * 0'
+    - cron: '17 6,8,10,12 * * 2'
+    - cron: '17 6,8,10,12 * * 4'
   workflow_dispatch:
     inputs:
       kind:
@@ -61,6 +65,7 @@ jobs:
     outputs:
       write: ${{ steps.check.outputs.write }}
       kind: ${{ steps.check.outputs.kind }}
+      day: ${{ steps.check.outputs.day }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -71,9 +76,15 @@ jobs:
         env:
           KIND: ${{ inputs.kind }}
           FORCE: ${{ inputs.force }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
+          # The day this firing was for: 2026-12-04, Thursday's landed on
+          # Friday and wrote nothing. A dispatch is for today.
+          DAY=$(python3 src/firing.py "$SCHEDULE")
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          echo "This firing is for $DAY."
           if [ -z "$KIND" ]; then
-            KIND=$(python3 -c 'import sys; sys.path.insert(0, "src"); from datetime import date; from weekly import scheduled; print(scheduled(date.today()))')
+            KIND=$(python3 -c 'import sys; sys.path.insert(0, "src"); from datetime import date; from weekly import scheduled; print(scheduled(date.fromisoformat(sys.argv[1])))' "$DAY")
           fi
           if [ -z "$KIND" ]; then
             echo "write=false" >> "$GITHUB_OUTPUT"
@@ -84,7 +95,7 @@ jobs:
           if [ "$FORCE" = "true" ]; then
             echo "write=true" >> "$GITHUB_OUTPUT"
             echo "force was asked for — writing a $KIND whatever posts/ holds."
-          elif python3 src/weekly.py due "$KIND"; then
+          elif python3 src/weekly.py due "$KIND" --day "$DAY"; then
             echo "write=true" >> "$GITHUB_OUTPUT"
           else
             echo "write=false" >> "$GITHUB_OUTPUT"
@@ -102,6 +113,11 @@ jobs:
     # fallback below can change it for every step after it.
     outputs:
       post: ${{ steps.file.outputs.post }}
+
+    # The day the firing was for (src/firing.py): finish dates the file by
+    # it, so a late Sunday firing still fills Sunday's week.
+    env:
+      DAY: ${{ needs.gate.outputs.day }}
 
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -247,7 +263,7 @@ jobs:
         id: first
         run: |
           set +e
-          python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json > /tmp/weekly/finish.log 2>&1
+          python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json --day "$DAY" > /tmp/weekly/finish.log 2>&1
           code=$?
           cat /tmp/weekly/finish.log
           if [ "$code" -eq 0 ]; then
@@ -307,7 +323,7 @@ jobs:
           REFUSED: ${{ steps.first.outputs.refused }}
         run: |
           if [ "$REFUSED" = "true" ]; then
-            python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json | tee finish.log
+            python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json --day "$DAY" | tee finish.log
           else
             cp /tmp/weekly/finish.log finish.log
           fi

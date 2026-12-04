@@ -30,6 +30,7 @@ feeds:
   # suits Wednesday's --run. No `reports`: a project page is neither a news
   # outlet nor a maker's newsroom, so these reach Drops, not the Signal.
   - name: Show HN 100+
+    secondary: true
     url: https://hnrss.org/show?points=100
     topic: tech
 

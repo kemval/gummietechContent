@@ -46,3 +46,19 @@ holds a post dated today. The worst case is the old behaviour; the best case
 is a message waiting before the day starts. Any workflow that must land near
 a particular hour needs the same shape. Do not tighten the interval instead:
 that is the `*/15` mistake, and it buys shedding on top of lateness.
+
+**A firing a whole day late is asked about by the day it was for
+(2026-12-04).** By December the lateness had grown to a day: weekly.yml's
+Tuesday firing landed Wednesday 02:44 UTC and Thursday's landed Friday 06:42,
+and both gates asked "what is written today?", got nothing and stopped, so
+the week's Breakdown was never written. daily.yml's Wednesday firing landed
+Thursday and drafted a plain Drop where the run post was owed. The runner's
+clock cannot tell a late firing from an on-time one, but
+`github.event.schedule` names the cron line that fired, so each workflow now
+has one line per weekday and `src/firing.py` turns the line into the day it
+was for. weekly.yml asks `due` about that day's week and `finish` dates the
+file by it, so Sunday's post written on Monday still fills Sunday's week.
+daily.yml decides Drop, run or Signal by it, and checks for a sibling's Drop
+under both that date and the runner's, because draft.py dates its file by
+the runner's clock. A cron line with several weekdays is refused, not
+guessed at.
