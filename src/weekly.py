@@ -210,14 +210,39 @@ def examples(directory: Path = POSTS_DIR) -> list[tuple[str, dict]]:
 
 # ----------------------------------------------------------- the breakdown
 
-def subject(directory: Path = POSTS_DIR) -> tuple[str, dict] | None:
+# HTTP statuses that mean the site refuses a robot, not that it is down. On
+# 2026-12-04 the week's subject was a Tech Xplore Drop: techxplore.com
+# answered 403 to every fetch, the writer rightly wrote nothing, and every
+# re-run would have picked the same Drop. A network error is not here: the
+# writer may still get through, and a subject is not skipped on a blip.
+BLOCKED = frozenset({401, 403, 451})
+
+
+def readable(url: str) -> bool:
+    """False when the source answers a browser's request with BLOCKED."""
+    import urllib.error
+    import urllib.request
+    from verify_feeds import HEADERS          # the feeds' browser User-Agent
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS),
+                                    timeout=20):
+            return True
+    except urllib.error.HTTPError as exc:
+        return exc.code not in BLOCKED
+    except (urllib.error.URLError, OSError, ValueError):
+        return True
+
+
+def subject(directory: Path = POSTS_DIR,
+            skip: frozenset[str] = frozenset()) -> tuple[str, dict] | None:
     """The published Drop this week's Breakdown explains, or None.
 
     A Drop says what happened; a Breakdown explains how, and the account
     deepening a story it already told is how the one on hallucination came
     about. Its paper has already passed a fact-check and the gate. Skipped:
-    any paper a Breakdown already covers, by DOI or by source URL. Tech
-    first, as draft.pick_row() is; then newest.
+    any paper a Breakdown already covers, by DOI or by source URL, and any
+    stem in `skip`, whose source would not let the writer in (readable()).
+    Tech first, as draft.pick_row() is; then newest.
     """
     covered = set()
     for post in every_post(directory):
@@ -227,6 +252,7 @@ def subject(directory: Path = POSTS_DIR) -> tuple[str, dict] | None:
     drops = [(stem, post) for stem, post in published(directory)
              if post.get("post_type") in ("drop", "run")
              and str(post.get("source_url", "")).strip()
+             and stem not in skip
              and not {str(post.get(f, "")).strip().lower()
                       for f in ("doi", "source_url")} & covered]
     tech = [d for d in drops if is_tech(d[1])]
@@ -573,11 +599,22 @@ def brief(name: str, directory: Path = POSTS_DIR,
                 for stem, post in examples(directory)] or ["  (none)"]
         return GLOSSARY_BRIEF.format(terms="\n".join(terms),
                                      menu="\n".join(menu))
-    found = subject(directory)
+    blocked: set[str] = set()
+    while (found := subject(directory, frozenset(blocked))) is not None \
+            and not readable(found[1].get("source_url", "")):
+        print(f"  skipped {found[0]}: {found[1].get('source_url')} refuses "
+              "automated reads, so the writer could not read it", file=sys.stderr)
+        blocked.add(found[0])
     if found is None:
-        raise SystemExit("No published Drop is left without a Breakdown. "
-                         "Write this week's by hand, or publish more Drops.")
+        raise SystemExit("No published Drop is left without a Breakdown"
+                         + (" whose source can be read" if blocked else "")
+                         + ". Write this week's by hand, or publish more Drops.")
     stem, post = found
+    # finish() reads the choice back instead of probing the sites again: a
+    # second probe could answer differently and credit another Drop.
+    if menu is not None:
+        menu.write_text(json.dumps([{"url": post.get("source_url", ""),
+                                     "stem": stem}], indent=2))
     return BREAKDOWN_BRIEF.format(stem=stem, hook=post.get("hook", ""),
                                   source_url=post.get("source_url", ""))
 
@@ -1046,8 +1083,9 @@ def built_from(name: str, post: dict, directory: Path,
         return ((f"evergreen #{row.rank}", incident_credit(row)) if row
                 else ("", {}))
     else:
-        found = subject(directory)
-        stem = found[0] if found else ""
+        chosen = [c["stem"] for c in menu or [] if c.get("stem")]
+        found = None if chosen else subject(directory)
+        stem = chosen[0] if chosen else (found[0] if found else "")
     return stem, read(directory / f"{stem}.json") or {}
 
 
