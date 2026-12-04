@@ -1,0 +1,33 @@
+{
+  "post_type": "drop",
+  "domain": "edge AI",
+  "colorway": "ember",
+  "hook": "A storage drive that also runs AI calculations.",
+  "hooks": [
+    "A storage drive that also runs AI calculations.",
+    "KAIST built a storage chip that does the computing itself.",
+    "The new device speeds up AI responses on personal devices."
+  ],
+  "what_happened": "KAIST researchers created a storage device that also performs the computations needed for AI, letting personal assistants analyze data locally.",
+  "why_it_matters": "It lets AI assistants quickly examine medical records and financial documents without sending them to external servers.",
+  "the_catch": "",
+  "caption": "A KAIST‑developed storage device can perform AI computations itself, enabling faster on‑device analysis of personal data. Local or cloud?",
+  "keywords": [
+    "edge AI",
+    "storage compute",
+    "on‑device AI"
+  ],
+  "hashtags": [
+    "#edgeai",
+    "#storagecompute",
+    "#ondeviceai",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that a new storage device can compute AI tasks itself, speeding up on‑device assistants.",
+  "source_url": "https://techxplore.com/news/2026-11-storage-technology-device-ai-faster.html",
+  "attribution": "Tech Xplore",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "computing",
+  "picked_because": "Readers would miss a breakthrough that lets personal devices run AI locally, improving speed and privacy for everyday apps"
+}
