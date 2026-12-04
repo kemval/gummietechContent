@@ -77,7 +77,7 @@ class Format(NamedTuple):
 
     `record` is what the post itself must carry; `entries` is what each object
     inside a `key` section must carry. `catch` says whether the format has a
-    slide that drops to --ink — the dark slide *is* the catch, so a format
+    slide that drops to --night — the dark slide *is* the catch, so a format
     with no single caveat has none. `by_hand` says draft.py does not write
     it — a person does, or for a term or a Breakdown weekly.yml — so it is
     never a Drop day's Drop, and "Another story" cannot draft another in its
@@ -85,6 +85,11 @@ class Format(NamedTuple):
 
     `en`/`es` are what the web archive calls the format, on each post's tag
     and on the filter that lists every post of it.
+
+    `instructions` says the post tells the reader what to do, so "you" is
+    its voice even when its credit is a maker's release: wording.py's
+    reader rule guards against promising access, and a guide's tool is one
+    the fact-check has checked is free and out.
     """
     template: str
     sections: tuple[Section, ...]
@@ -94,6 +99,7 @@ class Format(NamedTuple):
     by_hand: bool = False
     en: str = ""
     es: str = ""
+    instructions: bool = False
 
 
 # The hardware ladder of Sunday's "Can I run it?": the same machines, in this
@@ -109,6 +115,15 @@ LADDER = (
     "RTX 4060, 8 GB",
     "RTX 4090, 24 GB",
 )
+
+# A rung's line, after its colon, in words. sheet.html sets all five rungs on
+# one slide at the sheet's type size, which holds five one-line entries and
+# not five two-line ones: the 2026-10-18 sample fitted with lines of four to
+# eight words. Counted by render.word_budget(), the one budget, so the
+# writer's finish(), review.yml's auto-fix and proof.py all hold it.
+# 2026-11-15: it lived in weekly.py alone, the auto-fix lengthened every rung
+# to 12 words, and slide 2 overflowed its frame at the gate.
+MAX_RUNG_WORDS = 8
 
 
 # What each carousel format is made of, in the order a reader meets it.
@@ -231,6 +246,21 @@ FORMATS: dict[str, Format] = {
         Section("the_fix",    "The fix",     "El arreglo"),
         Section("the_catch",  "The catch",   "El detalle"),
     ), by_hand=True, en="Incident report", es="Informe de incidente"),
+    # Sunday's "Step by step" (2026-11-29): one free, practical tool anyone
+    # can use (an app, a setting, an open-source utility), what it does, and
+    # how to start, one step per slide. It is built on a published post or
+    # Signal item (`source_post`, whose credit weekly.finish() copies), but
+    # the steps come from the maker's own instructions, `steps_source`, which
+    # is never rendered: it is what the fact-check reads every step against,
+    # because a step the maker does not give is the error this format would
+    # otherwise publish weekly. The catch is a limit the source states: what
+    # it cannot do, what costs money, which platforms it skips.
+    "guide": Format("guide.html", (
+        Section("what_it_does", "What it does", "Qué hace"),
+        Section("steps",        "Step by step", "Paso a paso", many=True),
+        Section("the_catch",    "The catch",    "El detalle"),
+    ), record=(*RECORD, "source_post", "steps_source"),
+        by_hand=True, en="Step by step", es="Paso a paso", instructions=True),
     # A Drop whose paper ships its code, with one slide on running it. The
     # repo is required, and it is code_link()'s, never the model's: a run
     # post pointing at an invented repo is the worst wrong credit there is.

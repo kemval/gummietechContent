@@ -65,8 +65,8 @@ Gemini or Groq free tiers — never point `ingest.py` or `score.py` at a paid AP
 .github/actions/     notify-failure (one definition of "this run broke",
                      called by every scheduled workflow) · resolve-post
                      (one definition of "the post that is waiting") ·
-                     install-render-tools (Chromium + ffmpeg + poppler, bounded and
-                     retried against a crawling Ubuntu mirror) ·
+                     install-render-tools (Chromium + ffmpeg + poppler, off the
+                     Ubuntu mirror; apt only as a bounded fallback) ·
                      push-to-master (the one way a job pushes: rebase,
                      retry a race, fail on a conflict) · heartbeat (the
                      ping an outside watcher expects — see below) ·
@@ -77,8 +77,8 @@ Gemini or Groq free tiers — never point `ingest.py` or `score.py` at a paid AP
                      ingest.yml (feeds+scoring, 2h) · daily.yml (draft →
                      commit, Mon/Wed/Fri, Wed as `--run`; the Signal Sat) ·
                      weekly.yml (Claude writes Tue's term, Thu's
-                     Breakdown, Sun's "Can I run it?" or Incident
-                     Report by ISO week → commit) ·
+                     Breakdown, Sun's "Can I run it?", Incident
+                     Report or Step by step by ISO week → commit) ·
                      review.yml (fact-check · auto-fix ×2 · render
                      · proof · slide-proof · send — called, never scheduled) · recheck.yml (run
                      review.yml again on a held post) · fix.yml (apply the
@@ -142,6 +142,7 @@ templates/
   breakdown.html     8–10 slides; signal.html — the weekly roundup
   sheet.html         the cheat sheet, and Sunday's reference with its catch
   incident.html      Sunday's Incident Report, 8–9 slides
+  guide.html         Sunday's Step by step, 7–9 slides
   run.html           a Drop + the code slide; term.html — the glossary
   build.html         The Build's 9:16 kit, inside the reel and 4:5 grid crops
   reel.html          the same slides swiped through at 1080x1920
@@ -199,7 +200,7 @@ card; GitHub Models was retired 2026-07-30.
 to about eight runs a day; a daily cron always runs but 3–6 hours late.
 Nothing here may depend on punctual execution. A workflow that must land
 near an hour asks several times and gates the extra firings to no-ops
-(`daily.yml`'s shape); never tighten the interval instead.
+(`daily.yml`'s shape); never tighten the interval instead. Each weekday is its own cron line, so a firing that lands a day late is gated by the day it was for (`src/firing.py`, from `github.event.schedule`).
 → `docs/decisions/scheduler.md`
 
 **The runner is pinned to `ubuntu-24.04`, and `ubuntu-latest` is the bug.**
@@ -213,7 +214,8 @@ in `posts/` (`MAX_DUPLICATE_SKIPS` caps the walk). **Do not rebuild
 title-based deduplication** — it was measured and removed on 2026-09-21. A
 launch has no DOI, so its key is its maker's page: newsroom feeds declare
 `announces` prefixes (a maker with no feed, under `feedless_newsrooms`), and coverage that links an announcement already posted
-is a duplicate.
+is a duplicate. A security fix has neither a DOI nor a maker page, so its
+key is the first CVE its page names (`draft.lead_cve()`, recorded as `cve`).
 → `docs/decisions/dedup.md`
 
 **Drafting takes only fresh news.** `pick_row()` skips a queued row whose
@@ -233,12 +235,28 @@ moved under it. → `docs/decisions/sheet-growth.md`
 **The account is technology only (2026-10-16), and the score is not where
 that lives.** `score.py` names each item's `beat`, and a `science` beat is
 never queued (`OUT_OF_SCOPE`); `draft.pick_row()` prefers `PRIORITY_BEATS`,
-then `SECONDARY_BEATS` (quantum, space). Do not move either into the score.
-→ `docs/decisions/tech-first.md`
+then `SECONDARY_BEATS` (automation, robotics, engineering since
+2026-12-04; quantum, space). A feed marked `secondary: true` in `feeds/`
+(Tech Xplore, ScienceDaily, MIT News, Show HN, every arXiv list —
+`verify_feeds.secondary_sources()`) waits with them whatever its beat. Do
+not move either into the score.
+**Inside that, the pick varies (2026-11-16):** a Drop passes over the beats
+of the last `VARY_LAST_DROPS` (2) Drops, a Signal over a beat it already
+has `SIGNAL_PER_BEAT` (2) of — preferences, dropped when nothing else is
+queued — and a tied score goes to the stronger axes (`score.axes_mean()`),
+then the newest row. `security` is its own beat so a streak can be seen.
+**The score no longer has the last word (2026-11-20):** the lift saturates
+the top of the queue, so a Drop's top `FINALISTS` (8, at most 3 per beat)
+go to one call of the drafting model, which ranks them by what the reader
+would miss (`draft.editor_order()`); the walk takes that order, and any
+failure leaves the score's.
+→ `docs/decisions/tech-first.md`, `docs/decisions/voice-and-selection.md`
 
 **Launches are news, and the voice is a doc.** `score.py` also asks for
-`relevance` (can someone who uses technology act on this — a fix to apply,
-a scam to avoid, a free tool to use? since 2026-11-05) — a lift,
+`relevance` (does it change something for many people, in a product they
+know — a launch from a maker millions use, an open model from a major lab,
+a flaw or scam in something millions use? since 2026-12-04; small projects
+and niche flaws are capped at 5, recalls at 3) — a lift,
 not a fifth axis: at `LIFT_AT` (8) it becomes the score, below it the mean
 of the four axes stands. Averaging it in was measured and gutted the queue.
 Funding, personnel news, drama, customer stories and capability-free
@@ -290,6 +308,7 @@ copy them into a third place:
 --blush: #F9A8D4;   /* field, sparing */
 --sky:   #7FB2E5;   /* field */
 --amber: #F2B441;   /* field */
+--night: #121212;   /* the catch's field only (owner, 2026-11-29) */
 ```
 
 **Every carousel format and the reel are on design v2** (`slides.css`, 2026-09-28), **with v3's grid layer** (2026-09-30: hairline rules, a same-hue backdrop, outline ghosts, keyword callouts — see the note): Hubot
@@ -325,7 +344,7 @@ tech subject, so the grid varies by topic; `vary()` handles collisions:
 
 Invariants (`render.rhythm()` is them as code): `--ink` is the type on
 light slides; slide 2 is cream; the catch is the second-to-last
-slide and drops to `--ink`; first and last slides share a field; the middle
+slide and drops to `--night` (near-black, since 2026-11-29; it was `--ink`); first and last slides share a field; the middle
 alternates support and lead; every lead/support hue clears 4.5:1 against
 `--ink` (asserted in `tests/`); **no two consecutive posts share a field**
 (`render.vary()`, deterministic, comparing colour pairs, not names). `render.py --colorway <name>` overrides at
@@ -375,7 +394,7 @@ does not state. A source that cannot be read is a hold, not a pass.
 
 ```json
 {
-  "post_type": "drop | run | breakdown | term | sheet | reference | incident | signal",
+  "post_type": "drop | run | breakdown | term | sheet | reference | incident | guide | signal",
   "domain": "2-3 word field label, e.g. AI research, materials, astronomy",
   "colorway": "signal | orbit | bloom | ember",
   "hook": "",
@@ -419,7 +438,9 @@ does not state. A source that cannot be read is a hold, not a pass.
   peer-reviewed study". Code's alone (`draft.news_report()`), for Drops and
   Signal items; it outranks the model's `announcement`. Only declared
   outlets get it — an undeclared host may be a maker's page.
-- Written by code, never the model: `hooks`, `beat`, `code_url`, `doi`, `es`
+- Written by code, never the model: `hooks`, `beat`, `picked_because` (the
+  editor's reason, shown at the gate), `code_url`, `doi`, `cve`
+  (a security story's lead CVE, dedup's key for a fix), `es`
   (`translate.py`), `metrics` (`telegram.py`), and a run post's `post_type`
   (`draft.py --run`, only when a README was read). `published_at` is added only
   when the post goes live, and `draft.py` never emits it.
@@ -509,7 +530,8 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
 
 - `daily.yml` drafts Mon/Wed/Fri (and the Signal on Saturday), firing four
   times and gated to one draft per day; `force` is the override. Wednesday
-  passes `--run`, which falls back to a plain Drop when nothing links code.
+  passes `--run`, which falls back to a plain Drop when nothing links code
+  or the README gives nothing to run (`draft.settle_run()`).
 - `weekly.yml` writes Tuesday's term, Thursday's Breakdown and Sunday's
   reference or incident (`weekly.scheduled()`, by ISO week) the same way
   (four firings, one post, `kind` and `force` on dispatch). Claude writes
@@ -525,7 +547,13 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
   of uncovered post-mortem-like entries from `feeds/incidents.yaml` —
   `ingest: false`, so ingest.py never scores those status pages — and
   Claude picks one that states a cause and a fix, else the next uncovered
-  evergreen row marked as one, which code picks.
+  evergreen row marked as one, which code picks. A guide (Step by step,
+  2026-11-29) shows one free tool anyone can use: code lists published
+  posts from the last `GUIDE_DAYS` (30) no guide covers, Claude picks one,
+  and its steps come from the maker's own page (`steps_source`), which the
+  fact-check reads every step against. The three take turns by ISO week,
+  any of them fills the Sunday, and a scheduled reference or guide with no
+  candidate is written as the incident instead, in the same run.
   → `docs/decisions/sunday-rotation.md`
 - `review.yml` is the one reusable review; callers commit before calling it.
   Its only commit is the auto-fix's, so every caller grants `contents: write`.
@@ -585,8 +613,10 @@ held back, §8's decision at thirty posts. → `docs/decisions/measuring.md`
   unthrottled; missing credentials are a no-op.
 - `.github/actions/install-render-tools` is the only place Chromium,
   ffmpeg and poppler (for a PDF source the writer or fact-check must
-  read) are installed: five minutes an attempt, one retry, and every
-  caller's `timeout-minutes` leaves room for both.
+  read) are installed, and normally none comes from an Ubuntu mirror:
+  Playwright's CDN, the `imageio-ffmpeg` wheel, poppler's `.deb`s in
+  `actions/cache`. apt is the fallback — four minutes an attempt, one
+  retry on `archive.ubuntu.com`, room for both in every `timeout-minutes`.
 - Green is not safe, only "nothing obvious". Bot commits do not trigger
   `check.yml`.
 

@@ -11,6 +11,9 @@
 # file is marked peer_reviewed: false whatever Crossref or the model says,
 # and the template is required to show the flag (docs §7.2).
 #
+# Every entry is `secondary: true` (2026-12-04): a Drop takes a paper only
+# when no other feed has a row left on a priority beat. See tier1's note.
+#
 # --- why arXiv arrives over RSS and not the API docs §3 names ---
 #
 # The API (export.arxiv.org/api/query, sortBy=submittedDate) is what §3
@@ -94,23 +97,27 @@ feeds:
   # trusting it.
 
   - name: arXiv Robotics
+    secondary: true
     url: https://rss.arxiv.org/rss/cs.RO
     topic: robotics
 
   # The AI categories. Capped: see "why these categories" above.
   - name: arXiv Language Models
+    secondary: true
     url: https://rss.arxiv.org/rss/cs.CL
     topic: ai
     new_only: true
     max_items: 25
 
   - name: arXiv Machine Learning
+    secondary: true
     url: https://rss.arxiv.org/rss/cs.LG
     topic: ai
     new_only: true
     max_items: 25
 
   - name: arXiv AI
+    secondary: true
     url: https://rss.arxiv.org/rss/cs.AI
     topic: ai
     new_only: true
@@ -126,20 +133,24 @@ feeds:
   # votes, so ~15–20 rows a day, one or two score.py calls. Two in three
   # name a GitHub repo, which feeds Wednesday's run post.
   - name: Hugging Face Daily Papers
+    secondary: true
     url: https://huggingface.co/api/daily_papers?limit=100
     kind: hf_daily_papers
     topic: ai
     min_upvotes: 10
 
   - name: arXiv Materials
+    secondary: true
     url: https://rss.arxiv.org/rss/cond-mat.mtrl-sci
     topic: materials
 
   - name: arXiv Quantum
+    secondary: true
     url: https://rss.arxiv.org/rss/quant-ph
     topic: physics
 
   - name: arXiv Applied Physics
+    secondary: true
     url: https://rss.arxiv.org/rss/physics.app-ph
     topic: engineering
 

@@ -331,7 +331,7 @@ longer format needs no new palette decision:
 
 - `--ink` is the type, the frame and the dots on every light slide.
 - Slide 2 is always `--cream` — the rest slide.
-- **The catch is the second-to-last slide** and always drops to `--ink`; its
+- **The catch is the second-to-last slide** and always drops to `--night` (`--ink` until 2026-11-29); its
   frame and preprint flag carry the post's lead hue. `proof.py` finds it by
   its field rather than by its id, because it is slide 4 of a Drop and some
   other number of a Breakdown.
