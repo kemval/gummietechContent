@@ -35,5 +35,8 @@
     "the_catch": "Cambiar tu contraseña no lo elimina. La extensión permanece instalada y puede volver a leer tu correo cuando vuelvas a iniciar sesión en ese dispositivo.",
     "_en": "ae8e40b7fb7d1471"
   },
-  "published_at": "2026-12-01"
+  "published_at": "2026-12-01",
+  "metrics": {
+    "asked_at": "2026-12-04"
+  }
 }

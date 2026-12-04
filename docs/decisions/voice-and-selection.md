@@ -373,3 +373,35 @@ security items at 10, so the editor only ever compared flaws with flaws.
 gate. If **Why this story** is often a reason the owner disagrees with, fix
 the prompt. If the editor keeps picking what the score would have picked,
 it is not earning its call.
+
+## Known over niche (2026-12-04)
+
+**What prompted it.** The watch reported 21 of one day's 35 queued rows let
+in by relevance alone, and the week's drafts were a Ford recall, malware in
+GGUF files, a one-person "YouTube Ad Punisher" repository, a Tech Xplore
+storage prototype and an arXiv slide generator. The owner did not like them
+and named every kind: too much security, off-topic, dry papers, obscure
+repositories. They asked for launches from products people know, open
+models that matter, security only when millions are exposed, and the
+stories tech is talking about.
+
+**"Can the reader act" was too wide.** Almost any flaw, recall or free
+repository has a step a reader could take, so the 11-05 question lifted
+them all. The relevance question is now about reach: does this change
+something for many people, in a product they know? 9–10 is a launch from a
+maker millions use, an open model from a major lab, or a flaw or scam in
+something millions use; 7–8 is a story the whole tech press is covering or
+a major release of an established project; a personal project, a Show HN, a
+niche flaw or breach and a prototype nobody can use are capped at 5; recalls
+are 3 or below. The editor's prompt asks the same question.
+
+**Measured before shipping** on the 82 rows queued 12-02 to 12-04, re-scored
+read-only on Flash Lite with the new prompt: 32 stay queued at `LIFT_AT` 8,
+and the top ten at 9 were Gemini 4 Live, Chrome's 21-flaw update, Android
+17's fixes, Meta's AI labels on Instagram and Chrome's HTTPS push. Show HN
+projects, papers, Tech Xplore, single-company breaches and enterprise
+flaws (Veeam, Acronis, HPE) fell below 7. `LIFT_AT` 9, which the watch's
+lift line had suggested, kept 20 and cut WhatsApp blocking old iPhones,
+MiniMax-M4 and Nemotron (relevance 8) — so it stayed at 8. Rows already
+queued keep their old scores until they age out of the fresh window (ten
+days); the pick's half (`tech-first.md`) applies at once.
