@@ -159,3 +159,20 @@ def test_a_guide_is_built_on_an_offered_post_with_its_steps_from_the_maker(tmp_p
     bad = {"source_post": "2026-11-01-elsewhere", "steps": ["Open it."],
            "steps_source": "the README"}
     assert len(weekly.guide_problems(bad, tmp_path, today)) == 3
+
+
+def test_a_breakdown_skips_a_source_that_refuses_the_writer(tmp_path, monkeypatch):
+    """2026-12-04: the newest Drop came from Tech Xplore, which answered 403
+    to every fetch; the writer wrote nothing and a re-run would have picked
+    the same Drop. The brief skips it, and finish credits what it chose."""
+    for stem, url in (("2026-12-04-storage", "https://techxplore.com/a"),
+                      ("2026-12-03-gguf", "https://malspark.com/b")):
+        (tmp_path / f"{stem}.json").write_text(json.dumps({
+            "post_type": "drop", "beat": "security", "hook": "H",
+            "source_url": url, "published_at": stem[:10]}))
+    monkeypatch.setattr(weekly, "readable", lambda url: "techxplore" not in url)
+    menu = tmp_path / "menu.json"
+    assert "2026-12-03-gguf" in weekly.brief("breakdown", tmp_path, menu=menu)
+    stem, _ = weekly.built_from("breakdown", {}, tmp_path,
+                                weekly.read_menu(menu))
+    assert stem == "2026-12-03-gguf"
