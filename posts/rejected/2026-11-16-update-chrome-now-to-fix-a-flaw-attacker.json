@@ -1,0 +1,46 @@
+{
+  "post_type": "drop",
+  "domain": "browser security",
+  "colorway": "orbit",
+  "hook": "Chrome 157 fixes a zero‑day attackers are already exploiting.",
+  "hooks": [
+    "Chrome 157 fixes a zero‑day attackers are already exploiting.",
+    "Google says Chrome 157.0.8103.50 patches the zero‑day vulnerability."
+  ],
+  "what_happened": "Google released Chrome 157.0.8103.50 for desktop, fixing a high‑severity zero‑day use‑after‑free bug (CVE‑2026‑125350).",
+  "why_it_matters": "Google says an exploit for the flaw exists in the wild; a use‑after‑free can, in some cases, let attackers run their own code.",
+  "what_to_do": "Update Chrome via Settings → About Google Chrome and relaunch.",
+  "the_catch": "The update is rolling out over days and weeks; you can update manually. Google has not said who is exploiting it or how.",
+  "caption": "Google’s Chrome 157 update patches a high‑severity zero‑day use‑after‑free bug (CVE‑2026‑125350). Updated yet?",
+  "keywords": [
+    "chrome",
+    "security",
+    "update"
+  ],
+  "hashtags": [
+    "#chrome",
+    "#security",
+    "#zeroday",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that Chrome 157.0.8103.50 fixes a zero‑day vulnerability, why it matters, how to update, and notes the rollout limitation.",
+  "source_url": "https://www.malwarebytes.com/blog/bugs/2026/11/update-chrome-now-to-fix-a-flaw-attackers-are-exploiting",
+  "cve": "CVE-2026-125350",
+  "attribution": "Malwarebytes",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "software",
+  "es": {
+    "domain": "seguridad del navegador",
+    "hook": "Chrome 157 corrige una vulnerabilidad de día cero que ya está siendo explotada por los atacantes",
+    "what_happened": "Google lanzó Chrome 157.0.8103.50 para escritorio, corrigiendo una vulnerabilidad de día cero de alta gravedad del tipo uso después de liberar (CVE‑2026‑125350)",
+    "why_it_matters": "Google dice que ya existe un exploit de la vulnerabilidad en el mundo real; un uso después de liberar puede, en algunos casos, permitir a los atacantes ejecutar su propio código",
+    "what_to_do": "Actualiza Chrome desde Configuración → Acerca de Google Chrome y reinícialo",
+    "the_catch": "Google está implementando la actualización durante varios días y semanas; puedes actualizar manualmente. Google no ha dicho quién la está explotando ni cómo",
+    "_en": "7bf522a8c79bbf0b"
+  },
+  "rejected": {
+    "at": "2026-11-16",
+    "reason": ""
+  }
+}

@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """
 The weekly carousels Claude writes: Tuesday's glossary term, Thursday's
-Breakdown, and on Sunday, alternating by ISO week, "Can I run it?" or the
-Incident Report. What weekly.yml decides in code, around the one step a
-model does.
+Breakdown, and on Sunday, in turn by ISO week, "Can I run it?", the
+Incident Report or "Step by step". What weekly.yml decides in code, around
+the one step a model does.
 
     python src/weekly.py due <kind>             # exit 0 if this week still owes one
-    python src/weekly.py brief <kind>           # the writer's instructions
-    python src/weekly.py finish <kind> <draft>  # refuse a bad draft, or file it
+    python src/weekly.py brief <kind> [menu]           # the writer's instructions
+    python src/weekly.py finish <kind> <draft> [menu]  # refuse a bad draft, or file it
 
-<kind> is a key of KINDS: glossary, breakdown, reference or incident.
+    due and finish take --day YYYY-MM-DD: the day a late cron firing was for.
+
+[menu] is a JSON file: the brief saves an incident's recent candidates
+there, and finish checks the pick and copies its credit from it.
+
+<kind> is a key of KINDS: glossary, breakdown, reference, incident or guide.
 
 Neither is drafted by draft.py's free-tier model. A definition and a
 mechanism are exactly where a model invents a confident one, and docs §4
@@ -22,7 +27,10 @@ model is decided here, before and after it writes:
     writer picks from a list; a Breakdown's subject is a published Drop this
     file picks, tech first, that has no Breakdown yet; a reference's model
     is a fresh published AI post, or Signal item, the writer picks from a
-    list; an incident is the next evergreen row marked as one
+    list; an incident is a recent post-mortem the writer picks from a list
+    code fetched from feeds/incidents.yaml, or else the next evergreen row
+    marked as one; a guide's tool is a recent published post, or Signal
+    item, the writer picks from a list
   - a repeated term, a missing field, a mechanism of the wrong length
   - the credit. source_url, doi, attribution, peer_reviewed,
     announcement and news_report are copied
@@ -30,7 +38,9 @@ model is decided here, before and after it writes:
     credit is the one way a correct explanation still goes out wrong.
 
 Standard library, formats.py and evergreen.py only: `due` runs in the gate job, before
-anything is installed, and watch.py reads KINDS.
+anything is installed, and watch.py reads KINDS. The one exception is
+recent_incidents(), which imports verify_feeds inside itself; the write job
+installs requirements.txt before the brief.
 """
 
 from __future__ import annotations
@@ -43,7 +53,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import evergreen
-from formats import FORMATS, LADDER, PAIR, hashtags, unpaired
+from formats import FORMATS, LADDER, MAX_RUNG_WORDS, PAIR, hashtags, unpaired
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = REPO_ROOT / "posts"
@@ -55,24 +65,20 @@ POSTS_DIR = REPO_ROOT / "posts"
 CREDIT = ("source_url", "doi", "attribution", "peer_reviewed", "announcement",
           "news_report", "incident_report")
 
-# draft.PRIORITY_BEATS, restated rather than imported: draft.py pulls in the
-# LLM clients and gspread, and this runs before pip install. Posts drafted
+# Every technology beat a published Drop may carry: draft.PRIORITY_BEATS plus
+# the automation, robotics and engineering it moved to SECONDARY_BEATS on
+# 2026-12-04 (a published one is still worth explaining). Restated rather
+# than imported: draft.py pulls in the LLM clients and gspread, and this
+# runs before pip install. Posts drafted
 # before score.py named a beat have none, so the signal colorway — AI,
 # computing, software, robotics — stands in for it.
-TECH_BEATS = frozenset({"ai", "software", "automation", "robotics", "computing",
-                        "engineering"})
+TECH_BEATS = frozenset({"ai", "software", "security", "automation", "robotics",
+                        "computing", "engineering"})
 
 # ingest.MAX_STORY_AGE_DAYS, restated for TECH_BEATS' reason. The reason
 # draft.pick_row() has it applies on Sunday too: "can I run the model that
 # came out last month" is a question nobody is asking any more.
 FRESH_DAYS = 10
-
-# A rung's line, after its colon, in words. sheet.html sets all five rungs on
-# one slide at the sheet's type size, which holds five one-line entries and
-# not five two-line ones: the 2026-10-18 sample fitted with lines of four to
-# eight words. Refused in finish() rather than left to proof.py, which would
-# only say so at the gate.
-MAX_RUNG_WORDS = 8
 
 # An Incident Report's timeline entry is "<time>: <Sentence>". incident.html
 # sets the time as the slide's glass, broken over as many lines as set it
@@ -82,6 +88,13 @@ MAX_TIME_WORDS = 4
 # The benchmark lines after the ladder: docs' Benchmark Decoder, sharing the
 # post rather than taking a Sunday of its own.
 BENCHMARK_LINES = (2, 3)
+
+# A guide's steps, one slide each: fewer is not a walkthrough, more is a
+# manual nobody finishes on a phone. Its menu reaches back GUIDE_DAYS, not
+# FRESH_DAYS: a useful free tool is still useful a month on, and a week's
+# posts are mostly news, not tools.
+GUIDE_STEPS = (3, 5)
+GUIDE_DAYS = 30
 
 
 class Kind(NamedTuple):
@@ -95,19 +108,27 @@ class Kind(NamedTuple):
     weekday: int            # date.weekday(): Monday is 0
 
 
+SUNDAY = ("reference", "incident", "guide")
+
 KINDS: dict[str, Kind] = {
     "glossary":  Kind("term", ("term", "sheet"), 1),      # Tuesday
     "breakdown": Kind("breakdown", ("breakdown",), 3),    # Thursday
-    "reference": Kind("reference", ("reference",), 6),    # Sunday, even weeks
-    "incident":  Kind("incident", ("incident",), 6),      # Sunday, odd weeks
+    # One Sunday, one post: any of its kinds fills it. 2026-11-29: no candidate
+    # for the reference had downloadable weights, so weekly.yml wrote the
+    # incident instead, and the reference's later firings must see Sunday
+    # as filled rather than fail again.
+    "reference": Kind("reference", SUNDAY, 6),
+    "incident":  Kind("incident", SUNDAY, 6),
+    "guide":     Kind("guide", SUNDAY, 6),
 }
 
 
 def scheduled(day: date) -> str:
     """The kind written on this day, or "" for a day with none.
 
-    Two kinds share Sunday, and they take turns by ISO week, in KINDS order:
-    week 42 of 2026, the first Sunday with any, is a reference. The gate in
+    Three kinds share Sunday, and they take turns by ISO week, in KINDS
+    order: week 42 of 2026, the first Sunday with any, is a reference, and
+    week 48 is still one (42 and 48 are both 0 modulo 2 and 3). The gate in
     weekly.yml and watch.check_weekly() both ask here, so they agree about
     whose Sunday it is.
     """
@@ -229,8 +250,11 @@ def sources(today: date, directory: Path = POSTS_DIR) -> list[tuple[str, dict]]:
     since a week's model launches mostly reach this account as Signal items.
     Code cannot tell from a record whether a model's weights can be
     downloaded, so the writer chooses from this list and reads the source.
-    Only when nothing fresh is left does an older run post stand in. Its
-    repo is already verified, and running it is what the post is about. Any
+    Older run posts follow the fresh ones, so they stand in when no fresh
+    one has weights: their repos are already verified, and running the
+    model is what each is about. 2026-11-15: the one fresh post was a
+    Gemini privacy Drop, the run posts were hidden behind it, and the
+    writer had nothing it could build on. Any
     source a reference already covers is skipped, by DOI or by source URL.
     """
     covered = set()
@@ -267,7 +291,43 @@ def sources(today: date, directory: Path = POSTS_DIR) -> list[tuple[str, dict]]:
                 fresh.append((path.stem, post))
             elif post.get("post_type") == "run":
                 runs.append((path.stem, post))
-    return fresh or runs
+    return fresh + runs
+
+
+def guide_sources(today: date,
+                  directory: Path = POSTS_DIR) -> list[tuple[str, dict]]:
+    """What this Sunday's "Step by step" may be built on, newest first.
+
+    Published Drops, run posts and Signal items from the last GUIDE_DAYS,
+    on any beat, whose source no guide covers yet (posts/rejected/ too, so
+    a tool turned down at the gate does not come back). Code cannot tell
+    from a record whether a story is about a free tool anyone can use, so
+    the writer chooses from this list and reads the maker's own page.
+    """
+    covered = {str(post.get("source_url", "")).strip().lower()
+               for post in every_post(directory)
+               if post.get("post_type") == "guide"} - {""}
+
+    def fits(record: dict, stem: str) -> bool:
+        try:
+            drafted = date.fromisoformat(stem[:10])
+        except ValueError:
+            return False
+        url = str(record.get("source_url", "")).strip().lower()
+        return (bool(url) and url not in covered
+                and 0 <= (today - drafted).days <= GUIDE_DAYS)
+
+    found = []
+    for path, post in reversed(posts(directory)):
+        if not post.get("published_at"):
+            continue
+        if post.get("post_type") == "signal":
+            found += [(item_ref(path.stem, n), item) for n, item
+                      in enumerate(post.get("items") or [], start=1)
+                      if isinstance(item, dict) and fits(item, path.stem)]
+        elif post.get("post_type") in ("drop", "run") and fits(post, path.stem):
+            found.append((path.stem, post))
+    return found
 
 
 def resolve(ref: str, directory: Path = POSTS_DIR) -> dict:
@@ -283,20 +343,136 @@ def resolve(ref: str, directory: Path = POSTS_DIR) -> dict:
 
 # --------------------------------------------------------- the incident
 
-def incident(directory: Path = POSTS_DIR,
-             queue: Path = evergreen.QUEUE) -> evergreen.Row | None:
-    """The evergreen row this Sunday's Incident Report tells, or None.
+# 2026-11-09: the first Incident Reports told evergreen rows (Ariane 5,
+# Knight Capital 2012), and the owner wanted a failure readers may have
+# felt. So a recent post-mortem comes first, and the queue is the fallback.
+#
+# Two weeks, the rotation's own cadence: an incident Sunday comes every
+# other week, so a post-mortem published the Monday after one is still in
+# the window for the next.
+INCIDENT_FRESH_DAYS = 14
 
-    The first row marked `**Kind** — incident`, in the file's score order,
-    whose source no post in posts/ or posts/rejected/ already carries,
-    whether it was drafted as an Incident Report, a Drop or a Signal item.
-    """
+INCIDENT_FEEDS = REPO_ROOT / "feeds" / "incidents.yaml"
+
+# A shortlist, not a judgement: status pages post every degraded minute,
+# and these are the words of an entry that says why. Whether the operator
+# stated a cause and a fix is the writer's call, after reading it.
+POSTMORTEM_RE = re.compile(r"post-?mortem|post-incident|incident report|"
+                           r"root cause|availability report|caused by|"
+                           r"\boutage\b", re.I)
+
+
+def reads_like_postmortem(feed: dict, text: str) -> bool:
+    """Whether an entry belongs on the shortlist. A feed that publishes
+    nothing but incident write-ups declares `all_incidents: true` and skips
+    the keywords: 2026-11-11, Fly.io's infra log titles say what broke
+    ("…went read-only after etcd hit its space quota"), and only 3 of its
+    last 6 matched POSTMORTEM_RE. Widening the pattern instead would let
+    every degraded minute on the status pages through."""
+    return bool(feed.get("all_incidents")) or bool(POSTMORTEM_RE.search(text))
+
+# A status page's state, prefixed to its incident's title: "RESOLVED:" on
+# Google Cloud, "Incident:" on Slack. It is the page's state when the feed
+# was read, not the incident's name, and on 2026-11-09 the first recent
+# credit read "Google Cloud, “RESOLVED: Multiple services were…”".
+STATUS_PREFIX_RE = re.compile(r"^(?:(?:resolved|update[d]?|incident|"
+                              r"investigating|identified|monitoring)\s*:\s*)+",
+                              re.I)
+
+
+def incident_title(title: str) -> str:
+    """A feed entry's title as the credit names it: one line, without the
+    status page's state in front."""
+    return STATUS_PREFIX_RE.sub("", " ".join(title.split())).strip()
+
+
+# The draft's `source_pick` when no recent entry qualified.
+EVERGREEN = "evergreen"
+
+
+def covered_urls(directory: Path = POSTS_DIR) -> set[str]:
+    """Every source URL in posts/ and posts/rejected/, Signal items too."""
     covered = set()
     for post in every_post(directory):
         for record in (post, *(i for i in post.get("items") or []
                                if isinstance(i, dict))):
             if url := str(record.get("source_url", "")).strip().lower():
                 covered.add(url)
+    return covered
+
+
+def recent_incidents(today: date, directory: Path = POSTS_DIR,
+                     feeds: Path = INCIDENT_FEEDS) -> list[dict]:
+    """Uncovered entries from feeds/incidents.yaml in the last
+    INCIDENT_FRESH_DAYS that read like a post-mortem, newest first.
+
+    Each is {url, title, date, publisher}: what the credit is built from, so
+    the brief saves this list and finish() checks the pick against it. A
+    feed that cannot be fetched is skipped with a warning — the evergreen
+    row is still there.
+    """
+    import requests                                       # requirements.txt
+    import yaml
+    from verify_feeds import HEADERS, TIMEOUT, parse_feed  # browser UA
+
+    try:
+        entries = (yaml.safe_load(feeds.read_text()) or {}).get("feeds", [])
+    except (OSError, yaml.YAMLError) as exc:
+        print(f"  cannot read {feeds}: {exc} — telling an evergreen row "
+              f"instead. Restore the file.", file=sys.stderr)
+        return []
+    covered = covered_urls(directory)
+    found: dict[str, dict] = {}
+    for entry in entries:
+        try:
+            response = requests.get(entry["url"], headers=HEADERS,
+                                    timeout=TIMEOUT)
+            response.raise_for_status()
+        except requests.RequestException as exc:
+            print(f"  skipped {entry.get('name')}: {exc} — run python "
+                  f"src/verify_feeds.py --file feeds/incidents.yaml -v",
+                  file=sys.stderr)
+            continue
+        for item in parse_feed(entry, response.content).entries:
+            stamp = item.get("published_parsed") or item.get("updated_parsed")
+            link = str(item.get("link", "")).strip()
+            if not (stamp and link) or link.lower() in covered:
+                continue
+            day = date(*stamp[:3])
+            text = f"{item.get('title', '')} {item.get('summary', '')}"
+            if (0 <= (today - day).days <= INCIDENT_FRESH_DAYS
+                    and reads_like_postmortem(entry, text)):
+                found[link] = {
+                    "url": link,
+                    "title": incident_title(str(item.get("title", ""))),
+                    "date": day.isoformat(),
+                    "publisher": entry.get("publisher") or entry.get("name"),
+                }
+    return sorted(found.values(), key=lambda c: c["date"], reverse=True)
+
+
+def read_menu(path: Path | None) -> list[dict]:
+    """The recent incidents the brief offered, as it saved them."""
+    if path is None or not path.exists():
+        return []
+    try:
+        menu = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"  cannot read {path}: {exc} — only the evergreen row "
+              f"counts as offered.", file=sys.stderr)
+        return []
+    return [c for c in menu if isinstance(c, dict) and c.get("url")]
+
+
+def incident(directory: Path = POSTS_DIR,
+             queue: Path = evergreen.QUEUE) -> evergreen.Row | None:
+    """The evergreen row this Sunday's Incident Report falls back on, or None.
+
+    The first row marked `**Kind** — incident`, in the file's score order,
+    whose source no post in posts/ or posts/rejected/ already carries,
+    whether it was drafted as an Incident Report, a Drop or a Signal item.
+    """
+    covered = covered_urls(directory)
     try:
         text = queue.read_text()
     except OSError as exc:
@@ -319,11 +495,48 @@ def incident_credit(row: evergreen.Row) -> dict:
             "incident_report": True}
 
 
+def recent_credit(pick: dict) -> dict:
+    """The credit of a recent incident: the operator, its page's own title
+    and date, from the feed — never typed by the writer."""
+    day = date.fromisoformat(pick["date"])
+    return {"source_url": pick["url"],
+            "attribution": f"{pick['publisher']}, “{pick['title']}”, "
+                           f"{day.day} {day:%b %Y}",
+            "peer_reviewed": False,
+            "incident_report": True}
+
+
 # ---------------------------------------------------------------- the brief
 
+def incident_brief(recent: list[dict], row: evergreen.Row | None) -> str:
+    if not recent and row is None:
+        raise SystemExit("No recent post-mortem in feeds/incidents.yaml, and "
+                         "every evergreen row marked `**Kind** — incident` is "
+                         "already covered. Run the evergreen-scout agent for "
+                         "more, or write this Sunday's by hand.")
+    menu = "\n".join(f"  - {c['url']}  —  {c['publisher']}, {c['date']}: "
+                     f"{c['title']}" for c in recent) or "  (none)"
+    if row is None:
+        fallback = ("If none of them qualifies, say so in your final message "
+                    "and write nothing: the evergreen queue has no incident "
+                    "left.")
+    else:
+        fallback = INCIDENT_FALLBACK.format(
+            rank=row.rank, title=row.title, row=row.body.strip(),
+            source_url=evergreen.source_url(row.fields), evergreen=EVERGREEN)
+    if not recent:
+        fallback = "None is recent, so: " + fallback[0].lower() + fallback[1:]
+    return INCIDENT_BRIEF.format(days=INCIDENT_FRESH_DAYS, menu=menu,
+                                 fallback=fallback, evergreen=EVERGREEN,
+                                 words=MAX_TIME_WORDS)
+
+
 def brief(name: str, directory: Path = POSTS_DIR,
-          today: date | None = None) -> str:
-    """The writer's whole instruction, with the menu code already chose."""
+          today: date | None = None, menu: Path | None = None) -> str:
+    """The writer's whole instruction, with the menu code already chose.
+
+    An incident's menu of recent post-mortems is also saved to `menu`, for
+    finish() to check the pick and copy its credit from."""
     if name == "reference":
         found = sources(today or date.today(), directory)
         if not found:
@@ -339,17 +552,21 @@ def brief(name: str, directory: Path = POSTS_DIR,
                                       rungs=len(LADDER), words=MAX_RUNG_WORDS,
                                       lo=BENCHMARK_LINES[0],
                                       hi=BENCHMARK_LINES[1])
+    if name == "guide":
+        found = guide_sources(today or date.today(), directory)
+        if not found:
+            raise SystemExit(f"No published post from the last {GUIDE_DAYS} "
+                             "days is left without a guide. Write this "
+                             "Sunday's by hand, or skip it.")
+        menu = [f"  - {ref}  —  {rec.get('hook') or rec.get('claim', '')}  "
+                f"({rec.get('source_url', '')})" for ref, rec in found]
+        return GUIDE_BRIEF.format(menu="\n".join(menu), lo=GUIDE_STEPS[0],
+                                  hi=GUIDE_STEPS[1])
     if name == "incident":
-        row = incident(directory)
-        if row is None:
-            raise SystemExit("Every evergreen row marked `**Kind** — "
-                             "incident` is already covered. Run the "
-                             "evergreen-scout agent for more, or write this "
-                             "Sunday's by hand.")
-        return INCIDENT_BRIEF.format(rank=row.rank, title=row.title,
-                                     words=MAX_TIME_WORDS,
-                                     row=row.body.strip(),
-                                     source_url=evergreen.source_url(row.fields))
+        recent = recent_incidents(today or date.today(), directory)
+        if menu is not None:
+            menu.write_text(json.dumps(recent, indent=2, ensure_ascii=False))
+        return incident_brief(recent, incident(directory))
     if name == "glossary":
         terms = [f"  - {t}" for t in defined_terms(directory)] or ["  (none)"]
         menu = [f"  - {stem}  —  {post.get('hook', '')}"
@@ -380,7 +597,13 @@ Rules:
   - Do NOT write source_url, doi, attribution, peer_reviewed, announcement,
     news_report, es or published_at. Code copies the credit after you; the rest is not
     yours.
-  - Write /tmp/weekly/draft.json and no other file.
+  - WebFetch hands you a model's summary of a page, not the page. To read a
+    source in full, fetch it with curl into /tmp/weekly (`curl -fsSL
+    --max-time 30 -A "Mozilla/5.0" -o /tmp/weekly/source.html <url>`) and
+    Read that file; for a GitHub repo, curl its README from
+    raw.githubusercontent.com. A PDF saved there is read with Read.
+  - Write /tmp/weekly/draft.json and no other file, beyond the sources you
+    save in /tmp/weekly.
 """
 
 GLOSSARY_BRIEF = """\
@@ -527,30 +750,36 @@ Finish by printing the ref you built on and the hook.
 INCIDENT_BRIEF = """\
 Write this Sunday's Incident Report for @gummietech, an Instagram account on
 technology. It tells one real failure in production: what broke, when, why,
-how it was fixed, and what people usually get wrong about it. It explains a
-famous failure; it does not report news.
+how it was fixed, and what people usually get wrong about it. A recent one
+comes first: a failure readers may have felt, explained by the people who
+ran the system.
 
-It tells evergreen row #{rank} of docs/evergreen_queue.md, "{title}":
+Failures from the last {days} days, from the operators' own blogs and status
+pages (url, then publisher, date and title). Code shortlisted them by
+keyword only — most status-page entries are not post-mortems:
+{menu}
 
-{row}
+  1. Pick the one most readers will have noticed (a big platform, a long or
+     wide outage) whose page is the operator's own account and states both
+     what caused it and what was changed afterwards. A status entry that
+     only says "investigating" or "resolved", coverage of an outage, or a
+     post that only mentions one does not qualify.
+  2. {fallback}
+  3. Read the source in full. A timeline written from a summary is the
+     failure this format exists to avoid. If you cannot read it, say so in
+     your final message and write nothing.
 
 Read first:
-  - docs/evergreen_queue.md, "Before drafting any of these": the numbers
-    not to add apply to you
   - src/formats.py, the "incident" entry
   - docs/voice.md
-  - the source itself, {source_url}, in full. The row is a summary, and a
-    timeline written from a summary is the failure this format exists to
-    avoid. If you cannot read the source, say so in your final message and
-    write nothing.
 
 Write /tmp/weekly/draft.json with exactly these fields: post_type
-("incident"), domain, colorway, hook, what_broke, timeline (a list of 2 or
-3 entries, one slide each), root_cause, the_fix, the_catch, caption,
+("incident"), source_pick (the url you picked, exactly as listed above, or
+"{evergreen}"), domain, colorway, hook, what_broke, timeline (a list of 2
+or 3 entries, one slide each), root_cause, the_fix, the_catch, caption,
 keywords, hashtags, alt_text.
 
-  - hook may start from the row's Hook, but check every word of it against
-    the source.
+  - hook: check every word of it against the source.
   - what_broke is what people saw: the outage, the loss, the explosion, in
     the report's own figures.
   - timeline entries are in order, each "<time>: <Sentence>": the time as
@@ -560,12 +789,72 @@ keywords, hashtags, alt_text.
     does not state.
   - root_cause is the mechanism the report names, at the level a reader can
     follow. the_fix is what was changed afterwards, per the source.
-  - the_catch is what people usually get wrong about this incident, and the
-    source must support it. The row's own "The catch" is a good start.
+  - the_catch is what people usually get wrong about this incident (for a
+    recent one, what a reader would likely assume), and the source must
+    support it. An evergreen row's own "The catch" is a good start.
 
 {rules}
-Finish by printing the hook and one line on the root cause.
+Finish by printing source_pick, the hook and one line on the root cause.
 """.replace("{rules}", SHARED_RULES)
+
+GUIDE_BRIEF = """\
+Write this Sunday's "Step by step" for @gummietech, an Instagram account on
+technology. It shows one free, practical tool anyone can use (an app, a
+setting, an open-source utility) and how to start using it, one step per
+slide. The point is a post people save and then follow on their own phone
+or computer.
+
+Read first:
+  - src/formats.py, the "guide" entry
+  - docs/voice.md
+
+Published posts and Signal items you may build on (ref, then cover line or
+claim, then source), newest first:
+{{menu}}
+
+Then:
+  1. Pick the first one above that is about a tool a reader can use today
+     for free (a free tier that covers every step counts), without writing
+     code: privacy, security and everyday-use tools first. A cloud feature
+     behind a subscription, a product announced but not out yet, a library
+     for developers, or a story that only mentions a tool does not qualify.
+     If none of them qualifies, say so in your final message and write
+     nothing.
+  2. Find the maker's own instructions: its help page, its README or its
+     store listing, and read it in full. The steps come from there and
+     nowhere else; a step from memory or from coverage is the error the
+     fact-check blocks most. If you cannot read the maker's own
+     instructions, pick the next one rather than writing from coverage.
+  3. Write /tmp/weekly/draft.json with exactly these fields: post_type
+     ("guide"), domain, colorway, hook, what_it_does, steps, the_catch,
+     source_post (the ref above, exactly as written), steps_source,
+     caption, keywords, hashtags, alt_text.
+
+  - hook says what the reader gets, not the tool's name alone: "Stop apps
+    tracking you across iPhone apps in four taps".
+  - what_it_does is what the tool does for the reader, in the source's
+    own facts, and on which platforms.
+  - steps is a list of {{lo}} to {{hi}} strings, one slide each, in order.
+    Each starts with a capital and a verb ("Open Settings, then Privacy")
+    and names the buttons and menus as the maker's page names them.
+  - steps_source is the URL of the maker's page the steps come from.
+  - the_catch is a limit the source states: what it cannot do, what costs
+    money, which platforms it does not support. A caveat you infer is the
+    error the fact-check blocks most.
+  - caption ends in a one-word question, such as "Already using it?"
+
+{{rules}}
+Finish by printing the ref you built on, steps_source and the hook.
+""".replace("{{rules}}", SHARED_RULES).replace("{{", "{").replace("}}", "}")
+
+INCIDENT_FALLBACK = """\
+If none of them qualifies, tell evergreen row #{rank} of
+     docs/evergreen_queue.md instead, "{title}", and set source_pick to
+     "{evergreen}". Its source is {source_url}; read "Before drafting any of
+     these" in that file first, since the numbers not to add apply to you.
+
+{row}
+"""
 
 
 # ---------------------------------------------------------------- finishing
@@ -592,8 +881,11 @@ def required(kind: Kind) -> list[str]:
 
 
 def problems(name: str, post: dict, directory: Path = POSTS_DIR,
-             today: date | None = None) -> list[str]:
-    """Why this draft is not one weekly.yml may commit. Empty means fine."""
+             today: date | None = None,
+             menu: list[dict] | None = None) -> list[str]:
+    """Why this draft is not one weekly.yml may commit. Empty means fine.
+
+    `menu` is the recent incidents the brief offered (read_menu())."""
     kind = KINDS[name]
     found = []
     if post.get("post_type") != kind.post_type:
@@ -616,6 +908,14 @@ def problems(name: str, post: dict, directory: Path = POSTS_DIR,
     if name == "reference":
         found.extend(reference_problems(post, directory, today))
     if name == "incident":
+        pick = str(post.get("source_pick", "")).strip()
+        if pick == EVERGREEN:
+            if incident(directory) is None:
+                found.append("source_pick is \"evergreen\", but no evergreen "
+                             "incident row is left")
+        elif pick not in {c["url"] for c in menu or []}:
+            found.append(f"source_pick {pick!r} is neither one of the recent "
+                         f"incidents the brief offered nor \"{EVERGREEN}\"")
         steps = post.get("timeline")
         if not (isinstance(steps, list) and 2 <= len(steps) <= 3
                 and all(isinstance(s, str) and s.strip() for s in steps)):
@@ -632,13 +932,39 @@ def problems(name: str, post: dict, directory: Path = POSTS_DIR,
                 elif what.strip()[:1].islower():
                     found.append(f"timeline[{n}]'s sentence starts with a "
                                  f"capital: {what.strip()[:30]!r}")
+    if name == "guide":
+        found.extend(guide_problems(post, directory, today))
     if name == "breakdown":
         steps = post.get("mechanism")
         if not (isinstance(steps, list) and 2 <= len(steps) <= 3
                 and all(isinstance(s, str) and s.strip() for s in steps)):
             found.append("mechanism must be a list of 2 or 3 non-empty steps "
                          "— docs §1's 8 to 10 slides")
+    found.extend(over_budget(post))
     return found
+
+
+def over_budget(post: dict) -> list[str]:
+    """render.py's word budget, refused here rather than warned at render.
+
+    2026-11-09: the first recent incident left the writer with a 26-word
+    root_cause against 25. review.yml's auto-fix then refused the
+    fact-check's correction to a different field, because the post as a
+    whole was still over budget, and the false timeline line went to the
+    chat. A weekly draft has a rewrite to spend on it; an auto-fix has
+    none. Imported here, not at the top: render.py needs jinja2 and
+    playwright, which the write job installs before finish, and `due`
+    runs without them.
+    """
+    try:
+        from render import word_budget
+    except ImportError as exc:
+        print(f"  word budget not checked ({exc}) — run after "
+              f"pip install -r requirements.txt", file=sys.stderr)
+        return []
+    return [f"{where} is {count} words; the limit is {limit}. Shorten it by "
+            f"deleting words, never by adding a claim"
+            for where, count, limit in word_budget(post) if count > limit]
 
 
 def reference_problems(post: dict, directory: Path,
@@ -658,12 +984,6 @@ def reference_problems(post: dict, directory: Path,
     if tuple(terms[:len(LADDER)]) != LADDER:
         found.append(f"items must open on the hardware ladder, in order: "
                      f"{'; '.join(LADDER)}")
-    if long := [f"{t} ({len(line.split())} words)"
-                for t, line in (i.split(PAIR, 1) for i in items[:len(LADDER)]
-                                if PAIR in i)
-                if len(line.split()) > MAX_RUNG_WORDS]:
-        found.append(f"a machine's line is at most {MAX_RUNG_WORDS} words, so "
-                     f"the five fit one slide: {', '.join(long)}")
     lo, hi = BENCHMARK_LINES
     if not lo <= len(items) - len(LADDER) <= hi:
         found.append(f"after the ladder come {lo} or {hi} benchmark lines, "
@@ -682,15 +1002,46 @@ def reference_problems(post: dict, directory: Path,
     return found
 
 
-def built_from(name: str, post: dict, directory: Path) -> tuple[str, dict]:
+def guide_problems(post: dict, directory: Path,
+                   today: date | None = None) -> list[str]:
+    """Why a "Step by step" draft is not this Sunday's guide."""
+    found = []
+    ref = str(post.get("source_post", "")).strip()
+    if ref and ref not in {r for r, _ in guide_sources(today or date.today(),
+                                                       directory)}:
+        found.append(f"source_post {ref!r} is not one of the posts the brief "
+                     f"offered")
+    lo, hi = GUIDE_STEPS
+    steps = post.get("steps")
+    if not (isinstance(steps, list) and lo <= len(steps) <= hi
+            and all(isinstance(s, str) and s.strip() for s in steps)):
+        found.append(f"steps must be a list of {lo} to {hi} non-empty "
+                     f"strings — one slide each")
+    elif low := [n for n, s in enumerate(steps, start=1)
+                 if s.strip()[:1].islower()]:
+        found.append(f"each step starts with a capital: steps "
+                     f"{', '.join(map(str, low))}")
+    where = str(post.get("steps_source", "")).strip()
+    if where and not re.match(r"https?://\S+$", where):
+        found.append(f"steps_source must be the URL of the maker's page the "
+                     f"steps come from, not {where[:40]!r}")
+    return found
+
+
+def built_from(name: str, post: dict, directory: Path,
+               menu: list[dict] | None = None) -> tuple[str, dict]:
     """The published post (or Signal item) whose credit this draft carries:
     its name, for the log, and its record."""
     if name == "glossary":
         stem = str(post["example_post"]).strip()
-    elif name == "reference":
+    elif name in ("reference", "guide"):
         ref = str(post["source_post"]).strip()
         return ref, resolve(ref, directory)
     elif name == "incident":
+        pick = str(post.get("source_pick", "")).strip()
+        for candidate in menu or []:
+            if candidate["url"] == pick:
+                return pick, recent_credit(candidate)
         row = incident(directory)
         return ((f"evergreen #{row.rank}", incident_credit(row)) if row
                 else ("", {}))
@@ -701,7 +1052,7 @@ def built_from(name: str, post: dict, directory: Path) -> tuple[str, dict]:
 
 
 def finish(name: str, draft: Path, today: date,
-           directory: Path = POSTS_DIR) -> int:
+           directory: Path = POSTS_DIR, menu: list[dict] | None = None) -> int:
     """Refuse a bad draft, or stamp its credit and file it in posts/.
 
     The writer drafts outside the repo and this names the file, so the model
@@ -714,14 +1065,16 @@ def finish(name: str, draft: Path, today: date,
         print(f"{draft} is not a JSON object. Nothing has been committed; read "
               f"the writer's output in this log.", file=sys.stderr)
         return 1
-    if bad := problems(name, post, directory, today):
+    if bad := problems(name, post, directory, today, menu):
         print(f"Refusing {draft.name}:", file=sys.stderr)
         for line in bad:
             print(f"  - {line}", file=sys.stderr)
         print(f"Nothing has been committed. Dispatch weekly.yml with "
               f"kind={name} and force to write another.", file=sys.stderr)
         return 1
-    stem, source = built_from(name, post, directory)
+    stem, source = built_from(name, post, directory, menu)
+    # Spent: the credit below is what records where an incident came from.
+    post.pop("source_pick", None)
     for field in CREDIT:
         if field in source:
             post[field] = source[field]
@@ -734,7 +1087,7 @@ def finish(name: str, draft: Path, today: date,
     post["hashtags"] = hashtags(post.get("hashtags"))
     words = post["term"] if name == "glossary" else post["hook"]
     prefix = {"glossary": "glossary-", "reference": "reference-",
-              "incident": "incident-"}.get(name, "")
+              "incident": "incident-", "guide": "guide-"}.get(name, "")
     filed = f"{today.isoformat()}-{prefix}{slug(words)}"[:STEM_LIMIT].rstrip("-")
     path = directory / f"{filed}.json"
     path.write_text(json.dumps(post, indent=2, ensure_ascii=False) + "\n")
@@ -745,22 +1098,34 @@ def finish(name: str, draft: Path, today: date,
 
 
 def main(argv: list[str]) -> int:
+    # `--day YYYY-MM-DD` is the day the cron firing was for (firing.py),
+    # which a late firing's runner clock is not: due asks about that day's
+    # week and finish dates the file by it, so Sunday's post written on
+    # Monday still fills Sunday's week.
+    day = date.today()
+    if "--day" in argv:
+        at = argv.index("--day")
+        day = date.fromisoformat(argv[at + 1])
+        argv = argv[:at] + argv[at + 2:]
     command, name = (argv[1:3] + ["", ""])[:2]
     if name not in KINDS:
         print(__doc__, file=sys.stderr)
         return 2
     if command == "due":
-        found = due(KINDS[name], date.today())
+        found = due(KINDS[name], day)
         if found:
             print(f"This week already has one: {', '.join(p.name for p in found)}")
             return 1
         print(f"This week has no {name} yet.")
         return 0
-    if command == "brief":
-        print(brief(name))
+    # The optional last argument is where the brief saves an incident's
+    # menu and where finish reads it back; the other kinds ignore it.
+    if command == "brief" and len(argv) in (3, 4):
+        print(brief(name, menu=Path(argv[3]) if len(argv) == 4 else None))
         return 0
-    if command == "finish" and len(argv) == 4:
-        return finish(name, Path(argv[3]), date.today())
+    if command == "finish" and len(argv) in (4, 5):
+        menu = read_menu(Path(argv[4]) if len(argv) == 5 else None)
+        return finish(name, Path(argv[3]), day, menu=menu)
     print(__doc__, file=sys.stderr)
     return 2
 

@@ -28,9 +28,12 @@ term and the Breakdown are, and reviewed by `review.yml` like any post.
   never typed (`source_post`, "stem#N" for an item). Reading the sheet
   would also need gspread before the brief, and `weekly.py` is stdlib so
   that it runs before `pip install`.
-- **Fresh means `FRESH_DAYS` (10)**, the Drop's `MAX_STORY_AGE_DAYS`. When
-  nothing fresh is left, an older run post: its repo is verified and
-  running it is the subject.
+- **Fresh means `FRESH_DAYS` (10)**, the Drop's `MAX_STORY_AGE_DAYS`. Older
+  run posts are listed after the fresh posts: each repo is verified and
+  running it is the subject. They are always listed, not only when nothing
+  fresh is left (2026-11-15). Code cannot tell which fresh post has
+  weights, so one fresh privacy Drop hid every run post and the writer
+  had nothing to build on.
 - **Claude picks from a menu.** No record says whether a model's weights
   can be downloaded, so code lists the candidates and the writer reads the
   sources. A pick from outside the menu is refused by `finish`.
@@ -54,7 +57,10 @@ and two: the ladder is something to compare, and comparing across a swipe is
 harder. Five entries fit at the sheet's type size only while each is one
 line, so `MAX_RUNG_WORDS` (8) caps a rung's line and `finish` refuses a
 longer one. Leaving it to `proof.py` would have held the post at the gate
-instead.
+instead. The cap is part of `render.word_budget()` (2026-11-15), not a
+check of weekly.py's own. When only weekly.py held it, review.yml's
+auto-fix lengthened every rung to 12 words and passed its `--budget`
+guard, and slide 2 overflowed its frame at the gate.
 
 A refusal used to end the run, and a person had to dispatch the whole post
 again. Since this change, `weekly.yml` gives the writer one rewrite, with
@@ -115,6 +121,83 @@ is set again as the glass ghost. One layout option carries it, in
 `finish` refuses an entry that is not "<time>: <Sentence>", a time over
 `MAX_TIME_WORDS` (4) words, or a sentence that starts in lower case. The
 writer gets one rewrite.
+
+## Recent incidents first (2026-11-09)
+
+The first two Incident Reports told evergreen rows, Ariane 5 (1996) and
+Knight Capital (2012). The owner turned the second down: the point is a
+recent, relevant failure. So `weekly.recent_incidents()` now lists the last
+`INCIDENT_FRESH_DAYS` (14, the rotation's cadence) of entries from
+`feeds/incidents.yaml` that read like a post-mortem (`POSTMORTEM_RE`) and
+that no post carries yet. The writer picks the one most readers noticed
+whose page is the operator's own and states a cause and a fix, or answers
+`source_pick: "evergreen"` and tells the next row as before.
+
+- **Code shortlists, the writer judges.** Status pages post every degraded
+  minute, and whether one names a cause is reading, not a keyword.
+- **A feed of nothing but post-mortems skips the keywords** (2026-11-11).
+  Fly.io's infra log titles say what broke ("…went read-only after etcd
+  hit its space quota"), so only 3 of its last 6 matched `POSTMORTEM_RE`.
+  Its entry carries `all_incidents: true` (`reads_like_postmortem()`).
+  Widening the pattern instead would let the status pages' every degraded
+  minute through; set the flag only on a feed with nothing else in it.
+- **The credit is still code's.** The brief saves its menu to
+  `/tmp/weekly/menu.json` and `finish` copies the operator, the page's
+  title and its date from it; a pick outside the menu is refused, so the
+  rewrite gets one more go.
+- **`ingest: false` on the file.** These feeds are not stories for the
+  sheet: scoring every status entry would spend Gemini's daily cap on rows
+  score.py rejects. verify_feeds.py and watch.py still sweep them.
+- **Measured on 2026-11-09:** official post-mortems are rare. Cloudflare's
+  post-mortem tag was 192 days quiet, GitHub's availability report is
+  monthly, and Hacker News had one outage over 100 points in 30 days. Many
+  incident Sundays will still fall back to the queue; that is expected,
+  not a fault.
+- **The write job installs requirements.txt before the brief** now, for
+  feedparser and yaml. `due` still runs on the bare runner.
+
+## A reference with no subject tells the incident (2026-11-29)
+
+Week 48's six candidates were cloud features, app updates and two utilities,
+with no model whose weights anyone can download. The writer, rightly,
+wrote nothing, and the run failed. Its three later firings would have spent
+Claude quota failing the same way, and Sunday went empty.
+
+- **One Sunday, one post.** Both kinds' `slot` is `("reference",
+  "incident")`, so either one fills the Sunday for `due` and for
+  `watch.check_weekly()`.
+- **The workflow switches, not the writer.** When a scheduled reference
+  leaves no draft, `weekly.yml` writes the incident's brief, sets `KIND`
+  to incident in `GITHUB_ENV` and runs a second writer. One brief per
+  session keeps each writer's instructions single-minded. A reference
+  dispatched by hand still fails, because a person asked for that kind.
+- **The rotation does not move.** The next week is still whatever its ISO
+  week says, so two incidents can run back to back.
+- **Widening the reference past models was rejected.** On 2026-11-15
+  tinyworldformer's ladder had five identical rungs and was held. A tool
+  that runs anywhere gives a ladder that compares nothing.
+
+## Step by step, the third kind (2026-11-29)
+
+The owner asked, the same day, whether "Can I run it?" could take any
+runnable tool. It could not (above), so the tool got a format of its own.
+
+- **A third Sunday kind, `guide`.** `scheduled()` takes turns over three
+  ISO weeks in KINDS order. Week 48 is a reference either way, and past
+  Sundays are history, so nothing already posted changes its slot.
+- **Its menu reaches back `GUIDE_DAYS` (30)**, any beat, Drops, run posts
+  and Signal items no guide covers (rejected ones included). A useful
+  free tool is still useful a month on; news is not.
+- **`steps_source` is the maker's page**, never rendered, for the
+  fact-check (its guide section) to read every step against: the menu
+  names and the order are where a confident wrong guide gets in.
+- **`instructions` on the Format** lifts wording.py's reader rule for it.
+  That rule stops "you can" promising access to a maker's release; a
+  guide's tool is checked to be free and out, and "Open Settings" is the
+  format. The figure rule still holds.
+- **It falls back to the incident too**, in the same workflow step as the
+  reference.
+- **`posts/era-guide.json` is its fixture** in check.yml.
 
 ## Not built yet
 

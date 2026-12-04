@@ -243,6 +243,18 @@ document.fonts.ready.then(() => {
           fit(g, COLUMN, +g.dataset.max || 520); lift(); settle();
         }
       }
+      // No room left at all: a full slide (the sheet's whole-sheet page of
+      // eight rows, 2026-11-01) leaves a negative gap, fit() is handed a
+      // negative width, the browser ignores the negative size and "(save)"
+      // stayed full size over the last row. The word is decoration; the
+      // text is not. Drop it — the glass repaint below only paints what is
+      // still in the page. proof.py's check_ghosts() BLOCKs if one slips by.
+      const ink = g.getBoundingClientRect(), pad = parseFloat(g.style.fontSize) * .22 * k;
+      const hits = [...slide.querySelectorAll('.body')].some(b => {
+        const r = b.getBoundingClientRect();
+        return ink.top < r.bottom && ink.bottom + pad > r.top && ink.left < r.right && ink.right > r.left;
+      });
+      if (hits) g.remove();
     });
 
     // The cover: the spec row docks above the figure, or takes the bottom
@@ -250,11 +262,8 @@ document.fonts.ready.then(() => {
     const hook = slide.querySelector('.hook'), spec = slide.querySelector('.spec');
     if (hook && spec) {
       const figure = slide.querySelector('.figure');
-      // Clear of the spec row, and nothing in the hook wider than the hook:
-      // a boxed phrase cannot wrap, so a long one ("Decorrelation stretch")
-      // is what limits how large the hook can go.
-      const fits = () => hook.scrollWidth <= hook.clientWidth &&
-        [...hook.querySelectorAll('.sel')].every(s => s.getBoundingClientRect().right <= hook.getBoundingClientRect().right);
+      // Clear of the spec row, and no word in the hook wider than the hook.
+      const fits = () => hook.scrollWidth <= hook.clientWidth;
       const clears = () => bottom(hook) + 40 <= top(spec) && fits();
       if (figure) {
         const g = figure.querySelector('.giant'), q = figure.querySelector('.qual');
@@ -273,7 +282,7 @@ document.fonts.ready.then(() => {
         hook.style.fontSize = px + 'px';
         while (!clears() && px > 64) { px -= 4; hook.style.fontSize = px + 'px'; }
       }
-      // With or without a figure, a boxed phrase wider than the column
+      // With or without a glossary word, a word wider than the column
       // steps the hook down until it fits.
       for (let px = parseFloat(getComputedStyle(hook).fontSize); !fits() && px > 64; ) {
         px -= 4; hook.style.fontSize = px + 'px';

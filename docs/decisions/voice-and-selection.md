@@ -207,3 +207,201 @@ command that restores it, rather than drafting in no voice at all.
 `learn.py`. Saves and shares on Drops drafted after 2026-10-07 against the
 ones before. If launches drag the numbers down, the threshold or the
 relevance wording is the thing to change, not the voice file.
+
+## Useful over newsworthy (2026-11-05)
+
+**What prompted it.** The owner said the posts no longer felt relevant or
+useful. The posts agreed: of the 18 published from 10-12 to 11-01, nine were
+a company's own announcement, several of them spec sheets ("Apple says
+iPhone Duo's inner screen is 50 percent larger", "Google says Gemini 4
+Carbon is its strongest model yet"). The Signal of week 44 was four
+apple.com pages about one event; week 43 was three items about Anthropic.
+Asked what they wanted instead, the owner named practical guides, security
+and free tools: "something relevant that can be applied and that helps".
+
+**Relevance asks whether the reader can act.** The question was "would a
+curious person who uses technology want to know this today?", and a launch
+event answers yes to it. It is now "can they do, change, protect or decide
+something after reading it?": 9-10 for a flaw with a fix to apply, a scam
+going around, a free tool or open model to download, a setting millions can
+turn on or off. A maker's own figures (faster, brighter, more parameters, a
+benchmark it ran) are marketing unless the item says what a person can now
+do. Still a lift at `LIFT_AT`, for the reasons above.
+
+**The feeds had nothing to act on.** No security source was wired in, so a
+patch to install could not reach the queue whatever the prompt said.
+Added: BleepingComputer, Krebs on Security and Malwarebytes Labs
+(`tier1_primary.yaml`, as `reports`), and Show HN at 100 points
+(`tier3_signal.yaml`) for free tools.
+
+**Measured before shipping**, on 56 real rows from the last five days plus
+the new feeds' current items, scored with both prompts in mixed batches
+(Gemini 3.5 Flash Lite, which overloaded partway and failed over to Groq
+`gpt-oss-120b`, so part of the run is the drafting model's):
+
+| prompt | queued | from the new feeds |
+|---|---|---|
+| "want to know today" | 13 of 56 | 3 |
+| "can act on it" | 14 of 56 | 10 |
+
+In: a Zyxel zero-day with its fix, a backdoored Linux web server, the fake
+Apple Cash reward scam, 1.3 million backdoored TV boxes, a tool that prices
+a pre-built PC part by part, an open speech model. Out: a gut-inspired
+biobattery, an aerogel, an MIT vaccination system, "Google wants video AI to
+understand what people need". The queue kept its size. Two arXiv robotics
+rows also rose past 7 on the axes, with relevance 2: noise, not the change.
+
+**A Signal takes at most `SIGNAL_PER_SITE` (2) items from one site**
+(`draft.settled_candidates`). The site is what code knows, not the company,
+so coverage of a maker on a news site counts as that site's.
+
+**The risk this leaves.** Security now scores highest, and `pick_row()`
+takes the top score, so a run of breach stories is possible. Watch the
+next two weeks; if every Drop is a breach, the place to fix it is the
+pick, not the score.
+
+## What to do, on its own slide (2026-11-05)
+
+The same day, the owner asked that a security Drop say what to do. It is an
+optional `what_to_do` section of the Drop (`formats.py`), not a new
+`post_type`: everything that reads the table (word budget, translation,
+archive, gate) picked it up unchanged, and a new type would have meant a new
+archive filter and a second answer to "was today's Drop drafted". The slide
+goes before the catch, so the catch stays second to last and dark, and the
+rhythm is `rhythm(6)`, the one `run.html` already uses.
+
+It exists only when the source states a step. The prompt asks for `""`
+otherwise and `draft.validate()` drops the key, rather than holding an empty
+slide the way an empty catch is held: a Drop without a step is a whole post,
+and a step the source does not give is the worst claim this account could
+make, on the slide a reader acts on with their own device. The fact-check's
+§7e BLOCKs one.
+
+Tried on Malwarebytes' "Chrome 157 fixes 213 security issues" on Groq: the
+step came back as "Open Chrome Settings → About Google Chrome and click
+Relaunch to install version 157", which is the article's own instruction.
+The six slides passed `proof.py` but for the empty catch, which is the
+existing hold.
+
+The reel takes it as a sixth scene, timed exactly as the other five: the
+same `--scene` (3.5s), the same fade and rise, the cover's return moved one
+scene later (`--scenes` on the stage). Nothing the owner approved on the
+five-scene reel changed. The Chrome 157 draft rendered at 21.5s, passed
+every frame's safe-zone and flag checks, and its first and last frames
+match at 44 dB PSNR, so the loop has no seam.
+
+## The pick varies (2026-11-16)
+
+**What prompted it.** The streak the 11-05 note warned about came. From
+11-06 every Drop was security or privacy (D-Link zero-days, Outlook and
+DMARC, Gemini and Drive, CastleRAT, then Patch Tuesday after the car
+tracking draft and a Chrome patch were turned down at the gate), and both
+Signals since were five security items each. October had done the same
+with launches. The owner asked how the choosing could improve.
+
+**Why the pick and not the score.** On the live sheet that day, 216 rows
+were fresh and queued, and 36 of the top 45 scored exactly 9.00, nearly
+all security. Once relevance lifts a row, it is the row's whole score, so
+the axes stop counting and a tie went to the newest row: in practice the
+latest BleepingComputer item (41 of the 216). "Windows Server 2016 reaches
+end of support" (`n2 v2 e8 s2 r9`) tied a free open-source app
+(`n8 v8 e9 s8 r9`). And nothing about the pick knew what had gone out.
+
+**What changed, all in `draft.pick_row()`:**
+
+- **A tie goes to the stronger axes**, read back from the row's note
+  (`score.axes_mean()`), then to the newest row as before.
+- **A Drop passes over the beats of the last `VARY_LAST_DROPS` (2)
+  Drops** (`recent_drop_beats()`, run posts included, in
+  `render.post_order()` because `posts/era*.json` are undated fixtures).
+  **A Signal passes over a beat it already has `SIGNAL_PER_BEAT` (2) of.**
+  Both are preferences: when nothing else is queued, the beat repeats with
+  a note in the log, rather than the Drop going undrafted or the Signal
+  going out short. Every queued row has cleared `THRESHOLD`, so the row
+  taken instead is still one score.py called worth posting.
+- **`security` is a beat**, split out of `computing`, because a streak the
+  beats cannot name is one this rule cannot see. Rows already queued keep
+  the beat they were given; `score.py --beats --again` re-names them, and
+  without it they age out of the 10-day window by about 11-26.
+
+**Not changed, on purpose.** The score and the relevance prompt. Much of
+what scores 10 is enterprise gear the reader does not own (Barracuda ESG,
+N-able, Check Point, Cisco BroadWorks, the D-Link DGS-3130 that went out);
+asking relevance whether the reader owns the thing is a prompt change, so
+it waits for a measured re-score on real rows, as the 10-07 and 11-05
+changes did.
+
+**Settled by** the next two weeks of Drops: if every one is still a single
+subject under a different beat name, the beat rule is the thing to tighten.
+
+## An editor ranks the finalists (2026-11-20)
+
+**What prompted it.** The owner said some picks were not interesting. The
+first guess was that `visual` and `explain`, two axes that ask how easy a
+story is to make slides of, were carrying dull stories. The sheet said
+otherwise. Of the eight Drops and run posts from 11-01 to 11-18, seven won
+on the relevance lift, where the axes do not count, and the winners' `visual`
+was low (2 to 6). The real problem was saturation: of the 280 fresh queued
+rows, 218 were lifted and 228 sat at 8 or above, mostly security at 9 or
+10. The score had stopped choosing. The tie-break did (the axes mean, then
+the newest row), and Flash Lite scoring rows one at a time never sees two
+stories side by side.
+
+An outside proposal suggested a weighted six-axis score. That was not
+taken: it averages relevance in, which is what gutted the queue on 10-07.
+Its finalist evaluator was taken.
+
+**What changed.** For a Drop drawn from the sheet, `settled_candidates()`
+takes the top `FINALISTS` (8) of `ranked_pool()`, at most
+`FINALISTS_PER_BEAT` (3) per beat while other beats are queued, and asks the
+drafting model once to rank them by "if this is not posted today, what would
+the reader miss?" (`EDITOR_PROMPT`). The walk then takes the editor's order,
+so a duplicate among the finalists falls to the editor's next pick, not the
+score's. The reason for the pick is written as `picked_because`, code's
+alone, and shown at the gate as **Why this story**.
+
+- One request a Drop, on the provider already configured. No new key, no
+  new quota.
+- Any failure (network, quota, a reply that is not the ranking) prints a
+  warning and leaves the score order exactly as it was.
+- A Signal, `--row`, `--url` and `--evergreen` never ask the editor.
+
+The per-beat cap came from the first live run: all eight finalists were
+security items at 10, so the editor only ever compared flaws with flaws.
+
+**Settled by** the Drops of the next two weeks and the owner's read at the
+gate. If **Why this story** is often a reason the owner disagrees with, fix
+the prompt. If the editor keeps picking what the score would have picked,
+it is not earning its call.
+
+## Known over niche (2026-12-04)
+
+**What prompted it.** The watch reported 21 of one day's 35 queued rows let
+in by relevance alone, and the week's drafts were a Ford recall, malware in
+GGUF files, a one-person "YouTube Ad Punisher" repository, a Tech Xplore
+storage prototype and an arXiv slide generator. The owner did not like them
+and named every kind: too much security, off-topic, dry papers, obscure
+repositories. They asked for launches from products people know, open
+models that matter, security only when millions are exposed, and the
+stories tech is talking about.
+
+**"Can the reader act" was too wide.** Almost any flaw, recall or free
+repository has a step a reader could take, so the 11-05 question lifted
+them all. The relevance question is now about reach: does this change
+something for many people, in a product they know? 9–10 is a launch from a
+maker millions use, an open model from a major lab, or a flaw or scam in
+something millions use; 7–8 is a story the whole tech press is covering or
+a major release of an established project; a personal project, a Show HN, a
+niche flaw or breach and a prototype nobody can use are capped at 5; recalls
+are 3 or below. The editor's prompt asks the same question.
+
+**Measured before shipping** on the 82 rows queued 12-02 to 12-04, re-scored
+read-only on Flash Lite with the new prompt: 32 stay queued at `LIFT_AT` 8,
+and the top ten at 9 were Gemini 4 Live, Chrome's 21-flaw update, Android
+17's fixes, Meta's AI labels on Instagram and Chrome's HTTPS push. Show HN
+projects, papers, Tech Xplore, single-company breaches and enterprise
+flaws (Veeam, Acronis, HPE) fell below 7. `LIFT_AT` 9, which the watch's
+lift line had suggested, kept 20 and cut WhatsApp blocking old iPhones,
+MiniMax-M4 and Nemotron (relevance 8) — so it stayed at 8. Rows already
+queued keep their old scores until they age out of the fresh window (ten
+days); the pick's half (`tech-first.md`) applies at once.

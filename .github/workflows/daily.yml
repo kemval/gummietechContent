@@ -63,7 +63,14 @@ on:
     # 06:17 UTC = 00:17 in America/Costa_Rica, which does not observe DST, so
     # none of these drift across the year. The offset minute is deliberate:
     # the top of the hour is the most contended slot on GitHub's scheduler.
-    - cron: '17 6,8,10,12 * * 1,3,5,6'
+    #
+    # One line per weekday, so `github.event.schedule` says which day a
+    # firing was for even when it lands the next day (src/firing.py): on
+    # 2026-12-03 Wednesday's landed on Thursday and drafted no run post.
+    - cron: '17 6,8,10,12 * * 1'
+    - cron: '17 6,8,10,12 * * 3'
+    - cron: '17 6,8,10,12 * * 5'
+    - cron: '17 6,8,10,12 * * 6'
   workflow_dispatch:
     inputs:
       force:
@@ -125,15 +132,20 @@ jobs:
         env:
           FORCE: ${{ inputs.force }}
           SIGNAL: ${{ inputs.signal }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          read -r today weekday week year <<< "$(python3 -c "from datetime import date; d = date.today(); c = d.isocalendar(); print(f'{d:%Y-%m-%d} {c.weekday} {c.week:02d} {d.year}')")"
+          # `today` is the day this firing was for (src/firing.py), `landed`
+          # the runner's: draft.py dates the file by the second, so a late
+          # firing's sibling has to look under both.
+          read -r today weekday week year landed <<< "$(python3 -c "import sys; sys.path.insert(0, 'src'); from datetime import date; from firing import intended_day; d = intended_day(sys.argv[1], date.today()); c = d.isocalendar(); print(f'{d:%Y-%m-%d} {c.weekday} {c.week:02d} {d.year} {date.today():%Y-%m-%d}')" "$SCHEDULE")"
+          echo "This firing is for $today (landed $landed)."
 
           if [ "$SIGNAL" = "true" ] || [ "$weekday" = "6" ]; then
             echo "signal=true" >> "$GITHUB_OUTPUT"
             pattern="posts/$year-*-signal-week-$week.json"
           else
             echo "signal=false" >> "$GITHUB_OUTPUT"
-            pattern="posts/$today-*.json"
+            pattern="posts/$today-*.json posts/$landed-*.json"
           fi
           # Read on the same date the gate decided on, so a firing that lands
           # after midnight UTC cannot draft Thursday's Drop as a run post.
@@ -157,10 +169,12 @@ jobs:
           # so it can share a Drop day's date without being its Drop — on
           # 2026-09-28 one did, and no Drop was drafted. So is a glossary term
           # or a cheat sheet: formats.by_hand() is the one list, stdlib only,
-          # and watch.owes() asks it too. A Signal's name says what it is.
-          if [ -e "$1" ] && [ "$weekday" != "6" ] && [ "$SIGNAL" != "true" ]; then
+          # and watch.owes() asks it too. A Signal's name says what it is,
+          # and a late Friday firing landing on Saturday must not take
+          # Saturday's Signal for its Drop. Unmatched globs are dropped here.
+          if [ "$weekday" != "6" ] && [ "$SIGNAL" != "true" ]; then
             # shellcheck disable=SC2046 # one path per word; draft.py names have no spaces
-            set -- $(python3 -c 'import json, sys; sys.path.insert(0, "src"); from formats import by_hand; print(*(p for p in sys.argv[1:] if not by_hand(json.load(open(p)))))' "$@")
+            set -- $(python3 -c 'import json, os, sys; sys.path.insert(0, "src"); from formats import by_hand; print(*sorted({p for p in sys.argv[1:] if os.path.exists(p) and not by_hand(post := json.load(open(p))) and post.get("post_type") != "signal"}))' "$@")
           fi
           if [ -n "${1:-}" ] && [ -e "$1" ]; then
             echo "draft=false" >> "$GITHUB_OUTPUT"

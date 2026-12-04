@@ -26,6 +26,10 @@
   --blush:  #F9A8D4;
   --sky:    #7FB2E5;
   --amber:  #F2B441;
+  /* The catch's field, and only that: a neutral near-black under cream
+     type (about 17:1). Until 2026-11-29 the catch dropped to --ink, and
+     the owner never liked it brown; --ink stays the type on light fields. */
+  --night:  #121212;
 
   /* GitHub's open-source type system (2026-09-30): display, body and
      labels. The owner chose it from four OFL tech systems set in one

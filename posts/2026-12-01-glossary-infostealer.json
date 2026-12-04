@@ -1,0 +1,42 @@
+{
+  "post_type": "term",
+  "domain": "security",
+  "colorway": "bloom",
+  "hook": "Infostealer: malware that reads your data, like Gmail, from your device.",
+  "term": "Infostealer",
+  "definition": "Malware built to steal data from an infected device. Malwarebytes calls Remus one; its fake Chrome extension sends unread Gmail to attackers.",
+  "example": "Remus, an infostealer, downloads a module that installs a fake Google Sheets Chrome extension, which checks Gmail every minute and sends unread mail to attackers.",
+  "the_catch": "Changing your password does not remove it. The extension stays installed and can read your mail again when you sign back in on that device.",
+  "example_post": "2026-11-27-malware-steals-gmail-messages-using-a-fa",
+  "caption": "An infostealer is malware that steals data from the device it infects. Malwarebytes says Remus's fake Google Sheets extension can read your Gmail again after a password change if you sign back in on the infected device. Which would you check first: your extensions or your password?",
+  "keywords": [
+    "infostealer",
+    "malware",
+    "chrome extension"
+  ],
+  "hashtags": [
+    "#infostealer",
+    "#malware",
+    "#cybersecurity",
+    "#gummietech"
+  ],
+  "alt_text": "A five-slide glossary carousel defining infostealer: malware that steals data from an infected device, an example from an earlier gummietech post about Remus and a fake Google Sheets Chrome extension reading Gmail, and the common mistake of thinking a password change removes it.",
+  "source_url": "https://www.malwarebytes.com/blog/news/2026/11/malware-steals-gmail-messages-using-a-fake-google-sheets-extension",
+  "attribution": "Malwarebytes",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "security",
+  "es": {
+    "domain": "seguridad",
+    "hook": "Infostealer: malware que lee tus datos, como Gmail, desde tu dispositivo.",
+    "term": "Infostealer",
+    "definition": "Malware creado para robar datos de un dispositivo infectado. Malwarebytes lo llama Remus; su extensión falsa de Chrome envía correos no leídos de Gmail a los atacantes.",
+    "example": "Remus, un infostealer, descarga un módulo que instala una extensión falsa de Chrome para Google Sheets, la cual revisa Gmail cada minuto y envía los correos no leídos a los atacantes.",
+    "the_catch": "Cambiar tu contraseña no lo elimina. La extensión permanece instalada y puede volver a leer tu correo cuando vuelvas a iniciar sesión en ese dispositivo.",
+    "_en": "ae8e40b7fb7d1471"
+  },
+  "published_at": "2026-12-01",
+  "metrics": {
+    "asked_at": "2026-12-04"
+  }
+}

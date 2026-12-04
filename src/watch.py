@@ -240,8 +240,8 @@ def check_subject(today: str, report: Report,
         # A run post is that day's Drop with a code slide: same row pick.
         if kind in ("drop", "run") and (beat := off(post)):
             report.fix("subject", f"{path.stem} is a {beat} Drop: no queued "
-                                  f"row was on AI, software, automation or "
-                                  f"robotics. {advice}")
+                                  f"row was on AI, software, security or "
+                                  f"computing. {advice}")
         elif kind == "signal":
             items = [i for i in post.get("items") or [] if isinstance(i, dict)]
             fell = [off(i) for i in items if off(i)]

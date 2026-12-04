@@ -32,7 +32,7 @@ Decided by the owner on 2026-10-16 ("ciencia ya no"), with the beats settled on 
 
 | | beats (`score.py`) | what it covers |
 |---|---|---|
-| **Priority** | `ai`, `software`, `automation`, `robotics`, `computing`, `engineering` | AI and agents, programming and tools, data engineering and data science, chips and security, robots, and energy, batteries, materials and manufacturing *for technology* |
+| **Priority** | `ai`, `software`, `security`, `automation`, `robotics`, `computing`, `engineering` | AI and agents, programming and tools, flaws, patches, scams and privacy, data engineering and data science, chips, robots, and energy, batteries, materials and manufacturing *for technology* |
 | **Secondary** | `quantum`, `space` | quantum computing, and space as technology (rockets, satellites), drafted only when no priority row is left |
 | **Out** | `science` | biology, medicine, physics, astronomy, climate, ecology, chemistry, mathematics: never queued |
 
@@ -60,8 +60,9 @@ disagree again, this one wins and the other is corrected to match.
 | **Run it** | Wednesday's Drop | Reach → trust | Carousel, 6 slides | `draft.py --run`, on a cron |
 | **The Glossary** | 1×/week, Tuesday | Saves | Carousel, 5 slides | Claude, on a cron (`weekly.yml`), then the pipeline |
 | **The Cheat Sheet** | every sixth Tuesday, in the Glossary's place | Saves | Carousel, 4+ slides | a person, then the pipeline |
-| **Can I run it?** | Sunday, even ISO weeks | Saves | Carousel, 6 slides | Claude, on a cron (`weekly.yml`), then the pipeline |
-| **Incident Report** | Sunday, odd ISO weeks | Saves, shares | Carousel, 8–9 slides | Claude, on a cron (`weekly.yml`), then the pipeline |
+| **Can I run it?** | Sunday, ISO week ≡ 0 (mod 3) | Saves | Carousel, 6 slides | Claude, on a cron (`weekly.yml`), then the pipeline |
+| **Incident Report** | Sunday, ISO week ≡ 1 (mod 3), and any Sunday the other two have no subject | Saves, shares | Carousel, 8–9 slides | Claude, on a cron (`weekly.yml`), then the pipeline |
+| **Step by step** | Sunday, ISO week ≡ 2 (mod 3) | Saves | Carousel, 7–9 slides | Claude, on a cron (`weekly.yml`), then the pipeline |
 
 **The column is about the words, not the rest of the work.** §4 splits
 drafting by stakes: the free LLM tier writes the formats whose sentences are
@@ -175,15 +176,36 @@ I run it?, odd weeks the Incident Report. It tells one famous production
 failure: what broke, a 2–3 slide timeline, the root cause, the fix, and on
 the dark slide what people usually get wrong about it.
 
-- **The subject is the next evergreen row marked `**Kind** — incident`**
-  that no post covers yet, in score order. Five rows are marked today
-  (Ariane 5, Knight Capital, xz, Cloudflare's regex, CrowdStrike), about ten
-  weeks of odd Sundays. The Uber fatality (#9) is left unmarked on purpose.
-- **Its credit is the row's,** copied by code, as a term's is copied from
-  its post.
+- **The subject is recent when it can be (since 2026-11-09).** The owner
+  wants a failure readers may have felt, not a famous one from years ago.
+  `weekly.py` lists the last 14 days of uncovered entries from
+  `feeds/incidents.yaml` (operators' blogs and status pages) and the writer
+  picks the one most readers noticed whose page states a cause and a fix.
+  Official post-mortems are rare, so expect many Sundays to fall back.
+- **The fallback is the next evergreen row marked `**Kind** — incident`**
+  that no post covers yet, in score order. Five rows were marked
+  (Ariane 5, Knight Capital, xz, Cloudflare's regex, CrowdStrike). The Uber
+  fatality (#9) is left unmarked on purpose.
+- **Its credit is copied by code** — the feed entry's operator, title and
+  date, or the row's — as a term's is copied from its post.
 - **A fifth source label: "Incident report — not a peer-reviewed study".**
   A post-mortem is neither a preprint nor peer-reviewed, and both existing
   labels would have been false about it.
+
+**Step by step was added 2026-11-29,** the third Sunday format, asked for
+by the owner after a Sunday with no open-weights model left Can I run it?
+with nothing to say. It shows one free, practical tool anyone can use (an
+app, a setting, an open-source utility, privacy and security first) and
+how to start, one step per slide (3–5), with the catch on the dark slide.
+Sundays now take turns over three ISO weeks.
+
+- **Built on a published post**, as Can I run it? is, so the credit is
+  copied, never typed. Code lists the last 30 days of published posts and
+  Signal items no guide covers; the writer picks one about a tool that is
+  free and out now.
+- **The steps are the maker's**, from its help page, README or store
+  listing (`steps_source`), and the fact-check reads each one against it.
+- **"You" is its voice.** wording.py's reader rule does not apply to it.
 
 Settled by: saves and shares per post against the Drop's median, over the
 first four of each format.
@@ -278,7 +300,7 @@ Every item scored 1–10 on four axes, plus relevance, which can lift it. Only i
 - **Visual potential** — is there an image, diagram, or video? No visual = hard to post. A diagram of how a system works, a benchmark chart or a before/after of a model's output counts — software is not text-only by default.
 - **Explainability** — can a smart non-expert get it in 5 slides?
 - **Surprise** — does it violate an intuition? This is the share driver.
-- **Relevance** (a lift, not an axis) — would a curious person who uses technology want to know this today? At 8 or above it *is* the item's score; below, the mean of the four axes stands. It can raise a launch, never sink a finding.
+- **Relevance** (a lift, not an axis) — can a person who uses technology act on this: patch, avoid, download, turn on? (Since 2026-11-05; it asked "would they want to know this today?" before, which lifted makers' spec sheets.) At 8 or above it *is* the item's score; below, the mean of the four axes stands. It can raise a launch, never sink a finding.
 
 Reject automatically: funding rounds and acquisitions, hiring, firings and company drama, customer stories, opinion pieces, listicles, announcements that state no concrete capability, anything already covered by three or more large accounts. A release that publishes how it works — technical report, paper, method — scores on what it shows.
 
