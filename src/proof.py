@@ -38,7 +38,7 @@ from formats import (announcement, pieces, preprint_claims, sections, spec,
                      unstated)
 from wording import problems as wording_problems
 from render import (COLORWAYS, DATED_NAME, MIN_SLIDES, REPO_ROOT,
-                    colorway_pair, load_post, open_page, previous_colorway,
+                    colorway_pair, load_post, open_page, recent_colorways,
                     render_html, rhythm, vary, word_budget)
 
 # The project's own invariant, from CLAUDE.md: "A new lead or support hue
@@ -171,6 +171,14 @@ MEASURE = """
       els,
       // The keyword cloud is skipped above as decoration, but its wires are
       // drawn over its own words: measured on their own, by check_cloud().
+      // Ghost words are aria-hidden too, so the text check above never sees
+      // them: measured on their own, by check_ghosts(), with the ~.22em the
+      // parentheses hang under the line box.
+      ghosts: [...slide.querySelectorAll('.giant.ghost')].map(g => {
+        const r = rel(g.getBoundingClientRect(), sr);
+        r.h += px(getComputedStyle(g).fontSize) * .22;
+        return {text: g.textContent.trim().slice(0, 48), rect: r};
+      }),
       cloud: [...slide.querySelectorAll('.cloud .tag, .cloud .wire')].map(e => ({
         kind: e.classList.contains('tag') ? 'tag' : 'wire',
         text: e.textContent.trim().slice(0, 48),
@@ -242,7 +250,7 @@ class Report:
     `name` is the word before the verdict on the first line. It is a
     parameter because watch.py reports `WATCH · FIX` in exactly this shape
     and a second copy of this class would be a second place for the verdict
-    rule to drift. telegram.py's VERDICT_RE only ever reads the two names
+    rule to drift. telegram.py's VERDICT_RE only ever reads the names
     that gate the button, which is why adding one here changes no gate.
     """
 
@@ -290,7 +298,7 @@ def check_rhythm(slides: list[dict], lead: str, support: str,
     wanted = 1 if has_catch else 0
     if len(dark) != wanted:
         report.block("colorway",
-                     f"{len(dark)} slide(s) drop to ink, expected {wanted}: "
+                     f"{len(dark)} slide(s) go dark, expected {wanted}: "
                      f"the dark slide is the catch, and this format "
                      f"{'has one' if has_catch else 'has none'}")
         return
@@ -416,6 +424,7 @@ def check_wording(post: dict, report: Report) -> None:
     # A roundup — a format whose credit is per entry, the Signal — is
     # framed by its week.
     roundup = bool(spec(post).entries)
+    instructions = spec(post).instructions
     texts = [("hook", post.get("hook", ""), flagged),
              ("caption", post.get("caption", ""), flagged)]
     for section in sections(post):
@@ -431,7 +440,8 @@ def check_wording(post: dict, report: Report) -> None:
             texts += [(section.field, piece, flagged)
                       for piece in pieces(post, section)]
     for where, text, maker in texts:
-        for problem in wording_problems(str(text or ""), maker, roundup):
+        for problem in wording_problems(str(text or ""), maker, roundup,
+                                        instructions):
             report.fix("voice", f"{where} {problem}")
 
 
@@ -462,15 +472,33 @@ def check_colorway(path: Path | None, colorway: str | None,
     """
     # The same date-prefix filter post_order() and resolve-post use. Without
     # it the era*.json fixtures — which are not posts and never land — are
-    # treated by previous_colorway() as arriving at the end of the archive,
+    # treated by recent_colorways() as arriving at the end of the archive,
     # and proof reports every one of them as clashing with the newest draft.
     if path is None or not colorway or not DATED_NAME.match(path.name):
         return
-    before = previous_colorway(path)
-    if colorway == before:
+    recent = recent_colorways(path)
+    if recent and colorway == (before := recent[-1]):
         report.fix("colour", f"second {before} post in a row — the post "
                              f"before it has the same field. Re-render with "
-                             f"--colorway {vary(colorway, before)}")
+                             f"--colorway {vary(colorway, recent)}")
+
+
+def check_ghosts(slide: dict, report: Report) -> None:
+    """No ghost word may sit over a line of text.
+
+    2026-11-01: the sheet's whole-sheet slide ran eight rows to the bottom of
+    the frame, the layout pass had no room to shrink "(save)" into, and it
+    stayed full size over the last row. This file said PASS, because the
+    ghost is aria-hidden decoration and the text check skips it.
+    """
+    for ghost in slide.get("ghosts") or []:
+        for el in slide["els"]:
+            if el["kind"] in CHROME:
+                continue
+            if min(gap(line, ghost["rect"]) for line in el["lines"]) < -EPSILON:
+                report.block(slide["id"], f"the ghost word {ghost['text']!r} "
+                                          f"sits over {el['text']!r}")
+                break
 
 
 def proof(post: dict, colorway: str | None,
@@ -500,6 +528,7 @@ def proof(post: dict, colorway: str | None,
     for slide in slides:
         check_slide(slide, report)
         check_cloud(slide, report)
+        check_ghosts(slide, report)
     check_words(post, report)
     check_wording(post, report)
     check_catch(post, report)

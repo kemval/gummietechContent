@@ -27,7 +27,7 @@ def test_the_invariants_hold_at_every_length(count):
     assert len(fields) == count
     assert fields[0] == fields[-1] == "pink", "the bookends share the lead"
     assert fields[1] == "cream", "slide 2 is the rest slide"
-    assert fields[-2] == "dark", "the catch drops to ink"
+    assert fields[-2] == "dark", "the catch goes dark"
     assert fields.count("dark") == 1, "only the catch is dark"
     assert fields.count("cream") == 1, "only the rest slide is cream"
 
@@ -109,6 +109,15 @@ MINIMAL = {
     "term": {"term": "Overfitting", "definition": "D 2x.", "example": "E.",
              "the_catch": "C.", "example_post": "2026-09-01-the-example"},
     "sheet": {"items": ["Preprint: Posted 2x before review.", "DOI: An ID."]},
+    "reference": {"items": ["MacBook Air, 16 GB: Yes, 8B at Q4.",
+                            "MMLU 78: 78 of 100 exam questions."],
+                  "the_catch": "C.", "source_post": "2026-09-01-the-example",
+                  "figure_sources": ["MacBook Air, 16 GB: https://x.org"]},
+    "incident": {"what_broke": "W 2x.", "timeline": ["T1.", "T2."],
+                 "root_cause": "R.", "the_fix": "F.", "the_catch": "C."},
+    "guide": {"what_it_does": "W 2x.", "steps": ["S1.", "S2.", "S3."],
+              "the_catch": "C.", "source_post": "2026-09-01-the-example",
+              "steps_source": "https://x.org/help"},
     "run": {"what_happened": "W.", "try_it": "A GPU 2x.", "why_it_matters": "Y.",
             "the_catch": "C.", "code_url": "https://github.com/a/b"},
 }
@@ -202,6 +211,24 @@ def test_an_optional_section_is_not_required_but_is_rendered_when_present():
     assert "recap" in [s.field for s in render.sections(with_recap)]
 
 
+@pytest.mark.parametrize("steps, count", [("", 5), ("Update Chrome to 157.", 6)])
+def test_a_drop_grows_a_what_to_do_slide_only_when_it_has_one(steps, count):
+    """2026-11-05: security Drops say what to do, on their own slide, and a
+    Drop without a step stays the locked five — catch second to last, the
+    dark slide, either way."""
+    import re
+    post = {"post_type": "drop", "hook": "Hook.", "domain": "d",
+            "attribution": "A", "alt_text": "T", "source_url": "https://x.org",
+            "peer_reviewed": False, "news_report": True,
+            **MINIMAL["drop"], **({"what_to_do": steps} if steps else {})}
+    html = render.render_html(post)
+    fields = re.findall(r'<div class="slide ([a-z-]+)" id="slide-\d+"', html)
+    assert fields == render.rhythm("pink", "olive", count)
+    assert fields[count - 2] == "dark"
+    assert ("Update Chrome to 157." in html) == bool(steps)
+    assert ("What to do" in html) == bool(steps)
+
+
 def test_es_fields_follow_the_format():
     assert "mechanism" in render.es_fields({"post_type": "breakdown"})
     assert "mechanism" not in render.es_fields({"post_type": "drop"})
@@ -233,6 +260,21 @@ def test_the_word_budget_measures_each_mechanism_step_separately():
     over = [where for where, count, limit in render.word_budget(post)
             if count > limit]
     assert over == ["mechanism[1]"]
+
+
+def test_the_word_budget_holds_a_reference_rung_to_its_one_line():
+    """2026-11-15: the rung cap lived only in weekly.finish(), so the
+    auto-fix's --budget guard let every rung grow to 12 words and slide 2
+    overflowed at the gate. Benchmark lines keep the ordinary budget."""
+    long_rung = "Yes, Pac-Man firmware uses about 460 KB of RAM on a Pico 2 W"
+    items = [f"{rung}: Yes, about 460 KB, estimated" for rung in render.LADDER]
+    items[2] = f"{render.LADDER[2]}: {long_rung}"
+    items.append(f"Breakout 99.99: {long_rung}")
+    post = {"post_type": "reference", "hook": "Short hook.", "items": items,
+            "the_catch": "A limit."}
+    over = [where for where, count, limit in render.word_budget(post)
+            if count > limit]
+    assert over == ["items[3]"]
 
 
 # ---------------------------------------------------------- the Signal
@@ -342,12 +384,12 @@ def test_an_es_block_holds_the_same_section_as_plain_strings():
 @pytest.mark.parametrize("name", sorted(render.COLORWAYS))
 def test_a_repeat_is_replaced_by_something_that_is_not_the_repeat(name):
     """The only thing vary() must guarantee: never hand back `previous`."""
-    assert render.vary(name, name) != name
+    assert render.vary(name, [name]) != name
 
 
 @pytest.mark.parametrize("name", sorted(render.COLORWAYS))
 def test_the_substitute_is_a_real_family(name):
-    assert render.vary(name, name) in render.COLORWAYS
+    assert render.vary(name, [name]) in render.COLORWAYS
 
 
 @pytest.mark.parametrize("name", sorted(render.COLORWAYS))
@@ -356,15 +398,16 @@ def test_the_topic_keeps_its_family_when_the_field_is_free(name):
     which is what keeps the colour meaning anything at all."""
     others = [o for o in render.COLORWAYS
               if render.COLORWAYS[o] != render.COLORWAYS[name]]
-    assert render.vary(name, None) == name
+    assert render.vary(name, []) == name
     for previous in others:
-        assert render.vary(name, previous) == name
+        assert render.vary(name, [previous]) == name
 
 
 def test_vary_is_deterministic():
     """Same queue, same render. A random substitute would make a re-render
     of an approved post come back a different colour."""
-    assert render.vary("ember", "ember") == render.vary("ember", "ember")
+    recent = ["signal", "orbit", "ember"]
+    assert render.vary("ember", recent) == render.vary("ember", recent)
 
 
 def test_three_ember_topics_in_a_row_do_not_ship_three_amber_posts():
@@ -372,9 +415,25 @@ def test_three_ember_topics_in_a_row_do_not_ship_three_amber_posts():
     rule and no two neighbours may share a field."""
     shipped = []
     for topic_family in ["ember", "ember", "ember", "ember"]:
-        shipped.append(render.vary(topic_family,
-                                   shipped[-1] if shipped else None))
+        shipped.append(render.vary(topic_family, shipped))
     assert all(a != b for a, b in zip(shipped, shipped[1:])), shipped
+
+
+def test_a_tech_run_uses_every_family_not_just_orbit():
+    """09-27 to 10-14: tech-first, so almost every topic mapped to signal,
+    and vary() always substituted the next family in order — orbit. Sixteen
+    posts went out 8 pink, 6 sky, 2 blush, none olive-led. The substitute is
+    now the family the reader has gone longest without seeing."""
+    shipped: list[str] = []
+    for _ in range(8):
+        shipped.append(render.vary("signal", shipped))
+    assert set(shipped) == set(render.COLORWAYS), shipped
+    assert all(a != b for a, b in zip(shipped, shipped[1:])), shipped
+
+
+def test_the_substitute_is_the_least_recently_seen():
+    assert render.vary("signal", ["bloom", "orbit", "ember", "signal"]) == "bloom"
+    assert render.vary("signal", ["orbit", "signal"]) == "bloom"
 
 
 def test_two_families_in_one_pair_are_still_a_repeat():
@@ -384,7 +443,7 @@ def test_two_families_in_one_pair_are_still_a_repeat():
     families share a pair."""
     for chosen in render.COLORWAYS:
         for previous in render.COLORWAYS:
-            got = render.vary(chosen, previous)
+            got = render.vary(chosen, [previous])
             assert render.COLORWAYS[got] != render.COLORWAYS[previous], (chosen, previous, got)
 
 
@@ -418,7 +477,7 @@ def test_previous_is_the_predecessor_not_the_newest_other_post(posts_dir):
           published_at="2026-09-20")
     middle = write("2026-09-21-this.json", colorway="ember")
     write("2026-09-22-after.json", colorway="signal")
-    assert render.previous_colorway(middle, directory) == "ember"
+    assert render.recent_colorways(middle, directory)[-1] == "ember"
 
 
 def test_a_new_draft_is_compared_against_the_end(posts_dir):
@@ -427,7 +486,7 @@ def test_a_new_draft_is_compared_against_the_end(posts_dir):
     directory, write = posts_dir
     write("2026-09-20-a.json", colorway="ember", published_at="2026-09-20")
     write("2026-09-21-b.json", colorway="bloom")
-    assert render.previous_colorway(None, directory) == "bloom"
+    assert render.recent_colorways(None, directory)[-1] == "bloom"
 
 
 def test_a_malformed_neighbour_does_not_disable_the_rule(posts_dir):
@@ -435,7 +494,7 @@ def test_a_malformed_neighbour_does_not_disable_the_rule(posts_dir):
     directory, write = posts_dir
     write("2026-09-19-good.json", colorway="ember", published_at="2026-09-19")
     (directory / "2026-09-20-bad.json").write_text("{not json")
-    assert render.previous_colorway(None, directory) == "ember"
+    assert render.recent_colorways(None, directory)[-1] == "ember"
 
 
 def test_no_colorway_at_all_is_stepped_over(posts_dir):
@@ -444,7 +503,7 @@ def test_no_colorway_at_all_is_stepped_over(posts_dir):
     directory, write = posts_dir
     write("2026-09-19-good.json", colorway="orbit", published_at="2026-09-19")
     write("2026-09-20-none.json", hook="no colorway field")
-    assert render.previous_colorway(None, directory) == "orbit"
+    assert render.recent_colorways(None, directory)[-1] == "orbit"
 
 
 # ------------------------------------------------ the Drop's emphasis devices
@@ -469,6 +528,31 @@ def test_a_hook_with_two_figures_gets_no_cover_figure():
     """"rose 8% to 60%" would have set 8% — the number it moved away from."""
     hook = "Artificial beaver dams: one creek's juvenile coho survival rose 8% to 60%."
     assert render.cover_figure(hook) is None
+
+
+def test_a_hedged_figure_gets_no_cover_figure():
+    """2026-10-23: "an estimated 70%" was set large as "70% of websites" —
+    the hedge sits before the figure, where the qualifier never looked."""
+    hook = "AI helped find PHP flaws; it runs an estimated 70% of websites."
+    assert render.cover_figure(hook) is None
+    assert render.cover_figure("Uses up to 40% less power, says Arm") is None
+
+
+def test_the_cover_never_sets_a_number_large():
+    """2026-10-24, the day after the hedge: "Anthropic says AI halted attacks
+    in 67% of cases" set "67% OF CASES" at 440px without "Anthropic says",
+    and the figure cover had a layout no other cover had. The hook is plain
+    type, unboxed, as covers were before; only a glossary's term is large."""
+    post = {"post_type": "drop", "domain": "d", "attribution": "A",
+            "alt_text": "T", "source_url": "https://x.org", "peer_reviewed": True,
+            "hook": "Anthropic says AI halted attacks in 67% of cases, plus 3 more",
+            **MINIMAL["drop"]}
+    assert render.cover_figure(post["hook"])
+    html = render.render_html(post)
+    cover = html.split('id="slide-1"', 1)[1].split('id="slide-2"', 1)[0]
+    assert 'class="giant' not in cover
+    assert 'class="sel"' not in cover
+    assert "67% of cases" in cover
 
 
 def test_the_catch_becomes_a_diff_only_when_it_corrects_the_cover_figure():
@@ -538,6 +622,30 @@ def test_an_announcement_item_carries_no_preprint_flag():
     assert render.preprint_claims({**SIGNAL, "items": items}) == 0
 
 
+def test_a_news_report_is_not_a_preprint():
+    """2026-10-17: the fourth label. Unreviewed is not preprint here either:
+    the cover says "News report — not a peer-reviewed study" instead."""
+    record = {"peer_reviewed": False, "news_report": True}
+    assert not render.preprint(record) and render.news_report(record)
+    items = [SIGNAL["items"][0], {**SIGNAL["items"][1], "news_report": True}]
+    assert render.preprint_claims({**SIGNAL, "items": items}) == 0
+
+
+def test_an_incident_report_is_neither_a_preprint_nor_peer_reviewed():
+    """2026-10-18: a Cloudflare post-mortem had two labels to choose from and
+    both were false — "Preprint" on the slides if peer_reviewed was false,
+    "Peer-reviewed" on the archive page if it was true. The fifth label is
+    what it is."""
+    record = {"peer_reviewed": False, "incident_report": True}
+    assert not render.preprint(record) and render.incident_report(record)
+    post = {"post_type": "incident", "hook": "H", "domain": "d",
+            "attribution": "A", "alt_text": "T", "source_url": "https://x.org",
+            **record, **MINIMAL["incident"]}
+    html = render.render_html(post)
+    assert "Incident report — not a peer-reviewed study" in html
+    assert "Preprint" not in html
+
+
 def test_an_empty_catch_renders_held_but_a_missing_one_is_refused():
     """2026-10-08: three Groq drafts, three invented catches ("only Chrome
     supports it" — Safari has since 2023). draft.py now asks for "" when the
@@ -551,3 +659,27 @@ def test_an_empty_catch_renders_held_but_a_missing_one_is_refused():
     assert "No limitation found in the drafted text" in render.render_html(post)
     del post["the_catch"]
     assert render.missing_fields(post, render.required(post)) == ["the_catch"]
+
+
+def test_an_auto_applied_catch_over_budget_is_refused(capsys):
+    """2026-10-23: the fact-check's replacement catch was 33 words against 25,
+    and nothing between the applier and the chat counted them."""
+    post = {"post_type": "drop", "hook": "AI helped find PHP flaws.",
+            "what_happened": "x", "why_it_matters": "x",
+            "the_catch": ("Patching is slow: experts quoted say it could take "
+                          "months or years before all the stragglers are "
+                          "weeded out, because each site must be found, its "
+                          "owner located, and the risk assessed first.")}
+    assert render.over_budget(post) == 1
+    assert "the_catch is 33 words" in capsys.readouterr().out
+    post["the_catch"] = "Patching could take months or years."
+    assert render.over_budget(post) == 0
+
+
+def test_a_free_standing_dash_is_not_a_word():
+    """2026-10-31: fix.yml refused a 12-word Signal hook as 13, because the
+    " — " before "plus 3 more" was counted as a word."""
+    post = {**SIGNAL,
+            "hook": "Apple says its MacBook Pro screen hits 2000 nits — plus 3 more"}
+    assert dict((w, c) for w, c, _ in render.word_budget(post))["hook"] == 12
+    assert render.over_budget(post) == 0

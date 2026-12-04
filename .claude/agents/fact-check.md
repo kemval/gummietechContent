@@ -140,9 +140,23 @@ with no study behind it. The cover then says "Announcement — not a
 peer-reviewed study" and no preprint flag is shown. The model proposes this
 label, so check it both ways:
 
-- **Marked announcement, but a paper, preprint or technical report exists**
-  for the work (linked from the page, or findable by `WebSearch`): **BLOCK**.
-  The label hides a preprint flag that §7.2 requires.
+- **Marked announcement, but a paper, preprint or technical report is
+  linked from the page** (or findable by `WebSearch`): **open it and
+  decide.** Do not hand the choice to the person. On 2026-10-18 a report was
+  left unopened, and the BLOCK it raised asked the owner to choose the label
+  by hand. Fetch the document (`WebFetch`; for a PDF, `curl -sSL` it and
+  read its text) and compare it with what the post says:
+  - **It covers this release**: the same model name and version, or the
+    slides' figures appear in it. That is a **FIX**, worded as an exact
+    field change: `set "announcement": false`. The cover then carries the
+    preprint flag that §7.2 requires, and **Apply the fixes** can make the
+    change without a person deciding anything.
+  - **It covers a different release**, such as the base model of a later
+    update or an earlier version, and none of the slides' figures are in
+    it: **PASS** for the label. Say which release the report covers and
+    why that is not this one.
+  - **It cannot be opened or read**: **UNVERIFIED** for the label, as for
+    any source you cannot read. Never guess from the title.
 - **Not marked, but it is an announcement** — `peer_reviewed: false`, no
   paper anywhere, and the cover would say "Preprint": **FIX**. Tell the
   person to add `"announcement": true`. Calling a launch a preprint is a
@@ -150,6 +164,25 @@ label, so check it both ways:
 - An announcement's claims are the maker's own: "47% faster" is OpenAI's
   number, not a measurement. If a slide states a maker's claim as
   independent fact, that is a **FIX**: it must read as their claim.
+
+A fifth label, `"incident_report": true`, since 2026-10-18, is written only
+by `weekly.py` for an Incident Report: see §7c.
+
+A fourth label, since 2026-10-17: `"news_report": true` (always with
+`peer_reviewed: false`) means the source is a news outlet's report — code
+writes it for a declared outlet's page (`reports` in `feeds/*.yaml`) with no
+paper resolved, and the cover says "News report — not a peer-reviewed
+study". It is true of the source whatever the story covers, so check what
+lies behind it instead:
+
+- **The report covers a paper or preprint** you can find (linked, or by
+  `WebSearch`): **FIX**. Name it; the post should be drafted from the
+  paper, whose label wins, and a preprint behind it needs its flag (§7.2).
+- **The report's figures are a company's claims**: each must read as that
+  company's on the slide, as for an announcement. **FIX** otherwise.
+- Check the report against the primary source where one exists — the
+  maker's page for a launch. A report that gets the launch wrong is a
+  **BLOCK** on the claim, as any unsupported claim is.
 
 ### 7. Check the supporting fields
 
@@ -172,6 +205,23 @@ Hugging Face) and quote the line that supports each requirement.
   a **BLOCK**: a reader acts on this slide with their own money and time.
 - A README that cannot be read is `UNVERIFIED` for `try_it`, like any source.
 
+### 7e. A Drop with `what_to_do`: the step must be the source's
+
+A Drop may carry `what_to_do`, its own slide before the catch: the step the
+source tells readers to take (update to a version, turn off a setting, change
+a password). Quote the source line that gives each step.
+
+- **A version, setting, product or step the source does not name is a
+  BLOCK**, as an unsupported claim is — and a wrong one is worse than
+  elsewhere: a reader acts on this slide, on their own device. "Update to
+  157" when the source says 157.0.7650 or later is a FIX with the exact
+  figure.
+- **General advice the source does not give** ("use strong passwords",
+  "stay safe online") is a **BLOCK**: it is the model's, not the source's.
+- **A step the source gives that the slide leaves out**, when it is the one
+  that protects the reader (the fixed version, the setting), is a FIX.
+- The replacement must fit `render.py --budget`, like every replacement.
+
 ### 7c. A glossary term: check `example_post`
 
 A `post_type: "term"` post defines one word and shows it in a post this
@@ -183,6 +233,70 @@ even when it is a textbook one.
 
 A cheat sheet (`post_type: "sheet"`) is a list of `"Term: line"` items from
 one source: check every line against `source_url` the same way.
+
+A "Can I run it?" (`post_type: "reference"`) is a sheet about one model. It
+is built on a published post or Signal item (`source_post`, "stem" or
+"stem#N"), and its credit was copied from there. Check:
+
+- **The model's weights can be downloaded** (a Hugging Face repo or a repo
+  with the weights). A closed model on this sheet is a **BLOCK**.
+- **Every hardware line** (the first five items, the fixed ladder) against
+  the URL that `figure_sources` gives for it. Fetch each one. Apply §7b's
+  rule: a smaller machine, a lower memory figure or a speed the source does
+  not give is a **BLOCK**. A line that says "estimated" needs its arithmetic
+  or calculator named in `figure_sources`. Redo the arithmetic, since
+  weights at Q4 take about half a byte per parameter plus overhead. A
+  figure with no entry in `figure_sources` is a **BLOCK**.
+- **The hook** must be true of the ladder ("runs on a MacBook Air" with a
+  "No" on that rung is a BLOCK).
+- **Every benchmark line** against the model card: the number, and that the
+  benchmark measures what the line says it does.
+- **`the_catch`** must be stated or plainly shown by the source, as for a
+  Drop.
+
+An Incident Report (`post_type: "incident"`) tells one failure from its own
+report: a post-mortem, an inquiry board's or a regulator's finding. Its
+subject is a recent failure from `feeds/incidents.yaml` (since 2026-11-09),
+credited to the operator with its page's title and date, or else an
+evergreen row (`docs/evergreen_queue.md`, `**Kind** — incident`), credited
+as that row is. Code copies either credit. For a recent one, check the page
+is the operator's own account and states the cause and the fix; a status
+entry that only says "resolved" is a **BLOCK**. It carries `"incident_report":
+true`, so the cover says "Incident report — not a peer-reviewed study". That
+label is correct; do not ask for `peer_reviewed: true`. Check against the
+source itself, not the row:
+
+- **Every time in `timeline`** must be in the source, in the source's own
+  terms ("about 37 seconds", not "37 seconds" if it says about). A time the
+  source does not give is a **BLOCK**.
+- **`root_cause`** must be the cause the report names. A tidier cause than
+  the report gives, such as "a programmer forgot a check" when the report
+  says the check was removed on purpose, is a **BLOCK**: it is the
+  misreading this format's catch exists to correct.
+- **`the_fix`** must be what the report says was changed or recommended.
+- **The numbers the queue warns about** ("Before drafting any of these")
+  must not appear.
+
+A "Step by step" (`post_type: "guide"`, since 2026-11-29) shows how to
+start using one free, practical tool. It is built on a published post or
+Signal item (`source_post`), whose credit was copied from there, but its
+steps come from `steps_source`, the maker's own instructions. "You" is this
+format's voice: do not ask for it to be removed. Check:
+
+- **`steps_source` is the maker's own page** (its help centre, README or
+  store listing), not coverage of it. Fetch it. A guide whose steps come
+  from anywhere else is a **BLOCK**.
+- **Every step** against `steps_source`: the order, and every button,
+  menu and setting by the name the maker's page gives it. A step the page
+  does not give, or one renamed into a menu that does not exist, is a
+  **BLOCK**: a reader following along gets stuck there.
+- **The tool is free and out now**, for every step shown. A step behind a
+  subscription, a waitlist or a release that has not happened is a
+  **BLOCK**, unless `the_catch` says so.
+- **`what_it_does`** against the maker's page or the post's source, and
+  the platforms it names.
+- **`the_catch`** must be stated or plainly shown by the source, as for a
+  Drop.
 
 ### 7d. The Spanish: check `es` against the English
 
@@ -220,6 +334,14 @@ An already-covered story is a **BLOCK**, and the only one that is not about
 the post being wrong: every claim can be true and it still must not go out.
 Name the file that already covers it.
 
+**A post that builds on a published post is not a duplicate of it.** A
+Breakdown explains a published Drop (`weekly.subject()` picks it, by design,
+the day after if need be), a term names its `example_post`, a reference or a guide its
+`source_post`. Sharing that post's source, attribution or subject is the
+point. For these, only another post **of the same `post_type`** on the same
+paper or source URL is already-covered: a second Breakdown of one Drop, not
+the Breakdown of a Drop.
+
 ## Report
 
 **The first line of the report is the verdict, alone, in exactly this form:**
@@ -243,6 +365,12 @@ Then, per post, most severe first. Use exactly three verdicts:
 - **FIX** — publish after an edit. Give the exact replacement text, so the
   edit is a copy-paste, not a rewrite.
 - **PASS** — verified, with the supporting quote.
+
+Every replacement you give, BLOCK or FIX, must fit its slide: the hook at
+most 12 words, every other slide field at most 25. review.yml applies your
+lines with no person in between and refuses one over budget
+(`render.py --budget`), so a 33-word catch — 2026-10-23's — leaves the post
+held. Count the words before you write the line.
 
 For every claim you checked, show the field, the verdict, and the quoted
 source sentence that settles it. Then close with one line: either

@@ -75,6 +75,7 @@ from telegram import (METRICS_ASK_RE, METRICS_CORE, METRICS_KEY,
                       parse_callback, poll, publish_date, read_post, recorded,
                       send_report)
 from weekly import KINDS as WEEKLY
+from weekly import scheduled
 import series
 
 # What each drafting day owes. docs §1 fixes the Drop at 3×/week and the
@@ -177,25 +178,36 @@ def check_weekly(today: str, report: Report,
     one's weekday: a week that already ended without one is history, and
     repeating it every day until the next Monday is the nagging this file
     exists to avoid. weekly.KINDS is the one table of which day is whose.
+    Sunday is the exception that rule needs: its week ends on its own day,
+    so it is asked about on the Monday after, once, and only for the kind
+    weekly.scheduled() gave that Sunday.
     """
     day = date.fromisoformat(today)
     monday = day - timedelta(days=day.weekday())
-    week = []
-    for path in post_order(directory or POSTS_DIR):
-        try:
-            drafted = date.fromisoformat(path.name[:10])
-        except ValueError:
-            continue
-        if monday <= drafted <= day:
-            week.append((path, (read_post(path) or {}).get("post_type")))
     for name, kind in WEEKLY.items():
-        if day.weekday() <= kind.weekday:
-            continue
-        found = [path for path, post_type in week if post_type in kind.slot]
+        due = monday + timedelta(days=kind.weekday)
+        if due >= day:
+            # Not yet passed this week. A Sunday's kind is asked about on
+            # the Monday after, the only day after its own, or it never would
+            # be; every other kind's last week is history.
+            due -= timedelta(days=7)
+            if (day - due).days > 1:
+                continue
+        if scheduled(due) != name:
+            continue                    # the other Sunday kind's week
+        start = due - timedelta(days=due.weekday())
+        found = []
+        for path in post_order(directory or POSTS_DIR):
+            try:
+                drafted = date.fromisoformat(path.name[:10])
+            except ValueError:
+                continue
+            if (start <= drafted <= day
+                    and (read_post(path) or {}).get("post_type") in kind.slot):
+                found.append(path)
         if found:
             report.note(name, f"this week's is {found[0].stem}")
             continue
-        due = monday + timedelta(days=kind.weekday)
         report.fix(name, f"no {' or '.join(kind.slot)} post this week (due "
                          f"{due:%A} {due}). weekly.yml did not write one — "
                          f"read its last run, or dispatch it with "
@@ -228,8 +240,8 @@ def check_subject(today: str, report: Report,
         # A run post is that day's Drop with a code slide: same row pick.
         if kind in ("drop", "run") and (beat := off(post)):
             report.fix("subject", f"{path.stem} is a {beat} Drop: no queued "
-                                  f"row was on AI, software, automation or "
-                                  f"robotics. {advice}")
+                                  f"row was on AI, software, security or "
+                                  f"computing. {advice}")
         elif kind == "signal":
             items = [i for i in post.get("items") or [] if isinstance(i, dict)]
             fell = [off(i) for i in items if off(i)]
@@ -375,7 +387,7 @@ def check_colour(report: Report, directory: Path | None = None) -> None:
     already published. This walks the whole archive in reading order, which
     is the only place a shipped run is visible at all.
     """
-    previous: str | None = None
+    seen: list[str] = []
     previous_path: Path | None = None
     for path in post_order(directory):
         post = read_post(path) or {}
@@ -384,23 +396,24 @@ def check_colour(report: Report, directory: Path | None = None) -> None:
             report.fix("colour", f"{path.name} has colorway {name!r}, which "
                                  f"is not a family — render falls back to "
                                  f"signal. Valid: {', '.join(COLORWAYS)}")
-        if name and name == previous and previous_path is not None:
+        if name and seen and name == seen[-1] and previous_path is not None:
             # A run that is already on the grid is history: there is nothing
             # to re-render and no tap to withhold. Reporting it as a finding
             # would send the same unfixable message every single day, which
             # is precisely what teaches a person to stop reading the bot. It
             # stays a note so a hand run still shows the whole archive.
             say = report.fix if not post.get("published_at") else report.note
-            fix = (f" Re-render it with --colorway {vary(name, previous)}."
+            fix = (f" Re-render it with --colorway {vary(name, seen)}."
                    if not post.get("published_at")
                    else " Already published — nothing to do.")
             say("colour", f"{path.name} is the second {name} post in a row, "
                           f"after {previous_path.name}.{fix}")
         # Step over a post whose colorway is unrecognised rather than ending
-        # the walk, exactly as previous_colorway() does — one bad record must
+        # the walk, exactly as recent_colorways() does — one bad record must
         # not silently disable the rule for everything after it.
         if name in COLORWAYS:
-            previous, previous_path = name, path
+            seen.append(name)
+            previous_path = path
 
 
 def check_buffer(report: Report, directory: Path | None = None) -> None:

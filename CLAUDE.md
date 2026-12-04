@@ -65,18 +65,22 @@ Gemini or Groq free tiers — never point `ingest.py` or `score.py` at a paid AP
 .github/actions/     notify-failure (one definition of "this run broke",
                      called by every scheduled workflow) · resolve-post
                      (one definition of "the post that is waiting") ·
-                     install-render-tools (Chromium + ffmpeg, bounded and
-                     retried against a crawling Ubuntu mirror) ·
+                     install-render-tools (Chromium + ffmpeg + poppler, off the
+                     Ubuntu mirror; apt only as a bounded fallback) ·
                      push-to-master (the one way a job pushes: rebase,
                      retry a race, fail on a conflict) · heartbeat (the
-                     ping an outside watcher expects — see below)
+                     ping an outside watcher expects — see below) ·
+                     fact-check (one fresh check, report at
+                     /tmp/factcheck.md) · apply-factcheck (one applier:
+                     edit, guard, word budget, translate, push)
 .github/workflows/   check.yml (on push: the offline half, no secrets) ·
                      ingest.yml (feeds+scoring, 2h) · daily.yml (draft →
                      commit, Mon/Wed/Fri, Wed as `--run`; the Signal Sat) ·
                      weekly.yml (Claude writes Tue's term, Thu's
-                     Breakdown → commit) ·
-                     review.yml (fact-check · render
-                     · proof · send — called, never scheduled) · recheck.yml (run
+                     Breakdown, Sun's "Can I run it?", Incident
+                     Report or Step by step by ISO week → commit) ·
+                     review.yml (fact-check · auto-fix ×2 · render
+                     · proof · slide-proof · send — called, never scheduled) · recheck.yml (run
                      review.yml again on a held post) · fix.yml (apply the
                      fact-check to a held post, then review.yml again) ·
                      hook.yml (put another of a draft's hooks on the cover,
@@ -97,6 +101,8 @@ src/
   score.py           LLM scoring, batched
   papers.py          page → DOI → Crossref → the paper a story covers,
                      and the paper-first text a post is drafted from
+  evergreen.py       docs/evergreen_queue.md read as rows, for draft.py
+                     and weekly.py
   draft.py           winning item → papers.py → JSON;
                      --signal walks five rows for the weekly roundup
   render.py          JSON + template → PNGs
@@ -107,7 +113,8 @@ src/
   wording.py         the voice rules code can check: dating words, and
                      "you" or an unattributed figure in a maker's release
   hook.py            swaps a draft's cover line for one of its alternates
-  weekly.py          Tuesday's term and Thursday's Breakdown: is it owed,
+  weekly.py          Tuesday's term, Thursday's Breakdown, and Sunday's
+                     `reference` or `incident` (`scheduled()`): is it owed,
                      what is it built from, and the check, file name and
                      credit around Claude's draft
   site.py            published posts → static web archive, with each
@@ -133,8 +140,10 @@ templates/
   drop.html          production slide template — 1080x1350
   drop_slides.html   the Drop's five slides, shared with reel.html
   breakdown.html     8–10 slides; signal.html — the weekly roundup
-  run.html           a Drop + the code slide; term.html — the glossary;
-                     sheet.html — the cheat sheet
+  sheet.html         the cheat sheet, and Sunday's reference with its catch
+  incident.html      Sunday's Incident Report, 8–9 slides
+  guide.html         Sunday's Step by step, 7–9 slides
+  run.html           a Drop + the code slide; term.html — the glossary
   build.html         The Build's 9:16 kit, inside the reel and 4:5 grid crops
   reel.html          the same slides swiped through at 1080x1920
   site_base.html     web archive shell; index.html and post.html extend it
@@ -179,7 +188,7 @@ the caps in AI Studio, not from memory or third-party pages.
 **Swapping to Groq** is `LLM_PROVIDER=groq` plus `GROQ_API_KEY`;
 `groq_llm.py` mirrors `gemini.py`, and its daily-vs-per-minute 429 parse is
 unverified. **The providers fail over down `llm.FALLBACK_ORDER`** — on 5xx
-exhaustion only, sticky for the process, carried by `llm_errors.Overloaded`;
+exhaustion, or a draft hollow twice (`llm.fail_over()`), sticky for the process, carried by `llm_errors.Overloaded`;
 a fallback with no key is skipped. A bad key, retired model or spent daily
 cap still stops the run. The third link is OpenRouter (`openrouter_llm.py`):
 `:free` model ids only, refused otherwise; 50 requests a day, so always
@@ -191,7 +200,7 @@ card; GitHub Models was retired 2026-07-30.
 to about eight runs a day; a daily cron always runs but 3–6 hours late.
 Nothing here may depend on punctual execution. A workflow that must land
 near an hour asks several times and gates the extra firings to no-ops
-(`daily.yml`'s shape); never tighten the interval instead.
+(`daily.yml`'s shape); never tighten the interval instead. Each weekday is its own cron line, so a firing that lands a day late is gated by the day it was for (`src/firing.py`, from `github.event.schedule`).
 → `docs/decisions/scheduler.md`
 
 **The runner is pinned to `ubuntu-24.04`, and `ubuntu-latest` is the bug.**
@@ -204,8 +213,9 @@ resolves each candidate's DOI before the LLM call and skips a paper already
 in `posts/` (`MAX_DUPLICATE_SKIPS` caps the walk). **Do not rebuild
 title-based deduplication** — it was measured and removed on 2026-09-21. A
 launch has no DOI, so its key is its maker's page: newsroom feeds declare
-`announces` prefixes, and coverage that links an announcement already posted
-is a duplicate.
+`announces` prefixes (a maker with no feed, under `feedless_newsrooms`), and coverage that links an announcement already posted
+is a duplicate. A security fix has neither a DOI nor a maker page, so its
+key is the first CVE its page names (`draft.lead_cve()`, recorded as `cve`).
 → `docs/decisions/dedup.md`
 
 **Drafting takes only fresh news.** `pick_row()` skips a queued row whose
@@ -222,17 +232,37 @@ rows are never safe. **Never sort it either:** `score.py` and `draft.py`
 write back by row number, and `ingest.check_unmoved()` stops a run whose rows
 moved under it. → `docs/decisions/sheet-growth.md`
 
-**The account is tech-first, and the score is not where that lives.**
-`score.py` names each item's `beat`; `draft.pick_row()` prefers
-`PRIORITY_BEATS`. Do not move the preference into the score.
-→ `docs/decisions/tech-first.md`
+**The account is technology only (2026-10-16), and the score is not where
+that lives.** `score.py` names each item's `beat`, and a `science` beat is
+never queued (`OUT_OF_SCOPE`); `draft.pick_row()` prefers `PRIORITY_BEATS`,
+then `SECONDARY_BEATS` (automation, robotics, engineering since
+2026-12-04; quantum, space). A feed marked `secondary: true` in `feeds/`
+(Tech Xplore, ScienceDaily, MIT News, Show HN, every arXiv list —
+`verify_feeds.secondary_sources()`) waits with them whatever its beat. Do
+not move either into the score.
+**Inside that, the pick varies (2026-11-16):** a Drop passes over the beats
+of the last `VARY_LAST_DROPS` (2) Drops, a Signal over a beat it already
+has `SIGNAL_PER_BEAT` (2) of — preferences, dropped when nothing else is
+queued — and a tied score goes to the stronger axes (`score.axes_mean()`),
+then the newest row. `security` is its own beat so a streak can be seen.
+**The score no longer has the last word (2026-11-20):** the lift saturates
+the top of the queue, so a Drop's top `FINALISTS` (8, at most 3 per beat)
+go to one call of the drafting model, which ranks them by what the reader
+would miss (`draft.editor_order()`); the walk takes that order, and any
+failure leaves the score's.
+→ `docs/decisions/tech-first.md`, `docs/decisions/voice-and-selection.md`
 
 **Launches are news, and the voice is a doc.** `score.py` also asks for
-`relevance` (would someone who uses technology want this today?) — a lift,
+`relevance` (does it change something for many people, in a product they
+know — a launch from a maker millions use, an open model from a major lab,
+a flaw or scam in something millions use? since 2026-12-04; small projects
+and niche flaws are capped at 5, recalls at 3) — a lift,
 not a fifth axis: at `LIFT_AT` (8) it becomes the score, below it the mean
 of the four axes stands. Averaging it in was measured and gutted the queue.
 Funding, personnel news, drama, customer stories and capability-free
-marketing stay at 3 or below. How every post
+marketing stay at 3 or below, and a maker's own spec-sheet figures are
+marketing. A Signal takes at most `draft.SIGNAL_PER_SITE` (2) items from one
+site. How every post
 sounds lives in `docs/voice.md`, pasted into `draft.py`'s prompts and named
 in `weekly.py`'s brief. The prompt's fact rules outrank it. The three rules a
 word list can check — no dating words, and in a maker's release no "you"
@@ -256,7 +286,7 @@ Never commit `.env`, `credentials.json`, or any key.
 
 Slides render at **1080×1350** (4:5), one `.slide` div each inside
 `templates/<post_type>.html` (fallback `drop.html` with a warning), each
-screenshotted individually, and each also filmed as a seamless 8s MP4 of its
+screenshotted individually, and each also filmed as a seamless 24s MP4 of its
 moving backdrop (Neat-style ribbons, our own shader, in the post's own
 lead/support/cream since 2026-10-06 — never a fixed table; `--no-motion` skips). `render.py` discovers slides with
 `querySelectorAll('.slide')` and refuses fewer than `MIN_SLIDES` (4).
@@ -278,6 +308,7 @@ copy them into a third place:
 --blush: #F9A8D4;   /* field, sparing */
 --sky:   #7FB2E5;   /* field */
 --amber: #F2B441;   /* field */
+--night: #121212;   /* the catch's field only (owner, 2026-11-29) */
 ```
 
 **Every carousel format and the reel are on design v2** (`slides.css`, 2026-09-28), **with v3's grid layer** (2026-09-30: hairline rules, a same-hue backdrop, outline ghosts, keyword callouts — see the note): Hubot
@@ -286,9 +317,10 @@ type system, since 2026-09-30), no drawn frame — type sits 60px from the edge,
 box inset 34px that `proof.py` measures against. Content is always full
 `--on-field`; only corner chrome (`.lbl`) is muted. **Every word is a record
 field or fixed template copy**: `render.py` only *chooses* spans of the
-record to box, set large or strike (`emphasis`, `cover_figure`,
+record to box or strike (`emphasis`, `cover_figure`,
 `catch_diff`), and `typeset` ("1.81x" → "1.81×") is the only character it
-changes. A cover figure never appears without the hook's own qualifier.
+changes. The cover's hook is plain type — no number set large, no
+selection box (2026-10-24); a glossary's term is the only giant word there.
 The web archive (`site_base.html`) is on v2 too — flat colour blocks, mono
 labels, the same fonts at `font-display: swap`. The type stack lives in
 `tokens.css` with the palette; do not restate it in a template.
@@ -299,18 +331,20 @@ labels, the same fonts at `font-display: swap`. The type stack lives in
 `COLORWAYS` in `src/render.py` is the single source of truth; address
 colour by role (`--field`, `--on-field`, `--frame`, `--flag-bg`/`--flag-fg`),
 never hardcode a hue in a template. A Drop renders
-`lead · cream · support · dark · lead`:
+`lead · cream · support · dark · lead`, or with a What to do slide
+`lead · cream · support · lead · dark · lead`. Since 2026-10-17 each family is a
+tech subject, so the grid varies by topic; `vary()` handles collisions:
 
 | family | topics | lead | support |
 |---|---|---|---|
-| `signal` | AI, computing, software, robotics | pink | olive |
-| `orbit` | space, astronomy, physics | sky | pink |
-| `bloom` | biology, medicine, climate, ecology | olive | blush |
-| `ember` | energy, materials, engineering, chemistry | blush | amber |
+| `signal` | AI, agents, models | pink | olive |
+| `orbit` | software, programming, developer tools, quantum computing | sky | pink |
+| `bloom` | data, cloud, infrastructure, security, the web | olive | blush |
+| `ember` | hardware, chips, robotics, energy, materials, space | blush | amber |
 
 Invariants (`render.rhythm()` is them as code): `--ink` is the type on
 light slides; slide 2 is cream; the catch is the second-to-last
-slide and drops to `--ink`; first and last slides share a field; the middle
+slide and drops to `--night` (near-black, since 2026-11-29; it was `--ink`); first and last slides share a field; the middle
 alternates support and lead; every lead/support hue clears 4.5:1 against
 `--ink` (asserted in `tests/`); **no two consecutive posts share a field**
 (`render.vary()`, deterministic, comparing colour pairs, not names). `render.py --colorway <name>` overrides at
@@ -323,7 +357,9 @@ captured frame by frame through the Web Animations API, ffmpeg apt-installed,
 slides kept inside `SAFE_TOP`/`SAFE_BOTTOM`, preprint flag checked on every
 frame. Audio is never added. The selection box draws itself, the catch's
 diff strikes its figure, and the cover swipes back in so the reel loops —
-animated elements are real ones, never `::before`. The Build's cover and
+animated elements are real ones, never `::before`. One scene per slide,
+`--scene` (3.5s) each: five, or six with a What to do slide (21.5s). The
+Build's cover and
 cards come from `src/build_kit.py`; its reel is still a person's.
 → `docs/decisions/rendering.md`
 
@@ -333,15 +369,21 @@ cards come from `src/build_kit.py`; its reel is still a person's.
 and reports BLOCK / FIX / PASS: elements measured by shape, collisions by
 line boxes, contrast bar 4.5:1 for content and 3.0 (FIX only) for chrome;
 `check_colorway()` reports a repeated field as a FIX. The `slide-proof`
-agent is the read-only visual check for what measurement cannot see.
+agent is the read-only visual check for what measurement cannot see; since
+2026-10-23 `review.yml` runs it on the very PNGs it sends, hashed before and
+after, and its `SLIDE-PROOF · …` verdict gates the button like the others.
 → `docs/decisions/rendering.md`
 
 ## Fact-checking a draft
 
 Run the `fact-check` agent (`.claude/agents/fact-check.md`) before rendering.
 It is read-only — never give it Edit or Write, never let it add
-`published_at`. `fix.yml` applies its report in a separate session, guarded
-by a diff check; a fresh `review.yml` re-checks the result. Watch for the
+`published_at`. Its report is applied in a separate session
+(`.github/actions/apply-factcheck`), guarded by a diff check and the word
+budget (`render.py --budget`), and a fresh session re-checks the result.
+`review.yml` does this itself on a BLOCK or FIX, at most two rounds, before
+the chat (2026-10-23); `fix.yml` is the same applier on a tap. Every
+replacement the fact-check writes must fit its slide's word budget. Watch for the
 wrong author, a preprint behind a journal URL, and a `the_catch` the paper
 does not state. A source that cannot be read is a hold, not a pass.
 → `docs/decisions/fact-check.md`
@@ -352,7 +394,7 @@ does not state. A source that cannot be read is a hold, not a pass.
 
 ```json
 {
-  "post_type": "drop | run | breakdown | term | sheet | signal",
+  "post_type": "drop | run | breakdown | term | sheet | reference | incident | guide | signal",
   "domain": "2-3 word field label, e.g. AI research, materials, astronomy",
   "colorway": "signal | orbit | bloom | ember",
   "hook": "",
@@ -376,6 +418,12 @@ does not state. A source that cannot be read is a hold, not a pass.
   states no limitation, instead of inventing one. It renders a held slide,
   `proof.py` BLOCKs it, and the fact-check's replacement is what **Apply the
   fixes** writes in (`formats.UNSTATED`). A missing key is still refused.
+- A Drop may carry `what_to_do` (2026-11-05): the step the source tells
+  readers to take — update to a named version, turn a setting off — on its
+  own slide before the catch, so six slides. Only when the source states it:
+  the model returns `""` otherwise and `draft.validate()` drops the key, so
+  the Drop stays five. The fact-check BLOCKs a step the source does not
+  give (its §7e). Not on a run post. Its reel has six scenes.
 - When `peer_reviewed` is false the template must show the
   "Preprint — not yet peer-reviewed" flag, enforced in code — **unless**
   `"announcement": true`: a maker's own launch with no study behind it,
@@ -385,7 +433,14 @@ does not state. A source that cannot be read is a hold, not a pass.
   (`draft.maker_announcement()`), so a Signal may carry it; elsewhere the
   model proposes it and `draft.validate()` drops it whenever a paper
   resolved or the host is a preprint server. Absent on every older post.
-- Written by code, never the model: `hooks`, `beat`, `code_url`, `doi`, `es`
+- **Or** `"news_report": true` (2026-10-17): a page under a news outlet's
+  `reports` prefix with no paper, whose cover says "News report — not a
+  peer-reviewed study". Code's alone (`draft.news_report()`), for Drops and
+  Signal items; it outranks the model's `announcement`. Only declared
+  outlets get it — an undeclared host may be a maker's page.
+- Written by code, never the model: `hooks`, `beat`, `picked_because` (the
+  editor's reason, shown at the gate), `code_url`, `doi`, `cve`
+  (a security story's lead CVE, dedup's key for a fix), `es`
   (`translate.py`), `metrics` (`telegram.py`), and a run post's `post_type`
   (`draft.py --run`, only when a README was read). `published_at` is added only
   when the post goes live, and `draft.py` never emits it.
@@ -394,14 +449,27 @@ does not state. A source that cannot be read is a hold, not a pass.
   a glossary `term` with a published `example_post`, a `sheet` of
   `"Term: line"` strings, a `run` with `try_it` from the repo's README);
   do not copy it anywhere, and `telegram.py` must never import `render.py`.
-- A term (Tuesday) and a Breakdown (Thursday) are written by Claude in
-  `weekly.yml`, and a sheet by hand — none by `draft.py`. `formats.by_hand()` is the
+- A term (Tuesday), a Breakdown (Thursday) and a reference (Sunday: "Can
+  I run it?", a sheet about one fresh model on the fixed hardware ladder
+  `formats.LADDER`, with a catch) or an incident (Sunday, odd ISO weeks:
+  a recent post-mortem from `feeds/incidents.yaml`, else an evergreen row
+  marked `**Kind** — incident`) are written by Claude in
+  `weekly.yml`, and
+  a sheet by hand — none by `draft.py`. `formats.by_hand()` is the
   one test of that, for the Drop-day gate, `watch.py` and redrafting;
-  never compare `post_type` to `"breakdown"`. A Signal is drafted by
+  never compare `post_type` to `"breakdown"`. A Signal (five items, or as few as
+  `draft.SIGNAL_MIN_ITEMS` when the queue runs out of rope) is drafted by
   `draft.py --signal` on Saturday, a run post by `--run` on Wednesday.
   Their credit is copied by `weekly.py` from the published post they build
-  on (a term's `example_post`, a Breakdown's Drop), never written by the
-  model.
+  on (a term's `example_post`, a Breakdown's Drop, a reference's
+  `source_post`, which may be one Signal item, "stem#N"), never written by
+  the model. A reference's `figure_sources` names the source of every
+  hardware figure; the fact-check blocks a figure without one. An
+  incident's credit is its feed entry's (operator, title, date — from the
+  `menu.json` the brief saved) or its row's, picked by the draft's
+  `source_pick` and dropped once copied, and it carries `"incident_report": true`,
+  the fifth label ("Incident report — not a peer-reviewed study"),
+  `formats.incident_report()`, code's alone.
 
 → `docs/decisions/post-record.md`
 
@@ -429,6 +497,12 @@ to <https://kemval.github.io/gummietechContent/> — the Instagram bio link.
 - Each post page uses its own rendered slide 1 as the link-preview image;
   a browser that will not launch degrades to text-only previews.
 - A malformed post is skipped with a warning, never fails the build.
+- **The index has a front and filters** (2026-10-22): the latest post
+  large, three more beside it, then the months, each row with a small
+  `thumb.jpg` (never the 1.3 MB `cover.png`). Each format is its own static
+  page (`<post_type>/`), so a filter is a link that works without
+  JavaScript; the script in `index.html` only swaps pages without a reload.
+  Format names live in `formats.FORMATS` (`en`/`es`).
 - **Beyond the pages:** `feed.xml` (RSS 2.0), one page per month with its
   PDF (`<yyyy-mm>/`, printed through the slides' browser; no browser, no
   download link), and `site.py --newsletter`, the last week as an HTML page to
@@ -456,14 +530,33 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
 
 - `daily.yml` drafts Mon/Wed/Fri (and the Signal on Saturday), firing four
   times and gated to one draft per day; `force` is the override. Wednesday
-  passes `--run`, which falls back to a plain Drop when nothing links code.
-- `weekly.yml` writes Tuesday's term and Thursday's Breakdown the same way
+  passes `--run`, which falls back to a plain Drop when nothing links code
+  or the README gives nothing to run (`draft.settle_run()`).
+- `weekly.yml` writes Tuesday's term, Thursday's Breakdown and Sunday's
+  reference or incident (`weekly.scheduled()`, by ISO week) the same way
   (four firings, one post, `kind` and `force` on dispatch). Claude writes
   outside the repo from `weekly.py brief`; `weekly.py finish` refuses a bad
-  draft, names the file and copies the credit; a fresh fact-check in
+  draft (the writer gets one rewrite, given the refusal, then the run
+  fails), names the file and copies the credit; a fresh fact-check in
   `review.yml` grades it. A Breakdown explains a published Drop, tech
   first, whose paper no Breakdown covers yet — code picks it, not Claude.
+  A reference is built on a published AI post or Signal item from the last
+  ten days, or an older run post. Code lists them and Claude picks the one
+  with downloadable weights, because no record says that. An incident is
+  recent first (2026-11-09): code lists the last `INCIDENT_FRESH_DAYS` (14)
+  of uncovered post-mortem-like entries from `feeds/incidents.yaml` —
+  `ingest: false`, so ingest.py never scores those status pages — and
+  Claude picks one that states a cause and a fix, else the next uncovered
+  evergreen row marked as one, which code picks. A guide (Step by step,
+  2026-11-29) shows one free tool anyone can use: code lists published
+  posts from the last `GUIDE_DAYS` (30) no guide covers, Claude picks one,
+  and its steps come from the maker's own page (`steps_source`), which the
+  fact-check reads every step against. The three take turns by ISO week,
+  any of them fills the Sunday, and a scheduled reference or guide with no
+  candidate is written as the incident instead, in the same run.
+  → `docs/decisions/sunday-rotation.md`
 - `review.yml` is the one reusable review; callers commit before calling it.
+  Its only commit is the auto-fix's, so every caller grants `contents: write`.
   `.github/actions/resolve-post` is the one answer to "which post is held".
 - `hook.yml` swaps the cover line and re-runs the whole review.
 - `redraft.yml` (**Another story**) moves the waiting draft to
@@ -481,9 +574,10 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
 - `publish.yml` dispatches `site.yml` by name and installs only `requests`
   and `python-dotenv`.
 
-### Both reviews gate the button
+### Every review gates the button
 
-A report whose first-line verdict (`PROOF · …`, `FACT-CHECK · …`) says
+A report whose first-line verdict (`PROOF · …`, `FACT-CHECK · …`,
+`SLIDE-PROOF · …`) says
 `BLOCK` or `UNVERIFIED` withholds the green button; a report with no verdict
 line falls back to `GATE_RE`. A held post offers **Apply the fixes** (only on
 a fact-check hold), **Re-run the checks** (both links, never callbacks) and
@@ -517,9 +611,12 @@ held back, §8's decision at thirty posts. → `docs/decisions/measuring.md`
   already got wrong once** — that is the entry criterion.
 - `.github/actions/notify-failure` posts every failed run's URL to Telegram,
   unthrottled; missing credentials are a no-op.
-- `.github/actions/install-render-tools` is the only place Chromium and
-  ffmpeg are installed: five minutes an attempt, one retry, and every
-  caller's `timeout-minutes` leaves room for both.
+- `.github/actions/install-render-tools` is the only place Chromium,
+  ffmpeg and poppler (for a PDF source the writer or fact-check must
+  read) are installed, and normally none comes from an Ubuntu mirror:
+  Playwright's CDN, the `imageio-ffmpeg` wheel, poppler's `.deb`s in
+  `actions/cache`. apt is the fallback — four minutes an attempt, one
+  retry on `archive.ubuntu.com`, room for both in every `timeout-minutes`.
 - Green is not safe, only "nothing obvious". Bot commits do not trigger
   `check.yml`.
 
@@ -528,7 +625,7 @@ held back, §8's decision at thirty posts. → `docs/decisions/measuring.md`
 ## Watching the pipeline
 
 `src/watch.py`, via `watch.yml` once a day, reports what should have
-happened and did not (cadence, glossary, breakdown, subject, gate, series, metrics, colour,
+happened and did not (cadence, glossary, breakdown, reference, incident, subject, gate, series, metrics, colour,
 buffer, feeds, queue, lift, structure, fact-check). It only asks about obligations
 already due, keeps unactionable findings as notes, exits 0 on findings,
 degrades per check, and reads `getUpdates` without an offset. It cannot

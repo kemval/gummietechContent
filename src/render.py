@@ -30,7 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -40,10 +40,10 @@ from playwright.sync_api import Page, sync_playwright
 # The format table is its own module so telegram.py can read it without
 # importing this one — see formats.py. Re-exported here because render.py
 # is where the rest of the shared vocabulary already lives.
-from formats import (DEFAULT_FORMAT, FORMATS, PAIR, RECORD, Format, Section,  # noqa: F401
+from formats import (DEFAULT_FORMAT, FORMATS, LADDER, MAX_RUNG_WORDS, PAIR, RECORD, Format, Section,  # noqa: F401
                      body_text, entries, es_fields, format_name,  # noqa: F401
-                     announcement, missing_fields, missing_from_entries, pieces,
-                     post_preprint_flag, preprint, preprint_claims, required,
+                     announcement, incident_report, missing_fields,
+                     missing_from_entries, news_report, pieces, post_preprint_flag, preprint, preprint_claims, required,
                      sections, spec, template_for, unpaired)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -72,7 +72,7 @@ MIN_SLIDES = 4
 
 # Field hues by topic family: (lead, support). The five-slide sequence is
 # always lead - cream - support - dark - lead: the hook and CTA bookend the
-# post, slide 2 is the cream rest slide, and the catch always drops to ink.
+# post, slide 2 is the cream rest slide, and the catch always drops to --night.
 # Only the hues vary per post. That is what lets the color suit the subject
 # while the grid still reads as one account.
 #
@@ -80,15 +80,16 @@ MIN_SLIDES = 4
 # and resolves them through here, so an invented name degrades to the
 # default instead of reaching the CSS.
 COLORWAYS: dict[str, tuple[str, str]] = {
-    "signal": ("pink",  "olive"),   # AI, computing, software, robotics
-    "orbit":  ("sky",   "pink"),    # space, astronomy, physics
-    "bloom":  ("olive", "blush"),   # biology, medicine, climate, ecology
+    # Topics since 2026-10-17 (technology only): see CLAUDE.md's table.
+    "signal": ("pink",  "olive"),   # AI, agents, models
+    "orbit":  ("sky",   "pink"),    # software, developer tools, quantum
+    "bloom":  ("olive", "blush"),   # data, cloud, infrastructure, security
     # Owner's call, 2026-09-30: amber read as washed out as a lead under the
     # v3 backdrop. Ember wore signal's pink/olive for a few hours, which left
     # the grid three looks for four families; blush is the one lead no other
     # family uses, and amber survives as the support slide. vary() compares
     # pairs, not names, in case two families ever share one again.
-    "ember":  ("blush", "amber"),   # energy, materials, engineering, chemistry
+    "ember":  ("blush", "amber"),   # hardware, chips, robotics, energy, space
 }
 DEFAULT_COLORWAY = "signal"
 
@@ -160,20 +161,38 @@ def example_post(post: dict) -> dict:
     return example
 
 
+def count_words(text: str) -> int:
+    """Words as a reader counts them: a free-standing dash or bullet is not one.
+
+    2026-10-31: the applier shortened a Signal hook to 12 words, and
+    str.split() counted its " — " as a thirteenth, so the budget refused a
+    fix that was within it. Every writer — the drafting model, the fact-check,
+    the applier — counts words, not punctuation.
+    """
+    return sum(1 for token in str(text).split()
+               if any(ch.isalnum() for ch in token))
+
+
 def word_budget(post: dict) -> Iterator[tuple[str, int, int]]:
     """(where, words, limit) for every piece of prose that has a budget.
 
     Walks the format's own sections, so a Breakdown's mechanism steps are
     measured one slide at a time — docs §1's rule is per slide, and a list of
     three steps measured as one string would pass a budget none of them meet.
+    A reference's ladder rungs share one slide, so each is held to
+    MAX_RUNG_WORDS after its colon.
     """
-    yield "hook", len(str(post.get("hook", "")).split()), HOOK_WORD_LIMIT
+    yield "hook", count_words(post.get("hook", "")), HOOK_WORD_LIMIT
+    ladder = post.get("post_type") == "reference"
     for section in sections(post):
         prose = pieces(post, section)
         for n, piece in enumerate(prose, start=1):
             where = (f"{section.field}[{n}]" if section.many and len(prose) > 1
                      else section.field)
-            yield where, len(piece.split()), WORD_LIMIT
+            if ladder and section.field == "items" and n <= len(LADDER):
+                yield where, count_words(piece.partition(PAIR)[2]), MAX_RUNG_WORDS
+            else:
+                yield where, count_words(piece), WORD_LIMIT
 
 
 def warn_on_length(post: dict) -> None:
@@ -182,6 +201,23 @@ def warn_on_length(post: dict) -> None:
         if count > limit:
             print(f"  warning: {where} is {count} words (limit {limit}) — "
                   f"consider splitting across two slides")
+
+
+def over_budget(post: dict) -> int:
+    """The word budget as a gate, for an edit no person wrote.
+
+    A draft over budget only warns, because a person reads it at the gate.
+    review.yml's auto-fix applies a fact-check's replacement with nobody
+    reading in between, and on 2026-10-23 the replacement for a catch was 33
+    words against 25 — a slide that overflows reached the chat. 1 here
+    sends the edit back instead of rendering it.
+    """
+    over = [(where, count, limit) for where, count, limit in word_budget(post)
+            if count > limit]
+    for where, count, limit in over:
+        print(f"{where} is {count} words; the limit is {limit}. Shorten it by "
+              f"deleting words, never by adding a claim.")
+    return 1 if over else 0
 
 
 def hook_size_class(hook: str) -> str:
@@ -213,6 +249,14 @@ MULTIPLIER = re.compile(r"(\d)x\b")
 # one figure, not a "10 %" to box on its own). "4B" and "15" are not
 # figures — they are counts, and the cover does not put a count at 300px.
 FIGURE = re.compile(r"\d[\d.,]*(?:[–-]\d[\d.,]*)?\s?(?:%|×|x\b)")
+
+
+# Words before a figure that make it an estimate or a bound: a struck
+# figure cannot carry them, so a hedged figure gets no catch diff.
+HEDGE = re.compile(
+    r"~|\b(?:estimated|estimate[sd]?|about|around|roughly|approximately|"
+    r"nearly|almost|some|up to|over|under|more than|less than|fewer than|"
+    r"at least|at most|as much as|as many as)\b", re.IGNORECASE)
 
 
 LINKING_WORDS = {"of", "the", "a", "an", "to", "in", "on", "for", "and", "or",
@@ -252,7 +296,12 @@ def figure_phrase(text: str) -> str | None:
 
 def cover_figure(hook: str) -> dict | None:
     """
-    The number the cover sets large, and the hook's own words that qualify it.
+    The hook's one figure, and the hook's own words that qualify it: what
+    catch_diff() strikes. The cover no longer sets it large (2026-10-24):
+    "Anthropic says AI halted attacks in 67% of cases" put "67% of cases"
+    at 440px without "Anthropic says", the day after the hedge below, and a
+    cover with a figure took a layout no other cover had. The history
+    stays because the diff still needs a figure the hook states plainly.
 
     On 2026-09-28 the cover set "81%" at 300px with no context, where the
     hook said "81% faster — best of 15 tries": the design made the
@@ -262,12 +311,20 @@ def cover_figure(hook: str) -> dict | None:
     em dash, or failing that the rest of the clause the figure opens,
     verbatim. And a hook with two figures gets none: "survival rose 8% to
     60%" would set "8%" large, the one number the hook is moving away from.
+
+    A figure hedged before it gets none either. On 2026-10-23 "it runs an
+    estimated 70% of websites" set "70%" over "of websites": the qualifier
+    only looks after the figure, so the cover stated as fact the estimate
+    the fact-check had made the hook say.
     """
     t = typeset(hook)
     found = list(FIGURE.finditer(t))
     if len(found) != 1:
         return None
     m = found[0]
+    clause = re.split(r"[.;:,—]", t[:m.start()])[-1]
+    if HEDGE.search(clause):
+        return None
     if " — " in t:
         qualifier = t.rsplit(" — ", 1)[1]
     else:
@@ -308,9 +365,10 @@ def catch_diff(the_catch: str, figure: dict | None) -> list[dict] | None:
 def emphasis(text: str, keywords: list[str] | None = None,
              figures_only: bool = False) -> str | None:
     """The span a slide boxes: its first figure phrase, else the first of
-    the post's keywords that appears in it, else nothing. The cover passes
-    `figures_only`: a boxed phrase cannot wrap, so a long keyword there
-    ("Decorrelation stretch") holds the whole hook to its width.
+    the post's keywords that appears in it, else nothing. A Signal claim
+    passes `figures_only`: a boxed phrase cannot wrap, so a long keyword
+    there ("Decorrelation stretch") holds the whole claim to its width.
+    The cover's hook is never boxed (2026-10-24).
 
     A keyword match is widened to whole words — "Bunsen burner" inside
     "Bunsen burners" boxes "Bunsen burners", or the box ends mid-word and
@@ -336,7 +394,7 @@ def rhythm(lead: str, support: str, count: int,
       - the first and last slides share the lead field — the hook and the CTA
         bookend the post
       - slide 2 is always --cream, the rest slide
-      - the catch always drops to --ink, and it is the only slide that does
+      - the catch always drops to --night, and it is the only slide that does
       - everything else alternates support and lead, and no two neighbouring
         slides ever share a field
 
@@ -427,19 +485,19 @@ def post_order(directory: Path | None = None) -> list[Path]:
     return [path for _, _, path in sorted(dated)]
 
 
-def previous_colorway(before: Path | None = None,
-                      directory: Path | None = None) -> str | None:
-    """The colorway of the post a reader meets just before `before`.
+def recent_colorways(before: Path | None = None,
+                     directory: Path | None = None) -> list[str]:
+    """The colorways a reader meets before `before`, oldest first.
 
-    Strictly the predecessor, never merely "the newest other post": a post
+    Strictly the predecessors, never merely "the newest other posts": a post
     being re-rendered sits inside posts/ with successors after it, and
-    answering with one of those would compare it against a post nobody has
-    seen yet. A `before` that is not on disk — draft.py asking about the
-    post it is about to write — is treated as landing at the end, which is
-    where a new draft goes.
+    counting one of those would compare it against a post nobody has seen
+    yet. A `before` that is not on disk — draft.py asking about the post it
+    is about to write — is treated as landing at the end, which is where a
+    new draft goes.
 
     Posts with no recognised colorway are stepped over rather than ending
-    the search, so one malformed neighbour cannot silently disable the rule.
+    the walk, so one malformed neighbour cannot silently disable the rule.
     """
     order = post_order(directory)
     if before is None:
@@ -449,18 +507,22 @@ def previous_colorway(before: Path | None = None,
         cut = next((i for i, path in enumerate(order)
                     if path.resolve() == before), len(order))
 
-    for path in reversed(order[:cut]):
+    names = []
+    for path in order[:cut]:
         try:
             name = json.loads(path.read_text()).get("colorway")
         except (OSError, json.JSONDecodeError):
             continue
         if name in COLORWAYS:
-            return name
-    return None
+            names.append(name)
+    return names
 
 
-def vary(chosen: str, previous: str | None) -> str:
+def vary(chosen: str, recent: Sequence[str]) -> str:
     """`chosen`, unless the post before it already had that field.
+
+    `recent` is the colorways a reader met before this post, oldest first
+    (recent_colorways()); its last entry is the post just before.
 
     rhythm() refuses to put the same field on two neighbouring slides. This
     is that rule one level up, and it exists for the same reason: two posts
@@ -473,18 +535,34 @@ def vary(chosen: str, previous: str | None) -> str:
     avoid this: a science feed clusters, and four families divided among
     everything published means neighbours collide often.
 
-    The substitute is the next family in COLORWAYS order whose pair differs
-    from `previous`'s — the colours, not the name, since two families can
-    share a pair. Deterministic, so the same queue always renders
-    the same way and a test can say what it must do. The subject keeps its
-    own family whenever the post before it leaves that family free, so the
-    topic mapping still holds in the ordinary case — this only ever fires on
-    a collision.
+    The substitute is the family whose colours the reader has gone longest
+    without seeing, among those whose pair differs from the previous post's.
+    It used to be the next family in COLORWAYS order, and on a tech-first
+    account that meant signal's substitute was always orbit: from 09-27 to
+    10-14 the grid was 8 pink, 6 sky, 2 blush and no olive-led post at all
+    (owner's call, 2026-10-15: all four families, the topics still tech).
+    Ties, and a family never seen, break by COLORWAYS order from `chosen`.
+    Deterministic, so the same queue always renders the same way and a test
+    can say what it must do. The subject keeps its own family whenever the
+    post before it leaves that family free — this only ever fires on a
+    collision.
     """
     # Compared by the colours the reader sees, not the family name: two
     # families can wear the same pair (ember and signal, since 2026-09-30).
+    previous = recent[-1] if recent else None
     if previous is None or COLORWAYS.get(chosen) != COLORWAYS.get(previous):
         return chosen
+    pairs = [COLORWAYS.get(name) for name in recent]
+
+    def last_seen(name: str) -> int:
+        pair = COLORWAYS[name]
+        return max((i for i, p in enumerate(pairs) if p == pair), default=-1)
+
+    order = list(COLORWAYS)
+    at = order.index(chosen) if chosen in COLORWAYS else 0
+    cycle = [order[(at + step) % len(order)] for step in range(1, len(order))]
+    free = [name for name in cycle if COLORWAYS[name] != COLORWAYS[previous]]
+    return min(free, key=last_seen) if free else chosen
     order = list(COLORWAYS)
     at = order.index(chosen) if chosen in COLORWAYS else 0
     for step in range(1, len(order)):
@@ -566,15 +644,17 @@ def render_html(post: dict, colorway: str | None = None,
         # The cover says what an unreviewed source is when it is not a
         # preprint. Post-level only, like the flag; a Signal labels items.
         show_announcement=not spec(post).entries and announcement(post),
+        show_news_report=not spec(post).entries and news_report(post),
+        show_incident_report=not spec(post).entries and incident_report(post),
         hook_size=hook_size_class(post.get("hook", "")),
         font_dir=(REPO_ROOT / "fonts").as_uri(),
         lead=lead,
         support=support,
-        figure=cover_figure(post.get("hook", "")),
     )
     if "example_post" in spec(post).record:
         context["example_from"] = example_post(post)
-    context["diff"] = catch_diff(post.get("the_catch", ""), context["figure"])
+    context["diff"] = catch_diff(post.get("the_catch", ""),
+                                 cover_figure(post.get("hook", "")))
     env.filters["typeset"] = typeset
     env.filters["commands"] = commands
     env.filters["emphasis"] = (lambda text, figures_only=False:
@@ -583,12 +663,14 @@ def render_html(post: dict, colorway: str | None = None,
     # that knows how many it has, and this is the only thing that knows what
     # colour they go in.
     env.globals["PAIR"] = PAIR
+    env.globals["LADDER"] = LADDER
     env.globals["t"] = translator(lang)
     context["lang"] = lang
     # signal.html labels each item by these, so a roundup cannot hold a
     # second opinion of what a preprint is.
     env.tests["preprint"] = preprint
     env.tests["announcement"] = announcement
+    env.tests["news_report"] = news_report
     env.globals["rhythm"] = (lambda count, catch=None:
                              rhythm(lead, support, count, catch))
     # Fetched after the filters and globals are registered: Jinja resolves a
@@ -771,6 +853,9 @@ def main() -> int:
     ap.add_argument("--lang", default="en", choices=("en", "es"),
                     help="es: the slides in the post's Spanish (a Drop or a "
                          "Breakdown), into output/<stem>-es")
+    ap.add_argument("--budget", action="store_true",
+                    help="check the word budget only, render nothing: exit 1 "
+                         "when a field is over its limit")
     args = ap.parse_args()
 
     post_path = Path(args.post)
@@ -782,6 +867,8 @@ def main() -> int:
     post = load_post(post_path)
     if args.lang == "es":
         post = spanish(post)
+    if args.budget:
+        return over_budget(post)
     warn_on_length(post)
 
     suffix = "-es" if args.lang == "es" else ""
@@ -798,10 +885,11 @@ def main() -> int:
     # warning rather than a rewrite, because render.py renders the record it
     # was given: say it, and let --colorway be the answer.
     used = args.colorway or post.get("colorway")
-    if used and used == (before := previous_colorway(post_path)):
+    recent = recent_colorways(post_path)
+    if used and recent and used == (before := recent[-1]):
         print(f"  warning: {post_path.name} is the second {before} post in a "
               f"row — the post before it has the same field. Re-render with "
-              f"--colorway {vary(used, before)} to break the run.")
+              f"--colorway {vary(used, recent)} to break the run.")
     # How many slides, not whether: a Signal flags per item, so "ON" alone
     # said nothing about which of five claims is unreviewed.
     if flags := preprint_claims(post):
@@ -810,6 +898,12 @@ def main() -> int:
     elif announcement(post):
         print("  announcement — the cover says it is not a peer-reviewed "
               "study; check that the source really has no paper behind it")
+    elif news_report(post):
+        print("  news report — the cover says it is not a peer-reviewed "
+              "study; check the report against what it covers")
+    elif incident_report(post):
+        print("  incident report — the cover says it is the incident's own "
+              "report, not a peer-reviewed study")
 
     html = render_html(post, args.colorway, lang=args.lang)
     written = shoot(html, outdir)

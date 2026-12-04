@@ -56,28 +56,33 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from collections.abc import Iterator
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
 import llm                       # forwards per LLM_PROVIDER, failing over (llm.py)
+from evergreen import QUEUE, credit, source_url
+from evergreen import rows as queue_rows
 from formats import by_hand, format_name, hashtags
 from formats import entries as format_entries
 from formats import (missing_fields, missing_from_entries,
                      required as format_required)
 from ingest import (COLUMNS, MAX_STORY_AGE_DAYS, check_unmoved, open_sheet,
                     story_age_days)
-from papers import (CONTENT_RE, TAG_RE, citation, fetch_article, fetch_limits,
+from papers import (CONTENT_RE, SCRIPT_RE, TAG_RE, citation, fetch_article, fetch_limits,
                     fetch_readme, resolve_paper, source_text)
 from render import (COLORWAYS, DEFAULT_COLORWAY, HOOK_WORD_LIMIT, WORD_LIMIT,
-                    previous_colorway, vary, warn_on_length)
-from verify_feeds import announcement_prefixes, url_key
+                    post_order, recent_colorways, vary, warn_on_length)
+from score import axes_mean
+from verify_feeds import (announcement_prefixes, report_prefixes,
+                          secondary_sources, url_key)
 from wording import problems as wording_problems
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = REPO_ROOT / "posts"
-EVERGREEN_QUEUE = REPO_ROOT / "docs" / "evergreen_queue.md"
+EVERGREEN_QUEUE = QUEUE
 # How every post sounds. A doc rather than prompt text so a person can edit
 # the voice without touching code; weekly.py's brief points Claude at the
 # same file. See docs/decisions/voice-and-selection.md.
@@ -88,6 +93,11 @@ VOICE_GUIDE = REPO_ROOT / "docs" / "voice.md"
 # needs the result, not the whole article, and five full ones would be 30k
 # characters against a free tier for five lines of output.
 SIGNAL_ITEMS = 5
+# The fewest a Signal goes out with when the queue runs out of rope before
+# SIGNAL_ITEMS. On 2026-10-17 the walk found four labelled items, spent its
+# budget on the fifth and failed the day's run; four items is still a
+# roundup, and a missed Saturday is not. Below this it still stops.
+SIGNAL_MIN_ITEMS = 3
 SIGNAL_SOURCE_CHARS = 1500
 # An item claim is a hook, not a body field: signal.html sets it in 66px
 # display type, where WORD_LIMIT's 25 words overflow the frame. proof.py
@@ -106,7 +116,41 @@ PREPRINT_HOSTS = ("arxiv.org", "biorxiv.org", "medrxiv.org", "chemrxiv.org",
 # one of these with no paper behind it is its maker's announcement. See
 # maker_announcement().
 MAKER_PREFIXES = announcement_prefixes()
+# Where news outlets publish their reporting: the `reports` prefixes, the
+# third twin. A page under one of them with no paper is a news report. See
+# news_report().
+REPORT_PREFIXES = report_prefixes()
 HREF_RE = re.compile(r"""href=["']([^"']+)["']""", re.I)
+CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
+
+
+def lead_cve(page: str) -> str:
+    """The first CVE id a page's text names, upper-cased, or "".
+
+    A security fix has no DOI and its vendor's advisory is rarely the page
+    drafted from, so two outlets' reports of one patch shared no key. On
+    2026-11-16 "Another story" drafted November's Patch Tuesday from Krebs,
+    then a Chrome zero-day, then the same Patch Tuesday from
+    BleepingComputer. Both reports lead with CVE-2026-124194, the exploited
+    Outlook bug; the Chrome story leads with its own.
+
+    The first id only, and from the raw page: BleepingComputer sets its CVEs
+    in styled paragraphs that papers.paragraphs() skips, and a roundup names
+    other makers' fixes after its own — the first two ids on Krebs's page
+    would have claimed the Chrome story too. A site whose header carried a
+    CVE ahead of the article would key every story on it; a wrong match
+    only skips a row, like announced_links().
+
+    Text, not markup: scripts and tags are dropped first. The same day the
+    redraft after that took Chrome's zero-day from BleepingComputer, which
+    the gate had turned down from Malwarebytes that morning. Malwarebytes
+    writes its WordPress tags into the article's class attribute and its
+    JSON-LD keywords ahead of the text, and one tag was a typo,
+    "tag-cve-2026-12350" for CVE-2026-125350, so the two reports of one
+    flaw kept different keys.
+    """
+    found = CVE_RE.search(TAG_RE.sub(" ", SCRIPT_RE.sub(" ", page or "")))
+    return found.group(0).upper() if found else ""
 
 # What a *draft* needs on top of what render.py will refuse to render
 # without. formats.py owns the rest, per format, and is asked for it —
@@ -141,17 +185,18 @@ TITLE_TAG_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 PROMPT = """You write posts for @gummietech, an Instagram account explaining \
 science, technology and engineering to a smart non-expert audience.
 
-Write a five-slide carousel about the item below. Return ONLY a JSON object, \
+Write a five-slide carousel about the item below (six when what_to_do is \
+not empty). Return ONLY a JSON object, \
 no prose and no code fences, with exactly these keys:
 
 {{
   "post_type": "drop",
-  "domain": "<2-3 word field label, e.g. AI research, materials, astronomy>",
+  "domain": "<2-3 word field label, e.g. AI research, chips, databases>",
   "colorway": "<the palette family whose subject matches this story: signal \
-(AI, computing, software, robotics), orbit (space, astronomy, physics), bloom \
-(biology, medicine, climate, ecology), ember (energy, materials, engineering, \
-chemistry). Use exactly one of those four words. If none clearly fits, use \
-signal>",
+(AI, agents, models), orbit (software, programming, developer tools, quantum \
+computing), bloom (data, cloud, infrastructure, security, the web), ember \
+(hardware, chips, robotics, energy, materials, space). Use exactly one of \
+those four words. If none clearly fits, use signal>",
   "hooks": ["<three cover lines for the same story, each at most \
 {hook_limit} words, each a different angle, each in everyday words a reader \
 would say out loud. 1: a sentence that starts from the product, object or \
@@ -173,6 +218,15 @@ changes or makes possible, in plain words and no stronger than the text puts \
 it: what people can do or use if the text says so, otherwise what the \
 result shows. Concrete, never 'implications for the field', and never a use \
 the text does not name>",
+  "what_to_do": "<at most {word_limit} words, or an empty string. Only when \
+the text itself tells readers a concrete step to protect themselves or fix \
+something: update to a version it names, turn off a setting it names, change \
+a password, check for a sign it describes, avoid a message it describes. \
+Written as the step, plainly ('Update Chrome to version 157'), with every \
+version, setting and name exactly as the text gives them. Never a step the \
+text does not give, never general advice ('use strong passwords', 'stay \
+safe'), and never a step for a product the reader cannot get. If the text \
+gives no such step, return an empty string: the slide is left out>",
   "the_catch": "<at most {word_limit} words. A real limitation stated in the \
 source: sample size, conditions, what was not tested. For a company's or \
 project's own announcement: what the maker says it cannot do yet, where it \
@@ -268,9 +322,9 @@ these keys:
   "domain": "<2-3 word label for the carousel as a whole, e.g. This week, \
 Research roundup>",
   "colorway": "<the palette family matching the week's dominant subject: \
-signal (AI, computing, software, robotics), orbit (space, astronomy, \
-physics), bloom (biology, medicine, climate, ecology), ember (energy, \
-materials, engineering, chemistry)>",
+signal (AI, agents, models), orbit (software, programming, developer tools, \
+quantum computing), bloom (data, cloud, infrastructure, security, the web), \
+ember (hardware, chips, robotics, energy, materials, space)>",
   "hook": "<the cover line, {hook_limit} words maximum: the one result a \
 reader who uses technology every day would most want to hear about, from \
 whichever source that is, as a teaser, then how many more follow. e.g. 'A \
@@ -346,7 +400,11 @@ def signal_sources(picks: list[dict]) -> str:
         kind = ("Kind: the maker's own announcement, not a study. Every "
                 "figure and comparison in its claim is the maker's: say so "
                 "('OpenAI says', 'in Mistral's tests').\n"
-                if maker_announcement(pick["paper"], item["url"]) else "")
+                if maker_announcement(pick["paper"], item["url"])
+                else "Kind: a news outlet's report, not a study. Credit the "
+                "outlet. A figure the report attributes to a company is "
+                "that company's claim: say so ('Google says').\n"
+                if news_report(pick["paper"], item["url"]) else "")
         blocks.append(f"--- SOURCE {n} ---\n"
                       f"{kind}"
                       f"Outlet: {item['source']}\n"
@@ -374,23 +432,31 @@ def parsed(reply: str) -> dict:
 # prompt on the same row came back whole minutes later. It is the model, not
 # the story, so one more call is the fix; a second hollow reply stops the run
 # with what the model said, because "left these empty" alone told nobody why.
+# A hollow reply on every call is not this flake: on 2026-10-16 it was
+# groq_llm.py's reasoning_effort, and the note there says which.
+# Twice hollow now moves to the next provider instead of ending the run: the
+# 2026-10-16 Drop died that way twice with two other free providers unused.
 HOLLOW_FIELDS = ("domain", "caption")    # written by the model in every format
 HOLLOW_RETRIES = 1
 
 
 def drafted_reply(prompt: str, api_key: str, model: str) -> dict:
-    """The model's post, asked for again once if it came back hollow."""
-    for attempt in range(HOLLOW_RETRIES + 1):
-        reply = llm.generate(prompt, api_key, model, temperature=0.4)
-        post = parsed(reply)
-        hollow = missing_fields(post, HOLLOW_FIELDS)
-        if not hollow:
-            return post
-        print(f"  warning: the model left {', '.join(hollow)} empty "
-              f"(attempt {attempt + 1} of {HOLLOW_RETRIES + 1}). It said:\n"
-              f"  {reply[:400]}")
-    sys.exit("The model returned a hollow draft twice in a row. Re-run later; "
-             "if it keeps happening, try another GROQ_MODEL.")
+    """The model's post, asked for again once if it came back hollow, then
+    from the next free provider (llm.fail_over) rather than failing the day.
+    llm.fail_over stops the run once no provider is left."""
+    while True:
+        for attempt in range(HOLLOW_RETRIES + 1):
+            reply = llm.generate(prompt, api_key, model, temperature=0.4)
+            post = parsed(reply)
+            hollow = missing_fields(post, HOLLOW_FIELDS)
+            if not hollow:
+                return post
+            print(f"  warning: the model left {', '.join(hollow)} empty "
+                  f"(attempt {attempt + 1} of {HOLLOW_RETRIES + 1}). It "
+                  f"said:\n  {reply[:400]}")
+        llm.fail_over("The model returned a hollow draft twice in a row. "
+                      "Re-run later; if it keeps happening, try another "
+                      "GROQ_MODEL.")
 
 
 def slugify(title: str) -> str:
@@ -421,6 +487,28 @@ def outlet(url: str) -> str:
 # of 1440 rows. Five is enough for a story covered by every feed at once.
 MAX_DUPLICATE_SKIPS = 5
 
+# A Signal takes at most this many items from one site. The walk ranks by
+# score alone, and on 2026-10-31 all four items were apple.com pages about
+# one launch event; on 10-24 three of four were about Anthropic. A roundup
+# of one maker's press kit is not a roundup. The site is what code knows,
+# not the company: coverage of Anthropic on the-decoder.com counts as the
+# Decoder's. A row skipped here stays queued, and costs no fetch.
+SIGNAL_PER_SITE = 2
+# And prefers items whose beat has fewer than this many already. A
+# preference, not a cap: the weeks 45 and 46 Signals were five security items
+# each, from three sites, which SIGNAL_PER_SITE let through, but a queue that
+# holds nothing else still fills the roundup rather than cutting it short.
+SIGNAL_PER_BEAT = 2
+
+# A Drop prefers a beat that none of the last VARY_LAST_DROPS Drops had. The
+# pick ranks by score, so whatever score.py's prompt favours fills every
+# slot: October's Drops were back-to-back launches, and from 2026-11-06 all
+# five were security, because relevance lifts a flaw with a fix to 9 or 10.
+# The 11-05 note said a streak should be fixed in the pick, not the score.
+# This is the fix: a preference inside the queue, which every queued row
+# has already cleared, and dropped when no other beat is queued.
+VARY_LAST_DROPS = 2
+
 
 # The account is tech-first: AI, software, automation, ML and robotics are
 # what it is for, and science fills in only when none of those is queued.
@@ -430,21 +518,48 @@ MAX_DUPLICATE_SKIPS = 5
 # the queue starts at — so September shipped almost no AI while 777 tech
 # candidates sat above the threshold. The score stays topic-blind; the
 # preference is applied here, where one row is chosen from many.
-PRIORITY_BEATS = frozenset({"ai", "software", "automation", "robotics",
-                            "computing"})
+PRIORITY_BEATS = frozenset({"ai", "software", "security", "computing"})
+# Technology too, but taken only when no priority row is left (2026-10-17,
+# the owner's call). Science is not here: score.py never queues it.
+# Automation, robotics and engineering joined on 2026-12-04: a Ford recall,
+# a construction loader and a graphite process were drafted in one week and
+# the owner turned all three down as off-topic.
+SECONDARY_BEATS = frozenset({"automation", "robotics", "engineering",
+                             "quantum", "space"})
+# Feeds marked `secondary: true` (verify_feeds.secondary_sources()): their
+# rows wait with the secondary beats whatever their own beat. 2026-12-04:
+# the owner found Tech Xplore's press releases, arXiv papers and one-person
+# Show HN repositories dry next to launches people already use.
+SECONDARY_SOURCES = secondary_sources()
 # Rows scored before score.py named a beat have none. Their feed's topic is
 # the fallback — coarser, since a feed is not a subject, but it costs no
 # call, and re-scoring a queue of ~2,400 rows would spend days of quota.
 PRIORITY_TOPICS = frozenset({"ai", "tech", "robotics"})
 
 
+def row_cell(row: list[str], col: dict, name: str) -> str:
+    """A cell, lowercased, or blank when the sheet or the row is narrower."""
+    idx = col.get(name)
+    return row[idx].strip().lower() if idx is not None and idx < len(row) else ""
+
+
 def is_priority(row: list[str], col: dict) -> bool:
-    """Is this row about one of the subjects the account puts first?"""
-    def cell(name: str) -> str:
-        idx = col.get(name)
-        return row[idx].strip().lower() if idx is not None and idx < len(row) else ""
-    beat = cell("beat")
-    return beat in PRIORITY_BEATS if beat else cell("topic") in PRIORITY_TOPICS
+    """Is this row about one of the subjects the account puts first, from
+    a feed the account does not keep for last?"""
+    idx = col.get("source")
+    if idx is not None and idx < len(row) and row[idx].strip() in SECONDARY_SOURCES:
+        return False
+    beat = row_cell(row, col, "beat")
+    return (beat in PRIORITY_BEATS if beat
+            else row_cell(row, col, "topic") in PRIORITY_TOPICS)
+
+
+def is_secondary(row: list[str], col: dict) -> bool:
+    """Technology the account takes second: a secondary beat, or a priority
+    beat from a secondary feed."""
+    beat = row_cell(row, col, "beat")
+    return beat in SECONDARY_BEATS or (beat in PRIORITY_BEATS
+                                       and not is_priority(row, col))
 
 
 def links_code(row: list[str], col: dict) -> bool:
@@ -457,14 +572,57 @@ def links_code(row: list[str], col: dict) -> bool:
                 and CODE_URL_RE.search(row[idx]))
 
 
+def recent_drop_beats(count: int = VARY_LAST_DROPS) -> frozenset[str]:
+    """The beats of the last `count` Drops in posts/, in render.post_order().
+
+    A run post is Wednesday's Drop, so it counts. A post drafted before
+    beats existed has none and adds nothing. post_order, not the filenames:
+    posts/era*.json are undated fixtures that sort after every real post.
+    """
+    beats = []
+    for path in reversed(post_order(POSTS_DIR)):
+        try:
+            post = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if post.get("post_type") not in ("drop", "run"):
+            continue
+        beats.append(str(post.get("beat") or "").lower())
+        if len(beats) == count:
+            break
+    return frozenset(b for b in beats if b)
+
+
 def pick_row(rows: list[list[str]], col: dict, wanted: int | None,
              skip: set[int] = frozenset(),
              prefer_code: bool = False,
-             now: datetime | None = None) -> tuple[int, dict]:
+             now: datetime | None = None,
+             avoid: frozenset[str] = frozenset(),
+             order: tuple[int, ...] = ()) -> tuple[int, dict]:
     """The highest-scoring queued row on a priority subject, or the one the
     caller asked for.
 
-    Science is taken only when no priority row is left — see PRIORITY_BEATS.
+    `order` is the editor's ranking of the finalists (editor_order()): the
+    first of them still in the pool is taken ahead of the score, and when
+    none is left the score decides as before.
+    """
+    pool = ranked_pool(rows, col, wanted, skip, prefer_code, now, avoid)
+    numbers = {c[1]: c for c in pool}
+    score, n, row = next((numbers[n] for n in order if n in numbers), pool[0])
+    return n, {name: row[idx] for name, idx in col.items()
+               if idx < len(row)} | {"score": score}
+
+
+def ranked_pool(rows: list[list[str]], col: dict, wanted: int | None,
+                skip: set[int] = frozenset(),
+                prefer_code: bool = False,
+                now: datetime | None = None,
+                avoid: frozenset[str] = frozenset()
+                ) -> list[tuple[float, int, list[str]]]:
+    """Every row pick_row() could take, best first, as (score, row, cells).
+
+    A secondary row (is_secondary()) is taken only when no priority row is
+    left, and anything else only when neither is — see PRIORITY_BEATS.
     A row named with --row is the override and ignores the preference.
 
     `skip` holds rows this run has already rejected as duplicates. Their
@@ -472,6 +630,11 @@ def pick_row(rows: list[list[str]], col: dict, wanted: int | None,
     before that, so without this the next pass would pick the same one.
 
     A queued row older than MAX_STORY_AGE_DAYS is not a candidate.
+
+    `avoid` holds beats to pass over when another is left in the pool —
+    the last Drops' (VARY_LAST_DROPS), or a Signal's full ones
+    (SIGNAL_PER_BEAT). It narrows inside the subject preference, last, so
+    tech first and a run day's code both still hold.
     """
     now = now or datetime.now(timezone.utc)
     candidates = []
@@ -503,9 +666,12 @@ def pick_row(rows: list[list[str]], col: dict, wanted: int | None,
                  "pass --row to draft an older story on purpose.")
 
     preferred = [c for c in candidates if is_priority(c[2], col)]
-    if not wanted and not preferred:
-        print("  note: no queued row on a priority subject — taking the best "
-              "science row instead")
+    if not preferred:
+        preferred = [c for c in candidates if is_secondary(c[2], col)]
+        if not wanted:
+            print("  note: no queued row on a priority subject — taking the "
+                  "best " + ("secondary row" if preferred
+                             else "row left") + " instead")
     # A "run it" day narrows the pool to rows that link code, inside the
     # subject preference rather than over it: tech first still holds.
     if prefer_code and not wanted:
@@ -515,54 +681,163 @@ def pick_row(rows: list[list[str]], col: dict, wanted: int | None,
         else:
             print("  note: no queued row links its code — drafting a plain "
                   "Drop today")
-    # Ties go to the newest row: ingest.py appends, so a higher row number was
-    # fetched later. Scores bunch at 8.75, and on 2026-10-02 taking the first
-    # of a tie drafted a September story over that week's.
-    score, n, row = max(preferred or candidates, key=lambda c: (c[0], c[1]))
-    return n, {name: row[idx] for name, idx in col.items()
-               if idx < len(row)} | {"score": score}
+    if avoid and not wanted:
+        pool = preferred or candidates
+        varied = [c for c in pool if row_cell(c[2], col, "beat") not in avoid]
+        if varied:
+            preferred = varied
+        else:
+            print(f"  note: every candidate is on {', '.join(sorted(avoid))} "
+                  "— repeating the beat")
+    # A tie goes to the stronger axes, then to the newest row. The axes: the
+    # relevance lift sets the score of nearly every security item to 9 or 10,
+    # and on 2026-11-16 "Windows Server 2016 reaches end of support" (axes
+    # 3.5) tied a free open-source app (8.25) at 9.00. The newest: ingest.py
+    # appends, so a higher row number was fetched later, and on 2026-10-02
+    # taking the first of a tie drafted a September story over that week's.
+    notes = col.get("notes")
+    return sorted(
+        preferred or candidates, reverse=True,
+        key=lambda c: (c[0], axes_mean(c[2][notes]) if notes is not None
+                       and notes < len(c[2]) else 0.0, c[1]))
 
 
-# Tier 6 evergreen subjects never come through a feed, so there is no page to
-# scrape and no row in the sheet. What there is instead is the queue the
-# evergreen-scout agent writes, where each candidate already carries the hook,
-# the mechanism, the catch and the primary to attribute — the substance a
-# scrape would have had to recover. Drafting from a URL instead throws that
-# away and the model fills the gap from memory: pointed at the tides
-# candidate's sources it produced the two-bulge myth the post exists to
-# debunk, and a Wikipedia history section, whose reference list then supplied
-# a DOI that overwrote the attribution. So the brief is the source text.
-#
-# The agent writes a fixed shape, in score order:
-#
-#   ### 1 · 8.50 · `orbit` — The tidal bulges that don't exist
-#   **Hook** — ...
-#   **Source** — [Physics SE](url) · **attribute to** Laplace's ...
-#   **Settled?** / **Why it matters** / **The catch**
-CANDIDATE_RE = re.compile(
-    r"^### (?P<rank>\d+) [·.] (?P<score>[\d.]+) [·.] `(?P<colorway>\w+)`"
-    r" [—-] (?P<title>.+)$", re.M)
-FIELD_RE = re.compile(r"^\*\*(?P<label>[^*]+)\*\*\s*[—-]?\s*(?P<value>.+)$",
-                      re.M)
-MD_LINK_RE = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
-# Seven rows name who to credit, because the page a subject is explained on is
-# rarely the work being credited — a Stack Exchange answer about Laplace's
-# tides, a Wikipedia article about a 2008 review. Left to itself the model
-# credits the page's organisation ("Physics SE"), which is what fact-check
-# BLOCKs on. This cannot be copied into the field verbatim, though: three of
-# the seven are instructions to a person, naming a choice ("the vis-viva
-# result or a NASA mission page") or carrying a second sentence of guidance.
-# So it is hoisted to the top of the brief as binding, and the model resolves
-# it to a citation — then a person checks it at the gate.
-ATTRIBUTE_RE = re.compile(r"\*\*attribute to\*\*\s*(?P<who>[^\n]+)", re.I)
-# A row whose primary is a preprint cites it as a bare "arXiv:2601.04621" and
-# links only the coverage, so taking the first link would put a magazine URL
-# in source_url and leave PREPRINT_HOSTS silent on a preprint. The id is the
-# primary, so it wins — which is what makes the flag fire, as the queue's own
-# preface promises it does.
-ARXIV_RE = re.compile(r"arxiv:\s*(?P<id>\d{4}\.\d{4,5}(?:v\d+)?)", re.I)
+# The score cannot choose among the top of the queue any more: measured on
+# 2026-11-20, 218 of the 280 fresh queued rows were lifted by relevance and
+# 228 sat at 8 or above, so the Drop was decided by pick_row()'s tie-break
+# (the axes, which include "is it easy to make slides of", then the newest
+# row) rather than by which story mattered. Seven of the eight Drops from
+# 11-01 won on the lift. Scoring rows one at a time on Flash Lite cannot fix
+# that — it never sees two stories side by side — so the finalists are
+# compared once, in one call to the drafting model, which is already
+# configured and costs one request a Drop. Any failure falls back to the
+# score order: the editor reorders the queue, it never empties it.
+FINALISTS = 8
+# And at most this many from one beat while others are queued: on the first
+# live run (2026-11-20) all eight finalists were security items at 10, so the
+# editor compared flaws with flaws and never saw a story of another kind.
+FINALISTS_PER_BEAT = 3
+EDITOR_SUMMARY_CHARS = 300
 
 
+def finalists(pool: list[tuple[float, int, list[str]]], col: dict,
+              count: int = FINALISTS,
+              per_beat: int = FINALISTS_PER_BEAT
+              ) -> list[tuple[float, int, list[str]]]:
+    """The top of the pool for the editor, in score order, at most
+    `per_beat` from one beat — filled past the cap only when the pool holds
+    too few other beats to reach `count`."""
+    taken, held, beats = [], [], Counter()
+    for c in pool:
+        beat = row_cell(c[2], col, "beat")
+        if beats[beat] < per_beat:
+            beats[beat] += 1
+            taken.append(c)
+        else:
+            held.append(c)
+        if len(taken) == count:
+            return taken
+    chosen = {c[1] for c in taken + held[:count - len(taken)]}
+    return [c for c in pool if c[1] in chosen]
+
+EDITOR_PROMPT = """You are the editor of @gummietech, an Instagram account \
+that explains technology to people who use it: one post a day. Below are \
+{count} stories that all passed the account's filters. Rank them for today's \
+post.
+
+The question that decides the ranking: if this story is not posted today, \
+what would the reader miss? Put first what changes something for many \
+people in products and platforms they already know — a launch or feature \
+in a product millions use, an open model from a major lab, a flaw or scam \
+in something millions use, the story the whole tech world is talking \
+about. Put last what changes nothing for them: a maker praising its own \
+product, spec sheets, funding, personnel news, a minor update few people \
+use, a one-person project, a lab prototype nobody can use, or news only \
+people in one niche would notice. Several items may report the \
+same event; rank the one that reports it best and put the rest last. How \
+easy a story is to illustrate does not count.
+
+{items}
+
+Return only JSON, no prose, no code fences:
+{{"ranking": [<every item number, best first>], \
+"why": {{"<item number>": "<one sentence: what the reader would miss>"}}}}
+Give "why" for your top three."""
+
+
+def editor_items(finalists: list[tuple[float, int, list[str]]],
+                 col: dict) -> str:
+    """The finalists as the editor reads them: numbered from 1."""
+    blocks = []
+    for i, (_, _, row) in enumerate(finalists, start=1):
+        cell = lambda name: (row[col[name]].strip() if name in col
+                             and col[name] < len(row) else "")
+        summary = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ",
+                                             cell("summary"))).strip()
+        blocks.append(f"[{i}] {cell('title')}\n"
+                      f"source: {cell('source')} · beat: {cell('beat') or '?'}"
+                      f" · published: {cell('published')[:10] or '?'}\n"
+                      f"{summary[:EDITOR_SUMMARY_CHARS]}")
+    return "\n\n".join(blocks)
+
+
+def editor_ranking(reply: str, count: int) -> tuple[list[int], dict[int, str]]:
+    """The editor's reply as 1-based item numbers, best first, and its
+    reasons. Numbers out of range or repeated are dropped; any item the
+    reply left out keeps its score order after the ranked ones. Raises
+    ValueError on a reply that is not the shape asked for."""
+    data = json.loads(reply.strip())
+    if not isinstance(data, dict) or not isinstance(data.get("ranking"), list):
+        raise ValueError(f"no ranking list in {reply[:200]!r}")
+    ranked: list[int] = []
+    for value in data["ranking"]:
+        try:
+            i = int(value)
+        except (TypeError, ValueError):
+            continue
+        if 1 <= i <= count and i not in ranked:
+            ranked.append(i)
+    if not ranked:
+        raise ValueError(f"the ranking named no item: {reply[:200]!r}")
+    ranked += [i for i in range(1, count + 1) if i not in ranked]
+    why = data.get("why") if isinstance(data.get("why"), dict) else {}
+    reasons = {}
+    for key, text in why.items():
+        try:
+            i = int(key)
+        except (TypeError, ValueError):
+            continue
+        if 1 <= i <= count and isinstance(text, str) and text.strip():
+            reasons[i] = text.strip()
+    return ranked, reasons
+
+
+def editor_order(finalists: list[tuple[float, int, list[str]]], col: dict,
+                 api_key: str, model: str) -> tuple[tuple[int, ...],
+                                                    dict[int, str]]:
+    """Sheet row numbers in the editor's order, and its reason per row.
+    Empty on any failure, which leaves the score order in charge."""
+    if len(finalists) < 2:
+        return (), {}
+    prompt = EDITOR_PROMPT.format(count=len(finalists),
+                                  items=editor_items(finalists, col))
+    try:
+        ranked, reasons = editor_ranking(
+            llm.generate(prompt, api_key, model, temperature=0.2),
+            len(finalists))
+    except Exception as exc:       # network, quota, a malformed reply: all one
+        print(f"  warning: the editor did not rank the finalists ({exc}) — "
+              "taking the top score instead")
+        return (), {}
+    rows = [finalists[i - 1][1] for i in ranked]
+    print("  editor: " + " > ".join(f"row {n}" for n in rows[:3])
+          + (f" — {reasons[ranked[0]]}" if ranked[0] in reasons else ""))
+    return tuple(rows), {finalists[i - 1][1]: text
+                         for i, text in reasons.items()}
+
+
+# The queue's shape — the row regexes and why each exists — is
+# evergreen.py's, shared with weekly.py.
 def evergreen_candidate(rank: int, skip: frozenset[int] = frozenset()) -> dict:
     """
     A row from the evergreen queue as a draftable item, rank 0 meaning the
@@ -578,23 +853,22 @@ def evergreen_candidate(rank: int, skip: frozenset[int] = frozenset()) -> dict:
                  f"{EVERGREEN_QUEUE.relative_to(REPO_ROOT)}. Run the "
                  "evergreen-scout agent to fill it, then draft from it.")
 
-    text = EVERGREEN_QUEUE.read_text()
-    heads = list(CANDIDATE_RE.finditer(text))
-    if not heads:
+    candidates = queue_rows(EVERGREEN_QUEUE.read_text())
+    if not candidates:
         sys.exit(f"No candidates found in "
                  f"{EVERGREEN_QUEUE.relative_to(REPO_ROOT)}. Rows must look "
                  "like '### 1 · 8.50 · `orbit` — Title'; re-run "
                  "evergreen-scout if the file has drifted.")
 
     if rank:
-        picked = next((h for h in heads if int(h["rank"]) == rank), None)
+        picked = next((r for r in candidates if r.rank == rank), None)
         if picked is None:
-            ranks = ", ".join(h["rank"] for h in heads)
+            ranks = ", ".join(str(r.rank) for r in candidates)
             sys.exit(f"No candidate #{rank} in the queue. Available: {ranks}.")
     else:
         # The file is written in score order, so the first candidate this run
         # has not rejected is the best one still worth drafting.
-        picked = next((h for h in heads if int(h["rank"]) not in skip), None)
+        picked = next((r for r in candidates if r.rank not in skip), None)
         if picked is None:
             sys.exit(f"Every candidate in "
                      f"{EVERGREEN_QUEUE.relative_to(REPO_ROOT)} is already "
@@ -602,33 +876,21 @@ def evergreen_candidate(rank: int, skip: frozenset[int] = frozenset()) -> dict:
                      f"agent to refill the queue, or pass --evergreen N to "
                      f"draft one of them anyway.")
 
-    ends = [h.start() for h in heads if h.start() > picked.start()]
-    body = text[picked.end():ends[0] if ends else len(text)]
-    fields = {m["label"].strip().lower(): m["value"].strip()
-              for m in FIELD_RE.finditer(body)}
-
+    fields, body = picked.fields, picked.body
     missing = [f for f in ("hook", "source", "why it matters", "the catch")
                if f not in fields]
     if missing:
-        sys.exit(f"Candidate #{picked['rank']} is missing "
+        sys.exit(f"Candidate #{picked.rank} is missing "
                  f"{', '.join(missing)}. Fix the row in "
                  f"{EVERGREEN_QUEUE.relative_to(REPO_ROOT)} and re-run.")
 
-    arxiv = ARXIV_RE.search(fields["source"])
-    link = MD_LINK_RE.search(fields["source"])
-    if arxiv:
-        url = f"https://arxiv.org/abs/{arxiv['id']}"
-    elif link:
-        url = link.group(1)
-    else:
-        url = ""
+    url = source_url(fields)
+    if not url:
         print("  warning: the Source line has no URL, so source_url will be "
               "empty — the web archive prints it, so add one at the gate")
 
     lines = [f"{label.title()}: {value}" for label, value in fields.items()]
-    credit = ATTRIBUTE_RE.search(fields["source"])
-    if credit:
-        who = credit["who"].strip().rstrip(".")
+    if who := credit(fields):
         print(f"  credit: the queue says attribute to {who!r} — check the "
               "field below says that and not the page's publisher")
         lines.insert(0, f"Attribution to use, overriding every rule below "
@@ -641,12 +903,12 @@ def evergreen_candidate(rank: int, skip: frozenset[int] = frozenset()) -> dict:
     # "not yet peer-reviewed" flag on a textbook result.
     return {
         "url": url,
-        "rank": int(picked["rank"]),
-        "source": f"evergreen queue #{picked['rank']}",
-        "title": picked["title"].strip(),
+        "rank": picked.rank,
+        "source": f"evergreen queue #{picked.rank}",
+        "title": picked.title,
         "summary": "\n".join(lines),
-        "score": picked["score"],
-        "colorway": picked["colorway"],
+        "score": picked.score,
+        "colorway": picked.colorway,
         "peer_reviewed": "peer_reviewed: false" not in body.lower(),
     }
 
@@ -693,7 +955,7 @@ def covered_papers() -> dict[str, str]:
         records = [post, *format_entries(post)]
         for record in records:
             for key in (record.get("doi"), record.get("attribution"),
-                        record.get("source_url")):
+                        record.get("source_url"), record.get("cve")):
                 if key and str(key).strip():
                     seen.setdefault(" ".join(str(key).lower().split()),
                                     path.name)
@@ -762,6 +1024,24 @@ def maker_announcement(paper: dict | None, url: str) -> bool:
             and not any(host in url.lower() for host in PREPRINT_HOSTS))
 
 
+def news_report(paper: dict | None, url: str) -> bool:
+    """Whether code alone can say a source is a news outlet's report.
+
+    An outlet's page (`reports` in feeds/*.yaml), no paper resolved, not a
+    preprint server. Added 2026-10-17: after the account went technology
+    only, most of the queue was coverage of launches with no DOI, which
+    nothing could label, and the Signal walked 25 rows to find four items.
+    The label, "News report — not a peer-reviewed study", says what the
+    source is and nothing about the work behind it, so it is true whatever
+    the story covers. Only declared outlets get it: an undeclared host may
+    be a maker's own page, and calling that a news report would be false.
+    """
+    key = url_key(url)
+    return (not paper
+            and any(key.startswith(prefix + "/") for prefix in REPORT_PREFIXES)
+            and not any(host in url.lower() for host in PREPRINT_HOSTS))
+
+
 def announced_links(page: str) -> list[str]:
     """The maker announcement pages a page links to, in document order.
 
@@ -781,7 +1061,8 @@ def announced_links(page: str) -> list[str]:
 
 def already_covered(paper: dict | None, url: str,
                     seen: dict[str, str],
-                    announced: list[str] | tuple = ()) -> str | None:
+                    announced: list[str] | tuple = (),
+                    cve: str = "") -> str | None:
     """The post that already covers this candidate, if there is one.
 
     The paper's own keys first, then the URL the candidate came from — which
@@ -795,6 +1076,8 @@ def already_covered(paper: dict | None, url: str,
     # A launch has no DOI, so its identity is its maker's page: the URL
     # itself, and any maker page the coverage links to.
     keys += [url_key(url), *(url_key(link) for link in announced)]
+    # A security fix has neither: its identity is the flaw it leads with.
+    keys.append(cve)
     for key in keys:
         if key:
             hit = seen.get(" ".join(str(key).lower().split()))
@@ -834,7 +1117,8 @@ RUN_KEY = """  "try_it": "<at most {word_limit} words. What a reader needs to ru
 code: hardware, language or framework, data, and the entry point or command. \
 Put each command a reader types between backticks, like `./setup.sh`. \
 Only what the REPOSITORY README below states. Never invent a requirement, \
-and never promise it runs on less than the README says>",
+and never promise it runs on less than the README says. Return "" when the \
+README gives no way to run anything>",
 """
 
 
@@ -843,6 +1127,27 @@ def run_text(text: str, repo: str, readme: str) -> str:
     the prompt can say where try_it comes from and nothing else does."""
     return (f"{text}\n\nREPOSITORY README ({repo}) — the source for try_it, "
             f"and for nothing else:\n{readme}")
+
+
+def settle_run(drafted: dict, readme: str) -> None:
+    """Make the reply a run post only when the README gave it something to run.
+
+    Written by code, never the model: which format this is follows from
+    whether a README was read *and* the model found steps in it. "" is the
+    model's honest answer for a repo that is a write-up, not code
+    (2026-11-11: a reproduction guide for a Gemini privacy story), and that
+    is a plain Drop, said out loud, exactly like a story that links no code
+    — never a refused draft, which cost a Wednesday.
+    """
+    steps = " ".join(str(drafted.get("try_it") or "").split())
+    if readme and not steps:
+        print("  warning: the README gives no way to run anything — drafting "
+              "a plain Drop")
+    if readme and steps:
+        drafted["post_type"], drafted["try_it"] = "run", steps
+    else:
+        drafted["post_type"] = "drop"
+        drafted.pop("try_it", None)
 
 
 def finish(post: dict, order: list[str]) -> dict:
@@ -864,7 +1169,7 @@ def finish(post: dict, order: list[str]) -> dict:
     # render.vary() for why a topic mapping alone is not enough. This asks
     # about the end of posts/ because the file is written after finish()
     # returns, and the end is where it lands.
-    varied = vary(post["colorway"], previous_colorway())
+    varied = vary(post["colorway"], recent_colorways())
     if varied != post["colorway"]:
         print(f"  colorway: {post['colorway']} would repeat the post before "
               f"it — using {varied}")
@@ -893,9 +1198,11 @@ def finish(post: dict, order: list[str]) -> dict:
 
 
 DROP_KEYS = ["post_type", "domain", "colorway", "hook", "hooks",
-             "what_happened", "try_it", "why_it_matters", "the_catch", "caption",
-             "keywords", "hashtags", "alt_text", "source_url", "code_url", "doi", "attribution",
-             "peer_reviewed", "announcement", "beat"]
+             "what_happened", "try_it", "why_it_matters", "what_to_do",
+             "the_catch", "caption",
+             "keywords", "hashtags", "alt_text", "source_url", "code_url", "doi", "cve", "attribution",
+             "peer_reviewed", "announcement", "news_report", "beat",
+             "picked_because"]
 
 
 def row_subject(item: dict) -> str:
@@ -971,10 +1278,16 @@ def check_hooks(post: dict) -> None:
         post.pop("hooks", None)
 
 
-def validate(post: dict, item: dict, paper: dict | None) -> dict:
+def validate(post: dict, item: dict, paper: dict | None,
+             cve: str = "") -> dict:
     """Fill the fields we own, then refuse anything render.py would reject."""
     url = item["url"]
     post["source_url"] = url                  # never the model's version
+    # For covered_papers(): the flaw a security story leads with. See
+    # lead_cve(). The model never supplies it.
+    post.pop("cve", None)
+    if cve:
+        post["cve"] = cve
 
     # An evergreen row settles the preprint flag itself — see
     # evergreen_candidate for why the model cannot. Retraction has no field in
@@ -1009,18 +1322,37 @@ def validate(post: dict, item: dict, paper: dict | None) -> dict:
     proposed = (post.pop("announcement", None) is True
                 or maker_announcement(paper, url))
     on_preprint_host = any(host in url.lower() for host in PREPRINT_HOSTS)
-    if proposed and not paper and not on_preprint_host:
+    # A news report is the fourth, and code's alone: a declared outlet's page
+    # is a report whatever the model proposed, launch coverage included.
+    if news_report(paper, url) and not maker_announcement(paper, url):
+        post["news_report"] = True
+        post["peer_reviewed"] = False
+    elif proposed and not paper and not on_preprint_host:
         post["announcement"] = True
         post["peer_reviewed"] = False
 
     if subject := row_subject(item):
         post["beat"] = subject
 
+    # The editor's reason for this story (editor_order()), for the person at
+    # the gate. Code's alone: whatever the drafting model wrote is dropped.
+    post.pop("picked_because", None)
+    if item.get("picked_because"):
+        post["picked_because"] = item["picked_because"]
+
     # Written by code, never by the model: a repo link the model supplies is
     # a URL nobody can tell from an invented one. See code_link().
     post.pop("code_url", None)
     if link := code_link(paper, item):
         post["code_url"] = link
+
+    # The step a reader can take, on its own slide — only a Drop has one, and
+    # only when the source states it. "" is the model's answer when it does
+    # not, and a Drop without the key is the five-slide Drop. A run post has
+    # its own action slide (try_it) and no room for a second.
+    steps = " ".join(str(post.pop("what_to_do", "") or "").split())
+    if steps and post.get("post_type") == "drop":
+        post["what_to_do"] = steps
 
     post.update(hook_choices(post))
     check_hooks(post)
@@ -1029,8 +1361,8 @@ def validate(post: dict, item: dict, paper: dict | None) -> dict:
 
 SIGNAL_KEYS = ["post_type", "domain", "colorway", "hook", "items", "caption",
                "keywords", "hashtags", "alt_text"]
-ITEM_KEYS = ["claim", "attribution", "source_url", "doi", "peer_reviewed",
-             "announcement", "beat"]
+ITEM_KEYS = ["claim", "attribution", "source_url", "doi", "cve", "peer_reviewed",
+             "announcement", "news_report", "beat"]
 
 
 def validate_signal(post: dict, picks: list[dict]) -> dict:
@@ -1061,13 +1393,17 @@ def validate_signal(post: dict, picks: list[dict]) -> dict:
         # Code's call, never the model's: a Signal labels only what code can.
         if maker_announcement(paper, url):
             built["announcement"], built["peer_reviewed"] = True, False
+        elif news_report(paper, url):
+            built["news_report"], built["peer_reviewed"] = True, False
         if subject := row_subject(pick["item"]):
             built["beat"] = subject
         if paper:
             if cite := citation(paper):
                 built["attribution"] = cite
             built["doi"] = paper["doi"]
-        elif built["peer_reviewed"] is None:
+        if pick.get("cve"):
+            built["cve"] = pick["cve"]
+        if not paper and built["peer_reviewed"] is None:
             # settled_candidates(labelled_only=True) rejects these before the
             # model is reached, so getting here means the picks did not come
             # from that walk. Still a stop: §7.2 is a per-claim rule, and an
@@ -1083,15 +1419,22 @@ def validate_signal(post: dict, picks: list[dict]) -> dict:
     return finish(post, SIGNAL_KEYS)
 
 
-def check_budget(rejected: int, wanted: int) -> None:
+def check_budget(rejected: int, wanted: int, found: int = 0) -> bool:
     """Give up rather than walking a 1440-row queue inside a 15-minute job.
 
     Each rejected candidate costs a page fetch and a Crossref call. Five is
     enough for a story covered by every feed at once, and a Signal asking
     for five items gets five times the rope for the same reason.
+
+    True means stop walking and use what was found: a Signal that already
+    holds SIGNAL_MIN_ITEMS. Anything short of that is still a stop.
     """
     if rejected < MAX_DUPLICATE_SKIPS * wanted:
-        return
+        return False
+    if wanted > 1 and found >= SIGNAL_MIN_ITEMS:
+        print(f"  note: out of rope after {rejected} rejected rows — the "
+              f"Signal goes out with {found} items instead of {wanted}")
+        return True
     sys.exit(f"Rejected {rejected} rows in a row and gave up — the queue's "
              "top scores are all stories already posted, or sources nothing "
              "can resolve. Run `python src/ingest.py` for fresh items, or "
@@ -1100,7 +1443,9 @@ def check_budget(rejected: int, wanted: int) -> None:
 
 def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
                        seen: dict[str, str], wanted: int,
-                       labelled_only: bool = False) -> Iterator[dict]:
+                       labelled_only: bool = False,
+                       editor: tuple[str, str] | None = None
+                       ) -> Iterator[dict]:
     """Candidates that survive the duplicate guard, in queue order.
 
     A candidate is only settled once its paper has been resolved, which is
@@ -1112,6 +1457,11 @@ def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
     the same either way, which is why it is one function rather than two.
     Only the plain sheet path ever asks for more than one: --row, --url and
     --evergreen each name a single candidate, and naming one is the override.
+
+    `editor` is (api_key, model): a Drop drawn from the sheet asks the
+    editor once, before the walk, to rank the top FINALISTS, and walks them
+    in that order — a duplicate among them falls to the editor's next, not
+    to the score's. A Signal, --row, --url and --evergreen never ask.
 
     Yields {"row", "item", "article", "paper"}.
     """
@@ -1126,6 +1476,20 @@ def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
     # names one, and naming one is the override.
     auto_evergreen = args.evergreen == 0
     found = 0
+    sites: Counter[str] = Counter()     # items taken per site, SIGNAL_PER_SITE
+    beats: Counter[str] = Counter()     # items taken per beat, SIGNAL_PER_BEAT
+    # A Drop varies from the last Drops; a Signal from its own items so far.
+    recent = recent_drop_beats() if wanted == 1 else frozenset()
+    order: tuple[int, ...] = ()
+    reasons: dict[int, str] = {}
+    if (editor and wanted == 1 and args.row is None and not args.url
+            and args.evergreen is None):
+        try:
+            pool = ranked_pool(rows, col, None, prefer_code=args.run,
+                               avoid=recent)
+        except SystemExit:
+            pool = []              # pick_row() below says why, and stops
+        order, reasons = editor_order(finalists(pool, col), col, *editor)
 
     while found < wanted:
         row_number = None
@@ -1135,8 +1499,28 @@ def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
             item = {"url": args.url, "source": outlet(args.url),
                     "title": "", "summary": "", "score": "—"}
         else:
-            row_number, item = pick_row(rows, col, args.row, skipped,
-                                        prefer_code=args.run)
+            try:
+                avoid = (recent if wanted == 1 else frozenset(
+                    b for b, n in beats.items() if b and n >= SIGNAL_PER_BEAT))
+                row_number, item = pick_row(rows, col, args.row, skipped,
+                                            prefer_code=args.run, avoid=avoid,
+                                            order=order)
+                if row_number in reasons:
+                    item["picked_because"] = reasons[row_number]
+            except SystemExit:
+                # The queue ran dry mid-Signal: the same short roundup as
+                # running out of budget, for the same reason.
+                if wanted > 1 and found >= SIGNAL_MIN_ITEMS:
+                    print(f"  note: the queue ran out — the Signal goes out "
+                          f"with {found} items instead of {wanted}")
+                    return
+                raise
+            site = outlet(item["url"])
+            if wanted > 1 and sites[site] >= SIGNAL_PER_SITE:
+                print(f"  skipping row {row_number}: the Signal already has "
+                      f"{SIGNAL_PER_SITE} items from {site}")
+                skipped.add(row_number)
+                continue
 
         where = f"row {row_number}" if row_number else item["source"]
         print(f"{'Item ' + str(found + 1) if wanted > 1 else 'Drafting'} "
@@ -1186,7 +1570,7 @@ def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
                       "so check the mechanism before posting")
 
         settled = {"row": row_number, "item": item, "article": article,
-                   "paper": paper}
+                   "paper": paper, "cve": lead_cve(page)}
 
         # A Signal picks five from a queue of a thousand, so it can afford to
         # want every item labelled by Crossref or by its host rather than by
@@ -1196,25 +1580,30 @@ def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
         # row stays queued, because an unresolvable paper is still a fine
         # Drop tomorrow.
         if (labelled_only and peer_review_flag(paper, item["url"]) is None
-                and not maker_announcement(paper, item["url"])):
+                and not maker_announcement(paper, item["url"])
+                and not news_report(paper, item["url"])):
             print(f"  skipping {where}: no DOI resolved, and "
-                  f"{outlet(item['url'])} is neither a preprint host nor a "
-                  f"maker's announcement page, so nothing but the model could "
-                  f"label it")
+                  f"{outlet(item['url'])} is not a preprint host, a maker's "
+                  f"announcement page or a declared news outlet, so nothing "
+                  f"but the model could label it")
             if row_number is not None:
                 skipped.add(row_number)
             rejected += 1
-            check_budget(rejected, wanted)
+            if check_budget(rejected, wanted, found):
+                return
             continue
 
         covered = already_covered(
             paper, item["url"], seen,
             announced_links(page)
-            if not paper and not maker_page(item["url"]) else ())
+            if not paper and not maker_page(item["url"]) else (),
+            settled["cve"])
 
         if not covered:
             yield settled
             found += 1
+            sites[outlet(item["url"])] += 1
+            beats[str(item.get("beat") or "").lower()] += 1
             # Taken, not rejected: it must not come back on the next pass of
             # a Signal, and it is not a duplicate so it does not count as one.
             if row_number is not None:
@@ -1250,7 +1639,8 @@ def settled_candidates(args, rows: list[list[str]], col: dict, worksheet,
             worksheet.update_cell(row_number, col["status"] + 1, "duplicate")
         skipped.add(row_number)
         rejected += 1
-        check_budget(rejected, wanted)
+        if check_budget(rejected, wanted, found):
+            return
 
 
 def main() -> int:
@@ -1310,7 +1700,8 @@ def main() -> int:
 
     wanted = args.signal or 1
     picks = list(settled_candidates(args, rows, col, worksheet, seen, wanted,
-                                    labelled_only=bool(args.signal)))
+                                    labelled_only=bool(args.signal),
+                                    editor=(api_key, model)))
 
     if args.signal:
         drafted = drafted_reply(
@@ -1357,13 +1748,8 @@ def main() -> int:
                           extra=RUN_KEY.format(word_limit=WORD_LIMIT)
                           if readme else ""),
             api_key, model)
-        # Written by code, never the model: which format this is follows
-        # from whether a README was read, and the run format requires the
-        # try_it and code_url that only a README day produces.
-        drafted["post_type"] = "run" if readme else "drop"
-        if not readme:
-            drafted.pop("try_it", None)
-        post = validate(drafted, item, paper)
+        settle_run(drafted, readme)
+        post = validate(drafted, item, paper, pick["cve"])
         title = slugify(item["title"])
 
     print(json.dumps(post, indent=2, ensure_ascii=False))

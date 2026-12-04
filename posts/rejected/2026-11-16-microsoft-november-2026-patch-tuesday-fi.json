@@ -1,0 +1,45 @@
+{
+  "post_type": "drop",
+  "domain": "software security",
+  "colorway": "orbit",
+  "hook": "Microsoft's November Patch Tuesday fixed 1,235 flaws.",
+  "hooks": [
+    "Microsoft's November Patch Tuesday fixed 1,235 flaws.",
+    "They patched a zero‑day Outlook bug that let attackers steal NTLM hashes.",
+    "BleepingComputer counts 66 critical flaws fixed in Microsoft's November Patch Tuesday."
+  ],
+  "what_happened": "Microsoft released its November Patch Tuesday, fixing 1,235 security flaws including 66 critical ones and an actively exploited Outlook zero‑day.",
+  "why_it_matters": "The Outlook fix blocks stolen NTLM account hashes, and 48 of the 66 critical flaws allowed remote code execution.",
+  "the_catch": "Microsoft says exploiting the Outlook flaw needs network connectivity and user interaction.",
+  "caption": "Microsoft's November Patch Tuesday fixed 1,235 security flaws, including an Outlook zero‑day that could steal NTLM hashes. Did your PC get the update?",
+  "keywords": [
+    "patch Tuesday",
+    "outlook zero‑day",
+    "security updates"
+  ],
+  "hashtags": [
+    "#microsoft",
+    "#patchtuesday",
+    "#outlook",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that Microsoft’s November Patch Tuesday fixed 1,235 security flaws, including 66 critical bugs and an Outlook zero‑day that stole NTLM hashes.",
+  "source_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/",
+  "cve": "CVE-2026-124194",
+  "attribution": "BleepingComputer",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "computing",
+  "es": {
+    "domain": "seguridad de software",
+    "hook": "El Patch Tuesday de noviembre de Microsoft corrigió 1 235 vulnerabilidades",
+    "what_happened": "Microsoft lanzó su Patch Tuesday de noviembre, corrigiendo 1 235 vulnerabilidades de seguridad, incluidas 66 críticas y un zero‑day de Outlook que estaba siendo explotado activamente",
+    "why_it_matters": "La corrección de Outlook impide el uso de hashes de cuentas NTLM robados, y 48 de las 66 vulnerabilidades críticas permitían la ejecución remota de código",
+    "the_catch": "Microsoft indica que explotar la vulnerabilidad de Outlook requiere conectividad de red e interacción del usuario",
+    "_en": "47142483e81d22a3"
+  },
+  "rejected": {
+    "at": "2026-11-16",
+    "reason": ""
+  }
+}

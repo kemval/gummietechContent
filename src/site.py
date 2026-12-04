@@ -34,6 +34,7 @@ Layer 5 exists to prevent. Add the date by hand when the post goes live.
 from __future__ import annotations
 
 import argparse
+import base64
 import contextlib
 import json
 import os
@@ -48,8 +49,9 @@ from urllib.parse import urlparse
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
 
-from formats import (PAIR, announcement, entries, es_fields,
-                     missing_from_entries, pieces, post_preprint_flag,
+from formats import (FORMATS, PAIR, announcement, entries, es_fields,
+                     format_name, incident_report,
+                     missing_from_entries, news_report, pieces, post_preprint_flag,
                      preprint, required, sections, spec, unpaired)
 from render import REPO_ROOT, colorway_pair, open_page, render_html, typeset
 
@@ -71,6 +73,26 @@ BEACON_ENV = "CF_BEACON_TOKEN"
 
 FEED = "feed.xml"
 NEWSLETTER_DAYS = 7
+
+# The index's small copy of each slide 1, beside the full cover.png that link
+# previews need. Forty 1080px PNGs on one page is megabytes a phone pays
+# before it can scroll; this is a few dozen kilobytes each, at the 2x a phone
+# screen wants for the featured post. Its size is written into the <img> so
+# the page does not jump as they load.
+THUMB = "thumb.jpg"
+THUMB_W, THUMB_H = 480, 600
+
+# The featured post's cover at full size, offered beside THUMB in a srcset.
+# It is shown 340px wide on a desktop and the full width of a phone, which
+# at 2x and 3x is 680 to 1100 device pixels: the 480px thumbnail stretched
+# to that read as a blurred slide (2026-10-23). A JPEG, not cover.png, so
+# the one large image on the page is a few hundred kilobytes, not 1.3 MB.
+FULL = "cover.jpg"
+
+# The top of the index: one post set large, then this many beside it, then
+# the rest by month. Only on the "everything" page; a format's own page is
+# months alone.
+RECENT = 3
 
 
 # Hard-coded rather than taken from the C locale: es_ES is not installed on
@@ -184,11 +206,14 @@ def t(en: str, es: str = "") -> Markup:
 def source_entry(record: dict) -> dict:
     """One line of a post page's source list: who, where, and what it is.
 
-    `status` is "reviewed", "preprint" or "announcement" — the three things a
-    source can be, decided once by formats.py for the slides and the page.
+    `status` is "reviewed", "preprint", "announcement", "report" or
+    "incident" — the five things a source can be, decided once by formats.py for the slides and
+    the page.
     """
     status = ("preprint" if preprint(record)
-              else "announcement" if announcement(record) else "reviewed")
+              else "announcement" if announcement(record)
+              else "report" if news_report(record)
+              else "incident" if incident_report(record) else "reviewed")
     return {"attribution": record["attribution"],
             "url": record["source_url"],
             "host": source_host(record["source_url"]),
@@ -293,6 +318,7 @@ def load_posts() -> tuple[list[dict], int]:
         # English piece with its Spanish and must use the block that passed
         # validation rather than the raw one that may have just failed it.
         es_block = spanish(post, path.name)
+        kind = format_name(post.get("post_type"))
 
         post.update(
             slug=path.stem,
@@ -325,11 +351,28 @@ def load_posts() -> tuple[list[dict], int]:
             preprint=post_preprint_flag(post),
             code_href=absolute(post["code_url"]) if post.get("code_url") else "",
             domain=post.get("domain", ""),
+            # The format's tag and the filter page it belongs to.
+            kind=kind,
+            kind_name=(FORMATS[kind].en, FORMATS[kind].es),
+            teaser=teaser(post, es_block),
         )
         posts.append(post)
 
     posts.sort(key=lambda p: p["published"], reverse=True)
     return posts, skipped
+
+
+def teaser(post: dict, es_block: dict) -> tuple[str, str]:
+    """The paragraph under the featured post's hook, English and Spanish.
+
+    Why it matters where the format has it, else the definition (a term);
+    a Signal or a sheet has neither and shows the hook alone.
+    """
+    for field in ("why_it_matters", "definition"):
+        if isinstance(post.get(field), str) and post[field].strip():
+            es = (es_block or {}).get(field, "")
+            return post[field], es if isinstance(es, str) else ""
+    return "", ""
 
 
 def prepare(outdir: Path) -> None:
@@ -372,7 +415,20 @@ def covers(posts: list[dict], outdir: Path) -> None:
                 first = page.query_selector(".slide")
                 if first is None:
                     raise RuntimeError("the template rendered no .slide")
-                first.screenshot(path=str(outdir / post["slug"] / "cover.png"))
+                cover = outdir / post["slug"] / "cover.png"
+                first.screenshot(path=str(cover))
+                first.screenshot(path=str(outdir / post["slug"] / FULL),
+                                 type="jpeg", quality=85)
+                # The thumbnail from the cover just taken, scaled by the
+                # same browser: no image library for one resize. A data URL,
+                # because set_content() pages may not load file:// images.
+                data = base64.b64encode(cover.read_bytes()).decode()
+                page.set_content(
+                    f'<img src="data:image/png;base64,{data}" style="display:'
+                    f'block;width:{THUMB_W}px;height:{THUMB_H}px">')
+                page.locator("img").screenshot(
+                    path=str(outdir / post["slug"] / THUMB),
+                    type="jpeg", quality=80)
             post["cover"] = True
         except Exception as exc:              # noqa: BLE001 — see docstring
             print(f"  warning: no preview images — {post['slug']} would not "
@@ -431,10 +487,18 @@ def newsletter(posts: list[dict], today: date,
     `**` (2026-10-12). Opened in a browser and copied, a page arrives as
     formatted text — headings, bold and links intact. The title line is
     the issue's title, and stays out of the body.
+
+    The issue covers the `days` before `today`, not today: the issue and
+    Monday's Drop go out the same day, and a window ending on today dropped
+    the Drop twice (2026-10-05 fell outside the next issue's start, and
+    2026-10-12 was published after its issue was built). Half-open on the
+    same edge, consecutive weekly issues meet exactly — every post lands in
+    one issue, none in two.
     """
     since = today - timedelta(days=days)
-    recent = [p for p in reversed(posts) if since < p["published"] <= today]
-    title = f"gummietech — the week to {human_date(today)}"
+    recent = [p for p in reversed(posts) if since <= p["published"] < today]
+    last = today - timedelta(days=1)
+    title = f"gummietech — the week to {human_date(last)}"
     body: list[str] = []
     for post in recent:
         # Slide 1 as the archive already serves it (covers()), so the email
@@ -458,7 +522,7 @@ def newsletter(posts: list[dict], today: date,
         body.append(f'<p>Source: {escape(credits)} — <a href="{page}">'
                     "sources and full post</a></p>")
     if not body:
-        body.append(f"<p>Nothing published between {since} and {today}.</p>")
+        body.append(f"<p>Nothing published between {since} and {last}.</p>")
     return ("<!doctype html><meta charset=utf-8>"
             f"<title>{escape(title)}</title>"
             "<style>body{font:17px/1.55 Georgia,serif;max-width:640px;"
@@ -481,6 +545,12 @@ def months(posts: list[dict]) -> list[dict]:
              "pdf": f"gummietech-{key}.pdf",
              "posts": list(reversed(items))}
             for key, items in sorted(found.items(), reverse=True)]
+
+
+def newest_first(found: list[dict]) -> list[dict]:
+    """months() reads each month oldest first, as its printed page does; the
+    index reads it newest first."""
+    return [{**m, "posts": list(reversed(m["posts"]))} for m in found]
 
 
 def month_pdfs(found: list[dict], outdir: Path) -> None:
@@ -533,12 +603,6 @@ def build(posts: list[dict], outdir: Path) -> None:
     # directory down. Relative, not root-absolute, because Pages serves
     # this under /gummietechContent/ while a local preview is opened at file://.
     by_month = months(posts)
-    (outdir / "index.html").write_text(
-        env.get_template("index.html").render(
-            posts=posts, months=by_month, base="",
-            translated=bool(translated))
-    )
-    print(f"  wrote index.html ({len(posts)} post{'s' * (len(posts) != 1)})")
 
     # The one page that is not a post. §6b keeps every page a pure function
     # of the drafting JSON so that publishing costs no prose; this one costs
@@ -557,6 +621,32 @@ def build(posts: list[dict], outdir: Path) -> None:
         (outdir / post["slug"]).mkdir()
     # Before the pages, which only point at an image that exists.
     covers(posts, outdir)
+
+    # The index, and one page per format with that format's posts: plain
+    # pages with their own URLs, so a filter works without JavaScript, can be
+    # linked from a story, and is indexed. The script in index.html only
+    # swaps between them without a reload.
+    filters = [{"key": key, "en": fmt.en, "es": fmt.es,
+                "count": sum(p["kind"] == key for p in posts)}
+               for key, fmt in FORMATS.items()]
+    filters = [f for f in filters if f["count"]]
+    index = env.get_template("index.html")
+    top = posts[:1 + RECENT]
+    (outdir / "index.html").write_text(index.render(
+        posts=posts, featured=top[:1], recent=top[1:],
+        groups=newest_first(months(posts[len(top):])),
+        months=by_month, filters=filters, active="", base="",
+        translated=bool(translated)))
+    print(f"  wrote index.html ({len(posts)} post{'s' * (len(posts) != 1)})")
+    for f in filters:
+        kind = [p for p in posts if p["kind"] == f["key"]]
+        (outdir / f["key"]).mkdir()
+        (outdir / f["key"] / "index.html").write_text(index.render(
+            posts=kind, featured=[], recent=[],
+            groups=newest_first(months(kind)),
+            months=by_month, filters=filters, active=f, base="../",
+            translated=bool(translated)))
+        print(f"  wrote {f['key']}/index.html ({f['count']})")
 
     post_template = env.get_template("post.html")
     for post in posts:
@@ -610,6 +700,10 @@ def main() -> int:
         page = REPO_ROOT / "output" / f"newsletter-{today}.html"
         page.parent.mkdir(exist_ok=True)
         page.write_text(newsletter(posts, today))
+        # The bot publishes on GitHub: a clone not pulled since builds an
+        # issue without the week's last posts (2026-10-12's issue did).
+        print("Built from this clone's posts/ — `git pull` first if you "
+              "have not today.", file=sys.stderr)
         print(f"Wrote {page.relative_to(REPO_ROOT)}. Open it in a browser, "
               "select from the first headline down, copy, and paste into a "
               "new Substack post; the title is at the top.")

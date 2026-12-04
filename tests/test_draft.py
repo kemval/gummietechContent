@@ -336,9 +336,10 @@ COL = {name: i for i, name in enumerate(HEADER)}
 
 def sheet_row(title: str, score: float, topic: str = "general",
               beat: str = "", status: str = "queued",
-              age_days: float = 1, published: str | None = None) -> list[str]:
+              age_days: float = 1, published: str | None = None,
+              source: str = "src") -> list[str]:
     when = (datetime.now(timezone.utc) - timedelta(days=age_days)).isoformat()
-    return [f"https://x/{title}", title, "", "src", topic,
+    return [f"https://x/{title}", title, "", source, topic,
             when if published is None else published, "",
             status, str(score), "", beat]
 
@@ -372,12 +373,231 @@ def test_science_is_taken_when_nothing_tech_is_queued():
     assert item["title"] == "fossil"
 
 
+def test_quantum_and_space_wait_for_the_priority_beats():
+    """2026-10-17: the owner made them secondary — technology, but second."""
+    rows = [HEADER, sheet_row("rocket", 9.5, beat="space"),
+            sheet_row("browser", 8.0, beat="software"),
+            sheet_row("fossil", 9.9, beat="science")]
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "browser"
+    rows[2][COL["status"]] = "drafted"
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "rocket"
+
+
+def test_a_car_recall_waits_for_the_priority_beats():
+    """2026-12-04: a Ford recall (engineering), a construction loader and a
+    graphite process were drafted in one week; the owner turned all three
+    down as off-topic."""
+    rows = [HEADER, sheet_row("ford-recall", 9.5, beat="engineering"),
+            sheet_row("loader", 9.0, beat="robotics"),
+            sheet_row("gemini-mac", 8.0, beat="ai")]
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "gemini-mac"
+    rows[3][COL["status"]] = "drafted"
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "ford-recall"
+
+
+def test_a_secondary_feed_waits_whatever_its_beat(monkeypatch):
+    """2026-12-04: Tech Xplore's press releases, arXiv papers and Show HN
+    repositories are read, but a Drop takes them last."""
+    monkeypatch.setattr(draft, "SECONDARY_SOURCES", frozenset({"Tech Xplore"}))
+    rows = [HEADER, sheet_row("storage-ai", 9.5, beat="computing",
+                              source="Tech Xplore"),
+            sheet_row("chrome-fix", 8.0, beat="security", source="Ars Technica"),
+            sheet_row("rocket", 9.9, beat="space")]
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "chrome-fix"
+    rows[2][COL["status"]] = "drafted"
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "rocket"     # both secondary: the score decides
+
+
 def test_a_tie_goes_to_the_newest_row():
     """2026-10-02: eight tech rows tied at 8.75 and the oldest was drafted."""
     rows = [HEADER, sheet_row("september", 8.75, beat="computing"),
             sheet_row("this-week", 8.75, beat="computing")]
     n, item = draft.pick_row(rows, COL, None)
     assert (n, item["title"]) == (3, "this-week")
+
+
+def test_a_signal_takes_at_most_two_items_from_one_site(monkeypatch):
+    """2026-10-31: the Signal's four items were all apple.com pages about one
+    launch event, because the walk ranks by score alone."""
+    from types import SimpleNamespace
+    rows = [HEADER]
+    for title, score, site in [("macbook", 9.5, "www.apple.com"),
+                               ("imac", 9.4, "www.apple.com"),
+                               ("m6", 9.3, "www.apple.com"),
+                               ("display", 9.2, "www.apple.com"),
+                               ("chrome-fix", 8.0, "www.bleepingcomputer.com"),
+                               ("free-tool", 7.5, "github.com")]:
+        row = sheet_row(title, score, beat="computing")
+        row[COL["url"]] = f"https://{site}/{title}"
+        rows.append(row)
+    monkeypatch.setattr(draft, "fetch_article", lambda url: ("text", "", None))
+    monkeypatch.setattr(draft, "resolve_paper", lambda page: (None, None))
+    args = SimpleNamespace(evergreen=None, url=None, row=None, run=False,
+                           dry_run=True)
+
+    taken = [c["item"]["title"]
+             for c in draft.settled_candidates(args, rows, COL, None, {}, 4)]
+    assert taken == ["macbook", "imac", "chrome-fix", "free-tool"]
+
+
+def test_a_tie_goes_to_the_stronger_axes_before_the_newer_row():
+    """2026-11-16: 36 of the top 45 fresh rows sat at 9.00, where the lift
+    hides the axes, and the newest of them — usually the latest security
+    item — was the pick whatever its axes said."""
+    strong = sheet_row("free-app", 9.0, beat="ai")
+    strong[COL["notes"]] = "n8 v8 e9 s8 r9 · free open-source app"
+    weak = sheet_row("end-of-support", 9.0, beat="software")
+    weak[COL["notes"]] = "n2 v2 e8 s2 r9 · end of support notice"
+    n, item = draft.pick_row([HEADER, strong, weak], COL, None)
+    assert (n, item["title"]) == (2, "free-app")
+
+
+def test_a_drop_passes_over_the_last_drops_beat():
+    """2026-11-06 to 11-16: five Drops in a row were security, because the
+    pick took the top score and remembered nothing it had posted."""
+    rows = [HEADER, sheet_row("another-breach", 10.0, beat="security"),
+            sheet_row("free-tool", 8.0, beat="ai")]
+    _, item = draft.pick_row(rows, COL, None, avoid=frozenset({"security"}))
+    assert item["title"] == "free-tool"
+
+
+def test_a_drop_repeats_the_beat_when_nothing_else_is_queued():
+    rows = [HEADER, sheet_row("another-breach", 10.0, beat="security")]
+    _, item = draft.pick_row(rows, COL, None, avoid=frozenset({"security"}))
+    assert item["title"] == "another-breach"
+
+
+def test_a_row_named_by_hand_ignores_the_beat_to_avoid():
+    rows = [HEADER, sheet_row("another-breach", 10.0, beat="security"),
+            sheet_row("free-tool", 8.0, beat="ai")]
+    _, item = draft.pick_row(rows, COL, 2, avoid=frozenset({"security"}))
+    assert item["title"] == "another-breach"
+
+
+def test_the_beats_to_avoid_are_the_last_two_drops(tmp_path, monkeypatch):
+    """A Signal or a by-hand post between Drops is not a Drop, a run post is
+    Wednesday's Drop, and posts/era.json is a fixture: by filename it sorted
+    last and was read as the newest Drop."""
+    for name, post in [("2026-11-11-a", {"post_type": "drop", "beat": "ai"}),
+                       ("2026-11-12-b", {"post_type": "run", "beat": "security"}),
+                       ("2026-11-13-c", {"post_type": "breakdown", "beat": "space"}),
+                       ("2026-11-14-d", {"post_type": "signal"}),
+                       ("2026-11-15-e", {"post_type": "drop", "beat": "Computing"}),
+                       ("era", {"post_type": "drop", "beat": "engineering"})]:
+        (tmp_path / f"{name}.json").write_text(json.dumps(post))
+    monkeypatch.setattr(draft, "POSTS_DIR", tmp_path)
+    assert draft.recent_drop_beats() == {"computing", "security"}
+
+
+def test_a_signal_prefers_beats_it_does_not_have_twice(monkeypatch):
+    """Weeks 45 and 46: each Signal was five security items, from three
+    sites, so the per-site cap never noticed."""
+    from types import SimpleNamespace
+    rows = [HEADER]
+    for title, score, beat in [("patch-1", 10.0, "security"),
+                               ("patch-2", 9.9, "security"),
+                               ("patch-3", 9.8, "security"),
+                               ("free-tool", 8.0, "ai"),
+                               ("patch-4", 9.7, "security")]:
+        row = sheet_row(title, score, beat=beat)
+        row[COL["url"]] = f"https://site-{title}.example/{title}"
+        rows.append(row)
+    monkeypatch.setattr(draft, "fetch_article", lambda url: ("text", "", None))
+    monkeypatch.setattr(draft, "resolve_paper", lambda page: (None, None))
+    args = SimpleNamespace(evergreen=None, url=None, row=None, run=False,
+                           dry_run=True)
+
+    taken = [c["item"]["title"]
+             for c in draft.settled_candidates(args, rows, COL, None, {}, 4)]
+    assert taken == ["patch-1", "patch-2", "free-tool", "patch-3"]
+
+
+# ---------------------------------------------------------- the editor
+# 2026-11-20: 218 of 280 fresh queued rows were lifted by relevance and 228
+# sat at 8 or above, so the Drop was settled by the tie-break, not by which
+# story mattered. One call now ranks the finalists side by side.
+
+def editor_queue(monkeypatch, reply):
+    from types import SimpleNamespace
+    rows = [HEADER]
+    for title, score in [("minor-patch", 10.0), ("big-scam", 9.0),
+                         ("spec-sheet", 9.5)]:
+        row = sheet_row(title, score, beat="security")
+        row[COL["url"]] = f"https://site-{title}.example/{title}"
+        rows.append(row)
+    monkeypatch.setattr(draft, "fetch_article", lambda url: ("text", "", None))
+    monkeypatch.setattr(draft, "resolve_paper", lambda page: (None, None))
+    monkeypatch.setattr(draft, "recent_drop_beats", lambda: frozenset())
+    calls = []
+
+    def generate(prompt, key, model, temperature=0.2):
+        calls.append(prompt)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+    monkeypatch.setattr(draft.llm, "generate", generate)
+    args = SimpleNamespace(evergreen=None, url=None, row=None, run=False,
+                           dry_run=True)
+    picks = list(draft.settled_candidates(args, rows, COL, None, {}, 1,
+                                          editor=("key", "model")))
+    return picks, calls
+
+
+def test_the_editor_picks_over_the_top_score(monkeypatch):
+    # Score order is minor-patch (1), spec-sheet (2), big-scam (3).
+    picks, calls = editor_queue(monkeypatch, json.dumps(
+        {"ranking": [3, 1, 2], "why": {"3": "Readers will get this text."}}))
+    assert len(calls) == 1
+    item = picks[0]["item"]
+    assert item["title"] == "big-scam"
+    assert item["picked_because"] == "Readers will get this text."
+
+
+def test_a_failed_editor_leaves_the_score_in_charge(monkeypatch):
+    picks, _ = editor_queue(monkeypatch, RuntimeError("503"))
+    assert picks[0]["item"]["title"] == "minor-patch"
+    assert "picked_because" not in picks[0]["item"]
+
+
+def test_a_malformed_editor_reply_leaves_the_score_in_charge(monkeypatch):
+    picks, _ = editor_queue(monkeypatch, "I would pick the scam story.")
+    assert picks[0]["item"]["title"] == "minor-patch"
+
+
+def test_the_editor_ranking_drops_bad_numbers_and_keeps_every_item():
+    ranked, why = draft.editor_ranking(json.dumps(
+        {"ranking": [9, "2", 2, "x"], "why": {"2": " ok ", "7": "no"}}), 3)
+    assert ranked == [2, 1, 3]
+    assert why == {2: "ok"}
+    with pytest.raises(ValueError):
+        draft.editor_ranking(json.dumps({"ranking": [0, 4]}), 3)
+
+
+def test_the_finalists_are_not_all_one_beat():
+    """2026-11-20: all eight finalists were security items at 10."""
+    pool = [(10.0, n, sheet_row(f"flaw-{n}", 10.0, beat="security"))
+            for n in range(2, 10)]
+    pool += [(8.0, 10, sheet_row("model", 8.0, beat="ai")),
+             (7.5, 11, sheet_row("tool", 7.5, beat="software"))]
+    picked = draft.finalists(pool, COL, count=5, per_beat=3)
+    assert [c[1] for c in picked] == [2, 3, 4, 10, 11]
+    # Too few other beats to fill it: the cap gives way, in score order.
+    picked = draft.finalists(pool, COL, count=6, per_beat=3)
+    assert [c[1] for c in picked] == [2, 3, 4, 5, 10, 11]
+
+
+def test_the_editor_order_falls_through_a_rejected_finalist():
+    """A duplicate among the finalists goes to the editor's next choice."""
+    rows = [HEADER, sheet_row("a", 10.0, beat="ai"),
+            sheet_row("b", 9.0, beat="ai"), sheet_row("c", 8.0, beat="ai")]
+    n, _ = draft.pick_row(rows, COL, None, skip={4}, order=(4, 3, 2))
+    assert n == 3
 
 
 def test_a_row_named_by_hand_ignores_the_preference():
@@ -424,6 +644,23 @@ def drop_reply(**over):
 def drop_item(url="https://openai.com/index/a-launch"):
     return {"url": url, "source": "OpenAI", "title": "A launch",
             "summary": "A launch."}
+
+
+@pytest.mark.parametrize("post_type, steps, kept", [
+    ("drop", "Update  Chrome to 157.", "Update Chrome to 157."),
+    ("drop", "  ", None),          # the source gives no step: no slide
+    ("run", "Update Chrome to 157.", None),   # try_it is a run's action slide
+])
+def test_what_to_do_is_kept_only_on_a_drop_that_has_a_step(post_type, steps,
+                                                            kept):
+    """2026-11-05: a step the source does not give is a false claim on the
+    slide a reader acts on, so "" leaves the slide out rather than empty."""
+    run = ({"try_it": "Needs a GPU."} if post_type == "run" else {})
+    item = drop_item() | ({"summary": "Code: https://github.com/a/b"}
+                          if run else {})
+    post = draft.validate(drop_reply(post_type=post_type, what_to_do=steps,
+                                     **run), item, None)
+    assert post.get("what_to_do") == kept
 
 
 def test_a_launch_with_no_paper_is_an_announcement_not_a_preprint():
@@ -556,6 +793,15 @@ def test_the_feeds_declare_where_openai_announces():
     assert not draft.maker_page("https://openai.com/index")       # the index itself
 
 
+def test_a_launch_linked_to_its_product_page_is_still_its_makers():
+    """2026-10-17: the Signal walked 25 rows and gave up, skipping Claude
+    Haiku 5.5, Gemini 4 Argon and Apple HomeView because Hacker News linked
+    each maker's product page, not its /news/ or /blog/ post."""
+    assert draft.maker_page("https://www.anthropic.com/claude-haiku-5-5")
+    assert draft.maker_page("https://deepmind.google/models/gemini/")
+    assert draft.maker_page("https://www.apple.com/apple-homeview/")
+
+
 def test_a_maker_page_with_no_paper_is_an_announcement_whatever_the_model_says():
     post = draft.validate(drop_reply(announcement=False), drop_item(ASTRA), None)
     assert post["announcement"] is True and post["peer_reviewed"] is False
@@ -578,6 +824,37 @@ def test_a_signal_may_carry_a_launch_and_labels_it():
 def test_a_signal_still_refuses_a_source_nothing_can_label():
     with pytest.raises(SystemExit):
         draft.validate_signal(reply(1), [pick("https://example.org/no-paper")])
+
+
+# 2026-10-17. Technology only left a queue of launch coverage with no DOI:
+# the Signal walked 25 rows, skipping the-decoder and arstechnica one after
+# another, and found four items. A declared outlet's page is now a news
+# report, labelled by code as the other three are.
+
+DECODER = "https://the-decoder.com/gemini-4-argon-is-now-available-worldwide/"
+
+
+def test_a_declared_outlet_with_no_paper_is_a_news_report():
+    assert draft.news_report(None, DECODER)
+    assert draft.news_report(None, "https://arstechnica.com/ai/2026/10/x/")
+    assert not draft.news_report(PAPER, DECODER)          # the paper wins
+    assert not draft.news_report(None, ASTRA)             # a maker's page
+    assert not draft.news_report(None, "https://research.meta.ai/blog/x")
+
+
+def test_a_signal_labels_coverage_as_a_news_report():
+    post = draft.validate_signal(reply(1), [pick(DECODER)])
+    item = post["items"][0]
+    assert item["news_report"] is True and item["peer_reviewed"] is False
+    assert "announcement" not in item
+    assert render.preprint_claims(post) == 0
+
+
+def test_a_drops_coverage_label_is_codes_not_the_models():
+    """The model calls launch coverage an announcement; the host says report."""
+    post = draft.validate(drop_reply(announcement=True), drop_item(DECODER), None)
+    assert post["news_report"] is True and post["peer_reviewed"] is False
+    assert "announcement" not in post
 
 
 def test_coverage_of_a_posted_launch_is_a_duplicate(tmp_path, monkeypatch):
@@ -668,8 +945,43 @@ def test_a_hollow_reply_is_asked_for_again(monkeypatch):
         "computing"
 
     monkeypatch.setattr(draft.llm, "generate", lambda *a, **k: "{}")
+    monkeypatch.setattr(draft.llm, "_failover", None)
+    monkeypatch.setattr(draft.llm, "_untried", [])      # no provider left
     with pytest.raises(SystemExit, match="hollow draft twice"):
         draft.drafted_reply("prompt json", "key", "model")
+
+
+def test_twice_hollow_moves_to_the_next_provider(monkeypatch):
+    """2026-10-16: the Drop died twice on a hollow gpt-oss draft with the
+    Gemini and OpenRouter keys unused. Twice hollow now fails over."""
+    whole = json.dumps({"domain": "computing", "caption": "A caption."})
+    state = {"switched": False}
+    monkeypatch.setattr(draft.llm, "generate",
+                        lambda *a, **k: whole if state["switched"] else "{}")
+    monkeypatch.setattr(draft.llm, "fail_over",
+                        lambda reason: state.update(switched=True))
+    assert draft.drafted_reply("prompt json", "key", "model")["domain"] == \
+        "computing"
+
+
+def test_a_short_signal_goes_out_rather_than_failing_the_day():
+    """2026-10-17: four labelled items, the budget spent on the fifth, and
+    Saturday's run failed. Three or more go out; fewer still stop."""
+    rope = draft.MAX_DUPLICATE_SKIPS * draft.SIGNAL_ITEMS
+    assert draft.check_budget(rope, draft.SIGNAL_ITEMS, found=4) is True
+    assert draft.check_budget(rope - 1, draft.SIGNAL_ITEMS, found=4) is False
+    with pytest.raises(SystemExit):
+        draft.check_budget(rope, draft.SIGNAL_ITEMS, found=2)
+    with pytest.raises(SystemExit):                       # a Drop never shrinks
+        draft.check_budget(draft.MAX_DUPLICATE_SKIPS, 1, found=0)
+
+
+def test_a_maker_with_no_feed_still_announces():
+    """2026-10-17: Meta's Muse Spark Open, linked from Hacker News, was
+    skipped by the Signal: Meta publishes no feed to hang `announces` on."""
+    assert draft.maker_page("https://research.meta.ai/blog/muse-spark-open")
+    assert draft.maker_page("https://qwen.ai/blog?id=qwen3.8-omni-flash")
+    assert not draft.maker_page("https://about.fb.com/news/2026/10/x/")
 
 
 # ---------------------------------------------------------------- hashtags
@@ -691,3 +1003,18 @@ def test_a_hollow_reply_is_asked_for_again(monkeypatch):
 def test_hashtags_are_lowercase_capped_and_end_on_the_brand(tags, expected):
     from formats import hashtags
     assert hashtags(tags) == expected
+
+
+@pytest.mark.parametrize("readme, try_it, post_type", [
+    ("## Usage\n`./run.sh`", "Run `./run.sh`.", "run"),
+    # 2026-11-11: the repo was a write-up with no code; the model left
+    # try_it "" and the refusal cost Wednesday's post.
+    ("## How to Reproduce\nMention a trip to Gemini.", "", "drop"),
+    ("", "Needs a GPU.", "drop"),      # no README read: never a run post
+])
+def test_a_readme_with_nothing_to_run_drafts_a_plain_drop(readme, try_it,
+                                                          post_type):
+    drafted = drop_reply(try_it=try_it)
+    draft.settle_run(drafted, readme)
+    assert drafted["post_type"] == post_type
+    assert ("try_it" in drafted) == (post_type == "run")

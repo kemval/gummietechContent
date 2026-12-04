@@ -1,6 +1,6 @@
 ---
 name: slide-proof
-description: Looks at a drafted post's rendered slides for what proof.py cannot measure — a word dropped or mangled between the record and the slide, a selection box or struck figure that says the wrong thing, a hook that dies at feed-thumbnail size, an ugly break, a fallback glyph, glass words or callouts that vanish, a slide with no one dominant element. Runs proof.py first and builds on it. Any format, any slide count. Use after fact-check and before the human gate, locally, on a post that matters. Read-only: it reports BLOCK / FIX / PASS, it never edits the JSON or renders into output/.
+description: Looks at a drafted post's rendered slides for what proof.py cannot measure — a word dropped or mangled between the record and the slide, a selection box or struck figure that says the wrong thing, a hook that dies at feed-thumbnail size, an ugly break, a fallback glyph, glass words or callouts that vanish, a slide with no one dominant element. Runs proof.py first and builds on it. Any format, any slide count. Runs in review.yml on every post, after proof.py, on the PNGs that are sent; use it locally too, after fact-check and before the human gate. Read-only: it reports BLOCK / FIX / PASS, it never edits the JSON or renders into output/.
 tools: Read, Bash, Glob
 ---
 
@@ -50,14 +50,14 @@ history in `docs/decisions/rendering.md`.
   sheet their own. Never assume five.
 - **The design never writes a word.** Every text node is a record field or
   fixed template copy. `render.py` only *chooses* spans: `emphasis()` boxes
-  one with a selection box, `cover_figure()` sets one figure huge on the
-  cover with the hook's own qualifier, `catch_diff()` strikes the hook's
+  one with a selection box (never on the cover, which since 2026-10-24
+  sets no number large and boxes nothing), `catch_diff()` strikes the hook's
   figure on the catch slide and sets the correction beside it. `typeset`
   ("1.81x" → "1.81×") is the only character it changes.
 - **Decoration is `aria-hidden`**: glass ghost words ("(why)", "(but)",
   "1/2", "(gummie tech)") painted into the moving ribbon backdrop, and up to
   four keyword callout tags wired to the section rule. proof.py skips them.
-- **The PNG is frame 0** of an 8s ribbon loop in the post's own lead,
+- **The PNG is frame 0** of a 12s ribbon loop in the post's own lead,
   support and cream.
 
 ## Scope
@@ -151,7 +151,8 @@ Read `thumb.png` and every `slide-N.png`. Then check, slide by slide:
   the "Preprint — not yet peer-reviewed" text must be readable on the slide
   that carries the claim (each Signal item carries its own). On an
   announcement the cover must say "Announcement — not a peer-reviewed
-  study". proof.py counts flags; you confirm a person can read them.
+  study", and on a news report "News report — not a peer-reviewed study"
+  (a Signal item's credit ends "— news report"). proof.py counts flags; you confirm a person can read them.
 - **Credit.** The follow slide's attribution is whole and readable: authors,
   journal, year, or the `via @author` credit — and on a Signal, each item's
   `[source]` credit.

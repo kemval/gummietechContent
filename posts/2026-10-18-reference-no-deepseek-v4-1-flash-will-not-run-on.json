@@ -1,0 +1,66 @@
+{
+  "post_type": "reference",
+  "domain": "AI models",
+  "colorway": "signal",
+  "hook": "None of these can run the DeepSeek V4.1 Flash quant we read",
+  "items": [
+    "Flagship phone: No, the quant we read is 359 GB",
+    "Laptop, 8 GB, no GPU: No, it asks for 80 GiB RAM",
+    "MacBook Air, 16 GB: No, it asks for 80 GiB RAM",
+    "RTX 4060, 8 GB: No, it asks for a 32 GB GPU",
+    "RTX 4090, 24 GB: No, it asks for a 32 GB GPU",
+    "Terminal-Bench 4.0 42.3: Command-line tasks; Opus 5 scores 51.8, per DeepSeek",
+    "DeepSWE 77.0: Software-engineering tasks; Opus 5 scores 74.0, per DeepSeek",
+    "HLE 42.6: Hard exam questions without tools; Opus 5 scores 56.3, per DeepSeek"
+  ],
+  "the_catch": "These scores are DeepSeek's own. The hardware lines come from one community quant, which tops out at 16K context and is text-only.",
+  "source_post": "2026-10-17-signal-week-42#5",
+  "figure_sources": [
+    "Flagship phone: https://huggingface.co/acrogenesis/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF",
+    "Laptop, 8 GB, no GPU: https://huggingface.co/acrogenesis/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF",
+    "MacBook Air, 16 GB: https://huggingface.co/acrogenesis/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF",
+    "RTX 4060, 8 GB: https://huggingface.co/acrogenesis/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF",
+    "RTX 4090, 24 GB: https://huggingface.co/acrogenesis/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF"
+  ],
+  "caption": "DeepSeek's model card gives no memory figures. The one community quant we read lists a 359.32 GB file and asks for a 32 GB GPU, 128 GB of RAM and 80 GiB free at launch. Save this for the next open model. What do you run models on?",
+  "keywords": [
+    "DeepSeek",
+    "open weights",
+    "VRAM",
+    "quantization",
+    "local AI"
+  ],
+  "hashtags": [
+    "#deepseek",
+    "#openweights",
+    "#localai",
+    "#ai",
+    "#gummietech"
+  ],
+  "alt_text": "A cheat sheet asking whether DeepSeek V4.1 Flash runs on a phone, an 8 GB laptop, a 16 GB MacBook Air, an RTX 4060 and an RTX 4090. The answer for each is no. Below are three benchmark scores and the catch.",
+  "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "attribution": "DeepSeek",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "es": {
+    "domain": "modelos de IA",
+    "hook": "Ninguno de ellos puede ejecutar la cuantización de DeepSeek V4.1 Flash que leímos",
+    "items": [
+      "Teléfono insignia: No, la cuantización que leímos es de 359 GB",
+      "Portátil, 8 GB, sin GPU: No, requiere 80 GiB de RAM",
+      "MacBook Air, 16 GB: No, requiere 80 GiB de RAM",
+      "RTX 4060, 8 GB: No, requiere una GPU de 32 GB",
+      "RTX 4090, 24 GB: No, requiere una GPU de 32 GB",
+      "Terminal-Bench 4.0 42,3: Tareas de línea de comandos; Opus 5 obtuvo 51,8, según DeepSeek",
+      "DeepSWE 77,0: Tareas de ingeniería de software; Opus 5 obtuvo 74,0, según DeepSeek",
+      "HLE 42,6: Preguntas de examen difíciles sin herramientas; Opus 5 obtuvo 56,3, según DeepSeek"
+    ],
+    "the_catch": "Estas puntuaciones son propias de DeepSeek. Las líneas de hardware provienen de una cuantización comunitaria, que alcanza un máximo de 16 K de contexto y es solo de texto.",
+    "_en": "a1ccb85e5195ae88"
+  },
+  "published_at": "2026-10-18",
+  "metrics": {
+    "asked_at": "2026-10-21"
+  }
+}

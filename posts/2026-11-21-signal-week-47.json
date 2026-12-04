@@ -1,0 +1,80 @@
+{
+  "post_type": "signal",
+  "domain": "Weekly Signal",
+  "colorway": "signal",
+  "hook": "Planted Docker keys were stolen in 8 seconds — plus 4 more",
+  "items": [
+    {
+      "claim": "Researchers' planted Docker Hub AWS keys were first used 7.86 seconds after publishing; median 51 seconds.",
+      "attribution": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cloud-keys-leaked-in-docker-hub-images-are-stolen-within-seconds/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Java4Shell flaw lets unauthenticated attackers run code on Jenkins, Jira, Confluence and others; patched.",
+      "attribution": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/critical-java4shell-flaw-allows-rce-attacks-on-major-java-applications/",
+      "cve": "CVE-2026-114938",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Google Search adds answers with tables and images using Gemini 4 Hydrogen.",
+      "attribution": "Google AI Blog",
+      "source_url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Gemini app now runs on lower-memory Android phones; Gemini Live supports more than 45 languages.",
+      "attribution": "Google AI Blog",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Microsoft outage disrupted Outlook and Teams for companies and governments worldwide.",
+      "attribution": "Tech Xplore",
+      "source_url": "https://techxplore.com/news/2026-11-outlook-widespread-outage-microsoft-email.html",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    }
+  ],
+  "caption": "From stolen cloud keys to a worldwide Outlook and Teams outage, this week’s tech news spans security, AI, and outages. Stay ahead of the risks and upgrades that affect your daily tools. Which breach scared you more, the Docker key theft or the Java flaw?",
+  "keywords": [
+    "Docker security",
+    "Java vulnerability",
+    "Gemini AI",
+    "Android low memory",
+    "Microsoft outage"
+  ],
+  "hashtags": [
+    "#security",
+    "#ai",
+    "#cloud",
+    "#gummietech"
+  ],
+  "alt_text": "Five slides on flat colour backgrounds list: planted Docker keys first used 7.86 seconds after publishing, Java4Shell lets unauthenticated attackers run code on Jenkins, Jira and Confluence, Google Search adds answers with tables and images using Gemini 4 Hydrogen, Gemini app runs on lower-memory Android phones and Gemini Live supports more than 45 languages, Microsoft outage disrupts Outlook and Teams worldwide.",
+  "es": {
+    "domain": "señal semanal",
+    "hook": "Las llaves Docker plantadas fueron robadas en 8 segundos — y 4 más",
+    "items": [
+      "Llaves Docker Hub de AWS plantadas por los investigadores: se usaron por primera vez 7,86 segundos después de su publicación; la mediana fue de 51 segundos.",
+      "Vulnerabilidad Java4Shell: permite que atacantes no autenticados ejecuten código en Jenkins, Jira, Confluence y otros; ya está parcheada.",
+      "Google Search: añade respuestas con tablas e imágenes usando Gemini 4 Hydrogen.",
+      "Aplicación Gemini: ahora funciona en teléfonos Android con menos memoria; Gemini Live admite más de 45 idiomas.",
+      "Corte de Microsoft: interrumpió Outlook y Teams para empresas y gobiernos de todo el mundo."
+    ],
+    "_en": "c6ed97d9ff047dc4"
+  },
+  "published_at": "2026-11-21",
+  "metrics": {
+    "asked_at": "2026-11-24"
+  }
+}

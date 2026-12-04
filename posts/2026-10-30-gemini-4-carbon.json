@@ -1,0 +1,44 @@
+{
+  "post_type": "drop",
+  "domain": "AI models",
+  "colorway": "orbit",
+  "hook": "Google says Gemini 4 Carbon is its strongest model yet",
+  "hooks": [
+    "Google says Gemini 4 Carbon is its strongest model yet",
+    "Google says the model beats other frontier models on security tests",
+    "Google says Gemini 4 Carbon scores 88.2% on SEC-bench Pro for finding vulnerabilities"
+  ],
+  "what_happened": "Google says Gemini 4 Carbon, its strongest model, leads on cybersecurity benchmarks and shows significant gains in coding and agentic tasks.",
+  "why_it_matters": "Google reports more than 2x the success rate of Argon at generating secure code, on its internal benchmarks.",
+  "the_catch": "It is only available to a limited group of cyber defenders and trusted partners for now.",
+  "caption": "Google says Gemini 4 Carbon scores 88.2% on SEC-bench Pro for finding vulnerabilities. Vulnerabilities or patches?",
+  "keywords": [
+    "Gemini",
+    "cybersecurity",
+    "AI"
+  ],
+  "hashtags": [
+    "#gemini",
+    "#ai",
+    "#cybersecurity",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains Gemini 4 Carbon’s cybersecurity scores, its improvements over previous models, and its limited early access.",
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+  "attribution": "Google",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "es": {
+    "domain": "modelos de IA",
+    "hook": "Google dice que Gemini 4 Carbon es su modelo más potente hasta ahora",
+    "what_happened": "Google dice que Gemini 4 Carbon, su modelo más potente, lidera los benchmarks de ciberseguridad y muestra mejoras significativas en programación y en tareas agénticas",
+    "why_it_matters": "Google informa que la tasa de éxito al generar código seguro es más de 2 veces la de Argon en sus benchmarks internos",
+    "the_catch": "Por ahora, solo está disponible para un grupo limitado de defensores cibernéticos y socios de confianza",
+    "_en": "83109073010607b9"
+  },
+  "published_at": "2026-10-30",
+  "metrics": {
+    "asked_at": "2026-11-02"
+  }
+}

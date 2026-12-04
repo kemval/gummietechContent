@@ -134,6 +134,39 @@ def test_a_week_with_no_breakdown_is_said_from_friday(posts):
     assert findings(report, "breakdown")
 
 
+def test_a_sunday_with_nothing_is_said_on_the_monday(posts):
+    """2026-10-18: the Sunday rotation had been planned on 2026-10-12 and
+    never built, and that Sunday sent the status report alone with nothing
+    to say a post was owed. A Sunday is the last day of its week, so the
+    within-the-week rule would never ask about it."""
+    directory, write = posts
+    report = Report("WATCH")
+    watch.check_weekly("2026-10-18", report, directory)    # the Sunday itself
+    assert not findings(report, "reference")
+    report = Report("WATCH")
+    watch.check_weekly("2026-10-19", report, directory)    # Monday
+    assert findings(report, "reference")
+    report = Report("WATCH")
+    watch.check_weekly("2026-10-20", report, directory)    # once, not daily
+    assert not findings(report, "reference")
+
+    write("2026-10-18-reference-it-runs.json", post_type="reference")
+    report = Report("WATCH")
+    watch.check_weekly("2026-10-19", report, directory)
+    assert not findings(report, "reference")
+
+
+def test_sunday_owes_only_the_kind_whose_week_it_is(posts):
+    """Two kinds share Sunday, by ISO week. Week 43's Sunday is an incident;
+    asking it for a reference too would report a miss every Sunday."""
+    directory, write = posts
+    write("2026-10-25-incident-the-rocket.json", post_type="incident")
+    report = Report("WATCH")
+    watch.check_weekly("2026-10-26", report, directory)
+    assert not findings(report, "reference")
+    assert not findings(report, "incident")
+
+
 def test_last_weeks_breakdown_does_not_count_for_this_one(posts):
     directory, write = posts
     write("2026-09-19-the-tube.json", post_type="breakdown")
@@ -290,7 +323,7 @@ def test_the_finding_names_the_colorway_that_breaks_the_run(posts):
     write("2026-09-19-second.json", colorway="ember")
     report = Report("WATCH")
     watch.check_colour(report, directory)
-    assert f"--colorway {watch.vary('ember', 'ember')}" in report.render()
+    assert f"--colorway {watch.vary('ember', ['ember'])}" in report.render()
 
 
 def test_a_run_that_is_already_published_does_not_move_the_verdict(posts):
@@ -326,7 +359,7 @@ def test_a_colorway_outside_the_table_is_a_finding(posts):
 
 
 def test_one_unrecognised_colorway_does_not_disable_the_rule(posts):
-    """previous_colorway() steps over a post it cannot read rather than
+    """recent_colorways() steps over a post it cannot read rather than
     ending the walk. This walks the same way, or a single bad record hides
     every clash after it."""
     directory, write = posts
