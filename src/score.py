@@ -57,7 +57,10 @@ import sys
 import time
 
 import llm                       # forwards per LLM_PROVIDER, failing over (llm.py)
-from ingest import COLUMNS, check_unmoved, open_sheet
+from datetime import datetime, timezone
+
+from ingest import (COLUMNS, MAX_STORY_AGE_DAYS, check_unmoved, open_sheet,
+                    story_age_days)
 
 # 15-20 items per request. One request per item would exhaust the daily cap
 # in an afternoon; this keeps a full day's ingest inside 20-30 calls.
@@ -376,6 +379,10 @@ def main() -> int:
     ap.add_argument("--again", action="store_true",
                     help="with --beats, re-name every queued row's beat, "
                          "not only the blank ones")
+    ap.add_argument("--rescore", action="store_true",
+                    help="score the queued rows draft.py could still take "
+                         "(the last MAX_STORY_AGE_DAYS) again, after the "
+                         "prompt changed, instead of the new ones")
     args = ap.parse_args()
 
     api_key, model = llm.config()
@@ -392,6 +399,21 @@ def main() -> int:
                      "`python src/ingest.py` once — it rewrites the header.")
         return backfill_beats(worksheet, rows, col, api_key, model,
                               args.dry_run, again=args.again)
+
+    # --rescore (2026-12-04): the relevance rubric changed, and the fresh
+    # queue still carried 194 rows lifted under the old one. Only rows a Drop
+    # could still take: older ones are never drafted, so re-scoring them is
+    # quota spent on nothing. A row can leave the queue this way, never the
+    # sheet (sheet-growth.md).
+    now = datetime.now(timezone.utc)
+
+    def wanted(row: list[str]) -> bool:
+        if not args.rescore:
+            return row[col["status"]] == "new"
+        age = story_age_days(row, col, now)
+        return (row[col["status"]] == "queued" and age is not None
+                and age <= MAX_STORY_AGE_DAYS)
+
     pending = [
         {"row": n, "i": len(rows),                # placeholder, renumbered below
          "url": row[col["url"]],
@@ -399,13 +421,14 @@ def main() -> int:
          "summary": row[col["summary"]],
          "source": row[col["source"]]}
         for n, row in enumerate(rows[1:], start=2)
-        if row[col["status"]] == "new"
+        if wanted(row)
     ]
     if args.limit:
         pending = pending[:args.limit]
 
     if not pending:
-        print("Nothing to score — no rows with status 'new'.")
+        print("Nothing to score — no rows with status "
+              + ("'queued' from the fresh window." if args.rescore else "'new'."))
         return 0
 
     print(f"Scoring {len(pending)} items with {model} "
@@ -427,7 +450,7 @@ def main() -> int:
         for item in batch:
             result = by_index.get(item["i"])
             if not result:
-                continue                           # stays "new", picked up next run
+                continue                           # unchanged, picked up next run
             score = overall(result)
             status = queue_status(score, result)
             note = " ".join(f"{axis[0]}{result.get(axis, '?')}"
