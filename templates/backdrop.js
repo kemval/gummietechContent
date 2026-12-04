@@ -133,7 +133,8 @@ window.Ribbons = (() => {
   // and widest so the surface still reads as its colour. Every light hue
   // clears 4.5:1 against --ink (tests/ asserts the palette), so ink type
   // holds wherever a ribbon passes. The dark field's ribbons stay at or below
-  // ink's luminance, plus one lead-tinted deep ribbon kept dim enough that
+  // --night's luminance (the catch's field since 2026-11-29, was --ink),
+  // plus one lead-tinted deep ribbon kept dim enough that
   // 22px lead-hue labels still clear 4.5:1 over it.
   // A surface that belongs to a post passes its palette (lead, support), and
   // its ribbons are that palette's hues and cream only, the field last.
@@ -170,10 +171,10 @@ window.Ribbons = (() => {
   };
 
   const attach = (el, { field, palette, dark = false, lead = 'pink', seed = '', width, height } = {}) => {
-    const ink = hue('ink');
+    const night = hue('night');
     // `lead` is a palette name or any CSS colour (the slides pass var(--lead))
     const leadRGB = /^[a-z]+$/.test(lead) ? hue(lead) : rgb(lead);
-    const list = dark ? [ink.map(v => v * .45), mix(ink.map(v => v * .6), leadRGB, .16), ink]
+    const list = dark ? [night.map(v => v * .45), mix(night.map(v => v * .6), leadRGB, .16), night]
                : ribbons(field, palette) ? ribbons(field, palette).map(hue)
                : [hue(field || 'cream')];
     const n = list.length;

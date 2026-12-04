@@ -1,8 +1,8 @@
 name: weekly
 
 # The weekly carousels Claude writes: the glossary term on Tuesday, the
-# Breakdown on Thursday, and on Sunday "Can I run it?" or the Incident
-# Report, turn about by ISO week. Each is then reviewed like any Drop.
+# Breakdown on Thursday, and on Sunday "Can I run it?", the Incident
+# Report or "Step by step", in turn by ISO week. Each is then reviewed like any Drop.
 #
 # Neither is drafted by draft.py's free-tier model: a definition and a
 # mechanism are exactly where a model invents a confident one, and docs §4
@@ -28,13 +28,17 @@ on:
     # 06:17 UTC = 00:17 in America/Costa_Rica, which has no DST. Tuesday is
     # the glossary, Thursday the Breakdown, Sunday (cron's 0) a reference or
     # an incident — weekly.scheduled() says which.
-    - cron: '17 6,8,10,12 * * 0,2,4'
+    # One line per weekday, so `github.event.schedule` says which day a
+    # firing was for even when it lands the next day (src/firing.py).
+    - cron: '17 6,8,10,12 * * 0'
+    - cron: '17 6,8,10,12 * * 2'
+    - cron: '17 6,8,10,12 * * 4'
   workflow_dispatch:
     inputs:
       kind:
         description: Which post to write.
         type: choice
-        options: [glossary, breakdown, reference, incident]
+        options: [glossary, breakdown, reference, incident, guide]
         required: true
       force:
         description: >
@@ -61,6 +65,7 @@ jobs:
     outputs:
       write: ${{ steps.check.outputs.write }}
       kind: ${{ steps.check.outputs.kind }}
+      day: ${{ steps.check.outputs.day }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -71,9 +76,15 @@ jobs:
         env:
           KIND: ${{ inputs.kind }}
           FORCE: ${{ inputs.force }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
+          # The day this firing was for: 2026-12-04, Thursday's landed on
+          # Friday and wrote nothing. A dispatch is for today.
+          DAY=$(python3 src/firing.py "$SCHEDULE")
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          echo "This firing is for $DAY."
           if [ -z "$KIND" ]; then
-            KIND=$(python3 -c 'import sys; sys.path.insert(0, "src"); from datetime import date; from weekly import scheduled; print(scheduled(date.today()))')
+            KIND=$(python3 -c 'import sys; sys.path.insert(0, "src"); from datetime import date; from weekly import scheduled; print(scheduled(date.fromisoformat(sys.argv[1])))' "$DAY")
           fi
           if [ -z "$KIND" ]; then
             echo "write=false" >> "$GITHUB_OUTPUT"
@@ -84,7 +95,7 @@ jobs:
           if [ "$FORCE" = "true" ]; then
             echo "write=true" >> "$GITHUB_OUTPUT"
             echo "force was asked for — writing a $KIND whatever posts/ holds."
-          elif python3 src/weekly.py due "$KIND"; then
+          elif python3 src/weekly.py due "$KIND" --day "$DAY"; then
             echo "write=true" >> "$GITHUB_OUTPUT"
           else
             echo "write=false" >> "$GITHUB_OUTPUT"
@@ -98,14 +109,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
-    env:
-      KIND: ${{ needs.gate.outputs.kind }}
-
+    # KIND lives in GITHUB_ENV, not the job's env:, so the incident
+    # fallback below can change it for every step after it.
     outputs:
       post: ${{ steps.file.outputs.post }}
 
+    # The day the firing was for (src/firing.py): finish dates the file by
+    # it, so a late Sunday firing still fills Sunday's week.
+    env:
+      DAY: ${{ needs.gate.outputs.day }}
+
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Take the kind the gate chose
+        env:
+          GATE_KIND: ${{ needs.gate.outputs.kind }}
+        run: echo "KIND=$GATE_KIND" >> "$GITHUB_ENV"
 
       # The same stop fix.yml makes: without the token there is no writer,
       # and the action's own failure would read as a broken workflow rather
@@ -153,7 +173,11 @@ jobs:
           poppler: 'true'
 
       # Writes one JSON file outside the repo. It may read the repo and the
-      # source; it may write nothing but /tmp/weekly.
+      # source; it may write nothing but /tmp/weekly. curl, because WebFetch
+      # returns a small model's summary of a page: on 2026-11-12 the
+      # Breakdown's source (a GitHub README) came back paraphrased twice
+      # and the writer, rightly, wrote nothing. The diff check below still
+      # guards the repo whatever curl writes.
       - name: Write the post
         uses: anthropics/claude-code-action@1d6de8cb0c237e7c15e9e1bdf973826ebae490cc # v1.0.248
         with:
@@ -163,11 +187,55 @@ jobs:
           show_full_output: true
           claude_args: |
             --max-turns 40
-            --allowedTools "Read,Write,Glob,Grep,WebFetch"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,Bash(curl:*)"
           settings: |
             {
               "permissions": {
-                "allow": ["Read(//tmp/weekly/**)", "Write(//tmp/weekly/**)"],
+                "allow": ["Read(//tmp/weekly/**)", "Write(//tmp/weekly/**)",
+                          "Edit(//tmp/weekly/**)"],
+                "deny": ["Write(posts/**)", "Edit(posts/**)",
+                         "Write(src/**)", "Edit(src/**)",
+                         "Write(.github/**)", "Edit(.github/**)",
+                         "Write(templates/**)", "Edit(templates/**)"]
+              }
+            }
+
+      # A reference needs a model whose weights anyone can download, and a
+      # guide a free tool, and some weeks no candidate has either: on
+      # 2026-11-29 the writer, rightly, wrote nothing and the run failed,
+      # leaving Sunday empty. A scheduled Sunday then tells an incident
+      # instead — any Sunday kind fills the slot (weekly.KINDS). A
+      # dispatched one is a person's ask, so it still fails. The incident's brief exits non-zero, with what to do,
+      # when it has no subject either.
+      - name: Fall back to the incident
+        id: fallback
+        if: github.event_name == 'schedule' && (env.KIND == 'reference' || env.KIND == 'guide')
+        run: |
+          if [ -s /tmp/weekly/draft.json ]; then
+            echo "used=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::notice::No candidate for the $KIND qualified; writing this Sunday's incident instead."
+          python3 src/weekly.py brief incident /tmp/weekly/menu.json | tee /tmp/weekly/brief.md
+          echo "KIND=incident" >> "$GITHUB_ENV"
+          echo "used=true" >> "$GITHUB_OUTPUT"
+
+      - name: Write the incident instead
+        if: steps.fallback.outputs.used == 'true'
+        uses: anthropics/claude-code-action@1d6de8cb0c237e7c15e9e1bdf973826ebae490cc # v1.0.248
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Read /tmp/weekly/brief.md and do exactly what it says.
+          show_full_output: true
+          claude_args: |
+            --max-turns 40
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,Bash(curl:*)"
+          settings: |
+            {
+              "permissions": {
+                "allow": ["Read(//tmp/weekly/**)", "Write(//tmp/weekly/**)",
+                          "Edit(//tmp/weekly/**)"],
                 "deny": ["Write(posts/**)", "Edit(posts/**)",
                          "Write(src/**)", "Edit(src/**)",
                          "Write(.github/**)", "Edit(.github/**)",
@@ -177,7 +245,7 @@ jobs:
 
       # The settings above are the writer's contract; this does not depend
       # on the writer honouring them. A prompt is an instruction, a diff is a
-      # fact.
+      # fact. After the fallback, so it covers both writers.
       - name: Check the writer changed nothing in the repo
         run: |
           if [ -n "$(git status --porcelain)" ]; then
@@ -195,7 +263,7 @@ jobs:
         id: first
         run: |
           set +e
-          python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json > /tmp/weekly/finish.log 2>&1
+          python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json --day "$DAY" > /tmp/weekly/finish.log 2>&1
           code=$?
           cat /tmp/weekly/finish.log
           if [ "$code" -eq 0 ]; then
@@ -209,7 +277,9 @@ jobs:
       # outside the menu — and before 2026-10-18 each one ended the run, so
       # a person had to dispatch the whole post again for one long line.
       # Once only: a draft refused twice is a brief the writer cannot
-      # follow, which is a person's to read.
+      # follow, which is a person's to read. It needs Edit, not just Write:
+      # fixing a file it did not write reaches for Edit, and without it the
+      # 2026-11-10 term's rewrite was denied and the run failed.
       - name: Rewrite the refused draft
         if: steps.first.outputs.refused == 'true'
         uses: anthropics/claude-code-action@1d6de8cb0c237e7c15e9e1bdf973826ebae490cc # v1.0.248
@@ -224,11 +294,12 @@ jobs:
           show_full_output: true
           claude_args: |
             --max-turns 20
-            --allowedTools "Read,Write,Glob,Grep,WebFetch"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch"
           settings: |
             {
               "permissions": {
-                "allow": ["Read(//tmp/weekly/**)", "Write(//tmp/weekly/**)"],
+                "allow": ["Read(//tmp/weekly/**)", "Write(//tmp/weekly/**)",
+                          "Edit(//tmp/weekly/**)"],
                 "deny": ["Write(posts/**)", "Edit(posts/**)",
                          "Write(src/**)", "Edit(src/**)",
                          "Write(.github/**)", "Edit(.github/**)",
@@ -252,7 +323,7 @@ jobs:
           REFUSED: ${{ steps.first.outputs.refused }}
         run: |
           if [ "$REFUSED" = "true" ]; then
-            python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json | tee finish.log
+            python3 src/weekly.py finish "$KIND" /tmp/weekly/draft.json /tmp/weekly/menu.json --day "$DAY" | tee finish.log
           else
             cp /tmp/weekly/finish.log finish.log
           fi

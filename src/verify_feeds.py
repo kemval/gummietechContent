@@ -211,6 +211,19 @@ def report_prefixes(single_file=None) -> tuple[str, ...]:
                  for p in entry_prefixes(entry, "reports"))
 
 
+def secondary_sources(single_file=None) -> frozenset[str]:
+    """The names of the feeds marked `secondary: true` in feeds/*.yaml.
+
+    draft.pick_row() takes a row from one of them only when no row from
+    any other feed is left on a priority beat: university press releases,
+    papers and Show HN projects stay read and scored, but a Drop reaches
+    for them last (the owner's call, 2026-12-04). By name, because the
+    sheet's `source` column is the feed's name.
+    """
+    return frozenset(str(entry["name"]) for _, entry in all_feeds(single_file)
+                     if entry.get("secondary") and entry.get("name"))
+
+
 def announces_drift(entry: dict, links: list[str]) -> str | None:
     """Why a newsroom's `announces` prefixes no longer fit its feed, or None.
 

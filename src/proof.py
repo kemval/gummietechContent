@@ -298,7 +298,7 @@ def check_rhythm(slides: list[dict], lead: str, support: str,
     wanted = 1 if has_catch else 0
     if len(dark) != wanted:
         report.block("colorway",
-                     f"{len(dark)} slide(s) drop to ink, expected {wanted}: "
+                     f"{len(dark)} slide(s) go dark, expected {wanted}: "
                      f"the dark slide is the catch, and this format "
                      f"{'has one' if has_catch else 'has none'}")
         return
@@ -424,6 +424,7 @@ def check_wording(post: dict, report: Report) -> None:
     # A roundup — a format whose credit is per entry, the Signal — is
     # framed by its week.
     roundup = bool(spec(post).entries)
+    instructions = spec(post).instructions
     texts = [("hook", post.get("hook", ""), flagged),
              ("caption", post.get("caption", ""), flagged)]
     for section in sections(post):
@@ -439,7 +440,8 @@ def check_wording(post: dict, report: Report) -> None:
             texts += [(section.field, piece, flagged)
                       for piece in pieces(post, section)]
     for where, text, maker in texts:
-        for problem in wording_problems(str(text or ""), maker, roundup):
+        for problem in wording_problems(str(text or ""), maker, roundup,
+                                        instructions):
             report.fix("voice", f"{where} {problem}")
 
 

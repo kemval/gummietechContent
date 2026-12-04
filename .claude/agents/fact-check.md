@@ -277,6 +277,27 @@ source itself, not the row:
 - **The numbers the queue warns about** ("Before drafting any of these")
   must not appear.
 
+A "Step by step" (`post_type: "guide"`, since 2026-11-29) shows how to
+start using one free, practical tool. It is built on a published post or
+Signal item (`source_post`), whose credit was copied from there, but its
+steps come from `steps_source`, the maker's own instructions. "You" is this
+format's voice: do not ask for it to be removed. Check:
+
+- **`steps_source` is the maker's own page** (its help centre, README or
+  store listing), not coverage of it. Fetch it. A guide whose steps come
+  from anywhere else is a **BLOCK**.
+- **Every step** against `steps_source`: the order, and every button,
+  menu and setting by the name the maker's page gives it. A step the page
+  does not give, or one renamed into a menu that does not exist, is a
+  **BLOCK**: a reader following along gets stuck there.
+- **The tool is free and out now**, for every step shown. A step behind a
+  subscription, a waitlist or a release that has not happened is a
+  **BLOCK**, unless `the_catch` says so.
+- **`what_it_does`** against the maker's page or the post's source, and
+  the platforms it names.
+- **`the_catch`** must be stated or plainly shown by the source, as for a
+  Drop.
+
 ### 7d. The Spanish: check `es` against the English
 
 `translate.py` writes an `es` block for the web archive before this check
@@ -315,7 +336,7 @@ Name the file that already covers it.
 
 **A post that builds on a published post is not a duplicate of it.** A
 Breakdown explains a published Drop (`weekly.subject()` picks it, by design,
-the day after if need be), a term names its `example_post`, a reference its
+the day after if need be), a term names its `example_post`, a reference or a guide its
 `source_post`. Sharing that post's source, attribution or subject is the
 point. For these, only another post **of the same `post_type`** on the same
 paper or source URL is already-covered: a second Breakdown of one Drop, not
