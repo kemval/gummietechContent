@@ -5,13 +5,12 @@
   "hook": "Ford Bronco Sport exhaust cracks let carbon monoxide into the cabin.",
   "hooks": [
     "Ford Bronco Sport exhaust cracks let carbon monoxide into the cabin.",
-    "Two people died after carbon monoxide built up while the vehicle was idling.",
     "Ford says around 18 percent of these Escapes and Bronco Sports may be affected."
   ],
   "what_happened": "Ford is recalling 270,179 Escapes and 433,973 Bronco Sports because cracks in the catalytic converter intake cone can let carbon monoxide into the cabin.",
-  "why_it_matters": "Drivers could be exposed to dangerous carbon monoxide levels while idling, which caused two deaths.",
+  "why_it_matters": "Ford says idling while stationary can raise cabin carbon monoxide to dangerous levels. Two people died of carbon monoxide poisoning.",
   "the_catch": "Ford does not expect a fix until next year.",
-  "caption": "Ford is recalling over 700,000 Escapes and Bronco Sports after cracks in the exhaust can let carbon monoxide into the cabin, causing two deaths. Idling or driving?",
+  "caption": "Ford is recalling over 700,000 Escapes and Bronco Sports after cracks in the catalytic converter's intake cone can let carbon monoxide into the cabin. Two people died.",
   "keywords": [
     "carbon monoxide",
     "recall",
@@ -23,7 +22,7 @@
     "#safety",
     "#gummietech"
   ],
-  "alt_text": "The carousel explains the Ford recall, the exhaust crack issue, the deaths, the 18% estimate, and the delayed fix.",
+  "alt_text": "The carousel explains Ford's recall of Escapes and Bronco Sports over catalytic converter cracks that can let carbon monoxide into the cabin, two deaths, and a fix not expected until next year.",
   "source_url": "https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/",
   "attribution": "Ars Technica",
   "peer_reviewed": false,
@@ -32,10 +31,10 @@
   "picked_because": "Readers would miss learning about a dangerous Ford recall that could expose drivers to carbon‑monoxide poisoning from exhaust leaks.",
   "es": {
     "domain": "seguridad automotriz",
-    "hook": "Las grietas en el escape del Ford Bronco Sport permiten que el monóxido de carbono entre en la cabina",
-    "what_happened": "Ford está retirando 270 179 Escapes y 433 973 Bronco Sports porque grietas en el cono de entrada del convertidor catalítico pueden permitir que el monóxido de carbono entre en la cabina",
-    "why_it_matters": "Los conductores podrían estar expuestos a niveles peligrosos de monóxido de carbono mientras el motor está en ralentí, lo que provocó la muerte de dos personas",
-    "the_catch": "Ford no espera una solución hasta el próximo año",
-    "_en": "acfc9bbb388176a1"
+    "hook": "Las grietas del escape del Ford Bronco Sport dejan entrar monóxido de carbono en la cabina",
+    "what_happened": "Ford está retirando del mercado 270 179 unidades del Escape y 433 973 del Bronco Sport porque grietas en el cono de entrada del convertidor catalítico pueden dejar pasar monóxido de carbono a la cabina",
+    "why_it_matters": "Ford indica que, con el motor en ralentí mientras el vehículo está detenido, el monóxido de carbono en la cabina puede alcanzar niveles peligrosos. Dos personas murieron por intoxicación de monóxido de carbono",
+    "the_catch": "Ford no espera una solución hasta el próximo año.",
+    "_en": "b74270df9c5bba95"
   }
 }
