@@ -39,8 +39,10 @@
 #                   One item is not one story. See feeds/tier5_depth.yaml.
 #   Anthropic       anthropic.com/news advertises no feed and the usual
 #                   /rss.xml paths 404 (2026-10-07, again 2026-10-09). Wired
-#                   in below through a third-party mirror instead, as are
-#                   xAI and Cohere, which have no feed either. Perplexity
+#                   in below through a third-party mirror instead, as is
+#                   Cohere, which has no feed either (xAI was too, until
+#                   the mirror's scrape of it stopped on 2026-10-10: it is
+#                   a feedless newsroom now, at the bottom). Perplexity
 #                   (/hub, same mirror) was left out: SEO listicles.
 #   Meta AI         ai.meta.com/blog advertises no feed; /rss/ and /feed/
 #                   return HTTP 400 (2026-10-07). The Olshansk mirror's
@@ -266,7 +268,7 @@ feeds:
     topic: ai
     announces: [github.blog/changelog/, blog.github.com/changelog/]
 
-  # THIRD-PARTY. These three labs publish no feed (see the block at the top
+  # THIRD-PARTY. These labs publish no feed (see the block at the top
   # of this file). github.com/Olshansk/rss-feeds (MIT) scrapes their news
   # pages hourly with GitHub Actions. Item links point at the maker's own
   # page, so `announces` still works; the summary is only the title, so
@@ -286,12 +288,6 @@ feeds:
     url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml
     topic: ai
     announces: [anthropic.com/research/]
-    max_items: 10
-
-  - name: xAI
-    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml
-    topic: ai
-    announces: [x.ai/news/]
     max_items: 10
 
   - name: Cohere
@@ -483,3 +479,9 @@ feedless_newsrooms:
     announces: [z.ai/blog/]
   - name: Xiaomi MiMo
     announces: [mimo.xiaomi.com/]
+  # 2026-12-04: moved here from the feeds. The third-party scrape of
+  # x.ai/news stopped on 2026-10-10 (newest item 2026-09-28), and x.ai
+  # answers 403 to any robot, so there is no feed to read. Hacker News
+  # still links its launches, and this keeps them labelled as xAI's own.
+  - name: xAI
+    announces: [x.ai/news/]

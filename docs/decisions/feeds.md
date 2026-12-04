@@ -103,3 +103,10 @@ tag (case-insensitive) in `ingest.fetch_feed()`, before it costs a score.
 The tag is the publisher's own word for the page, so this is not a keyword
 filter on titles. OpenAI's enterprise case studies arrive untagged and stay
 with score.py, which has scored every one of them 3 or below so far.
+
+**xAI became a feedless newsroom (2026-12-04).** The mirror's scrape of
+x.ai/news stopped on 2026-10-10, its newest item 2026-09-28, and x.ai
+answers 403 to every robot, so there is no second route. The 60-day check
+caught it at 67 days, as this note says it would. Its `announces` prefix
+moved to `feedless_newsrooms`, so a launch Hacker News links is still
+labelled xAI's own; nothing is fetched for it.
