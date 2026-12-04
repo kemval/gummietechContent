@@ -67,7 +67,15 @@ keep them, and `rhythm()` still colours every slide. What changed, and why:
   cover, the best-of-15 result, while the catch existed to say the model's
   own picks gave 1.40×. `cover_figure()` shows a figure only when the hook
   has exactly one, and always with the hook's own qualifier (after its em
-  dash, or the rest of the clause). `catch_diff()` strikes it and sets the
+  dash, or the rest of the clause), and never when a hedge stands before
+  it ("an estimated 70%" was set as "70% of websites", 2026-10-23).
+  **And since 2026-10-24 the cover sets no number large at all**: the
+  next day "Anthropic says AI halted attacks in 67% of cases" put "67% OF
+  CASES" at 440px without "Anthropic says", and a figure cover had its own
+  layout — the hook shrunk to the top, the spec row mid-slide — unlike
+  every other cover. Nor is the hook boxed: the owner wants the cover
+  plain; the inner slides keep their selection box.
+  `cover_figure()` now only feeds the diff. `catch_diff()` strikes it and sets the
   correction beside it only when the catch names that figure first and a
   second one after it; anything less regular is plain text.
 - **Layout is measured, in `slides_layout.js`.** Fitting type to a column,
@@ -141,6 +149,22 @@ the rhythm, the type and every text rule, and adds the system:
   warps, over a lit waving surface. Two earlier attempts, a single hue
   shaded and soft folds, were rejected as "not Neat": it is the layered
   colours that make it.
+  - **The ribbons travel (2026-10-23).** The owner put our clips beside
+    neat.rebase.pro and saw nothing alike in the motion or its direction.
+    Read against Neat's source, the cause was the loop: time entered only as
+    an angle, so every point went round a small circle and came back — the
+    field breathed in place, with no net travel. Neat's clock runs on, each
+    colour layer slides sideways at its own speed and the waves run on a
+    diagonal. Ours now does the same and still loops: the noise is wrapped
+    round a cylinder along x, so it repeats every P, and each layer slides
+    exactly one P per loop (P grows by layer, so upper layers are faster).
+    Neat's plane is also tilted away from the camera; the shader now leans
+    its plane the same way (rows nearer the top see more of it, and the
+    waves lift the colour more). Chosen from five variants filmed side by
+    side with a Neat recording. **Grain was tried and left out**: per-frame
+    grain took a cover clip from 4 MB to 81–125 MB, over the Bot API's 50 MB
+    upload cap, and it darkens pixels under ink type. A slowly evolving
+    grain, as Neat draws it, is the route if it is wanted again.
   - **Contrast holds on every frame by construction.** Light slides use
     only palette hues, and every one clears 4.5:1 against ink (`RIBBONS`,
     field last and widest so the slide still reads as its colour); their
@@ -160,8 +184,9 @@ the rhythm, the type and every text rule, and adds the system:
     remains in every family (pink or blush in all four `COLORWAYS`); that is
     the palette, not the ribbons.
   - **Seamless and deterministic.** Time enters only as the angle of one
-    12s loop (noise sampled around a circle), seeded by the hook and slide
-    id. Frame 0 and frame 12000ms are byte-identical. The PNG is frame 0.
+    24s loop (the travel above, plus a little noise sampled around a
+    circle), seeded by the hook and slide id. Frame 0 and frame 24000ms are
+    byte-identical. The PNG is frame 0.
     `render.py` films each slide over one loop (JPEG frames, TV-range
     yuv420p, which Instagram expects), and `--no-motion` skips it.
     `reel.py` stretches the backdrop's clock to a whole number of loops
@@ -210,7 +235,14 @@ the rhythm, the type and every text rule, and adds the system:
     whatever the circle, so on 2026-10-15 the loop itself went from 8s to
     12s (chosen by eye over 16s from clips side by side). Every term slows
     evenly and frame 0 — the PNG — is unchanged; the cost is clips half as
-    long again and ~50% more filming time. `check.yml` renders with
+    long again and ~50% more filming time. On 2026-10-23 the travelling
+    ribbons came in and the owner asked for them slower: a ribbon must move a
+    whole repeat per loop and a repeat must be wider than the slide, so at
+    12s the drift could fall only ~1.5×. The loop went to 24s (chosen over
+    that 12s version from clips side by side): clips ~6.6 MB, a Drop's five
+    ~9 minutes inside `review.yml`'s 70. A Drop reel (~18s) is unchanged:
+    `reel.py` rounds it to one 24s loop where it rounded to two 12s ones,
+    the same 1.33× stretch. `check.yml` renders with
     `--no-motion`; its reel smoke drives the backdrop's clock. Telegram
     sends the clips after the stills, all or none.
 - **The hook sits on ruled baselines** (.84em at line-height 1.0).
@@ -299,7 +331,7 @@ longer format needs no new palette decision:
 
 - `--ink` is the type, the frame and the dots on every light slide.
 - Slide 2 is always `--cream` — the rest slide.
-- **The catch is the second-to-last slide** and always drops to `--ink`; its
+- **The catch is the second-to-last slide** and always drops to `--night` (`--ink` until 2026-11-29); its
   frame and preprint flag carry the post's lead hue. `proof.py` finds it by
   its field rather than by its id, because it is slide 4 of a Drop and some
   other number of a Breakdown.
@@ -454,8 +486,13 @@ find as arriving at the end of the archive, which made every fixture report
 as clashing with the newest real draft.
 
 The `slide-proof` agent (`.claude/agents/slide-proof.md`) still exists for
-what a measurement cannot answer — whether the slides *look* wrong. Run it
-locally on a post that matters. It is read-only: it never edits the JSON or
+what a measurement cannot answer — whether the slides *look* wrong. Since
+2026-10-23 `review.yml` runs it on every post, after `proof.py`, on the PNGs
+it is about to send: that day's cover set "70% OF WEBSITES" over a hook that
+said "an estimated 70%", and `proof.py` passed it because every box was in
+the frame. The PNGs are hashed before and after, since the session has Bash
+and those files are what the chat gets; a change is UNVERIFIED. Its verdict
+gates the button. It is read-only: it never edits the JSON or
 renders into `output/`, and like `proof.py` it does not check claims or
 wording accuracy — that is `fact-check`'s half.
 

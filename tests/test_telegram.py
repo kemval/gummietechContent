@@ -95,6 +95,17 @@ def test_an_unverified_verdict_holds_even_after_a_quoted_pass():
     assert tg.blocked_by([("factcheck", body)]) == ["factcheck"]
 
 
+def test_a_slide_proof_verdict_is_read_from_its_line():
+    """slide-proof's report quotes proof.py's verdict on its second line and
+    names BLOCK in its prose. Without its name in VERDICT_RE the gate falls
+    back to scanning those words, and a slide-proof that passed is held."""
+    body = ("SLIDE-PROOF · PASS\nproof.py: PROOF · PASS\n\n"
+            "Slide 1: no word lost, which would be a BLOCK.\nSafe to post")
+    assert tg.blocked_by([("slideproof", body)]) == []
+    assert tg.blocked_by([("slideproof", "SLIDE-PROOF · BLOCK\nslide 3")]) \
+        == ["slideproof"]
+
+
 def test_the_last_verdict_wins_if_a_report_quotes_the_format():
     body = "A report says BLOCK, FIX or PASS on line one.\nPROOF · PASS\n"
     assert tg.blocked_by([("proof", body)]) == []
@@ -393,6 +404,33 @@ def test_a_long_format_is_split_into_groups_telegram_accepts(count, sizes):
     assert [len(g) for g in groups] == sizes
     assert sum(len(g) for g in groups) == count
     assert all(2 <= len(g) <= tg.MEDIA_GROUP_LIMIT for g in groups)
+
+
+def test_heavy_clips_are_split_under_the_upload_cap(tmp_path):
+    """2026-10-25: nine motion clips went up as one sendMediaGroup, over
+    Telegram's 50 MB request cap, and the Incident Report never reached the
+    gate. Count alone does not bound a group; bytes do too."""
+    clips = []
+    for i in range(1, 10):
+        clip = tmp_path / f"slide-{i}.mp4"
+        clip.write_bytes(b"")
+        with clip.open("r+b") as fh:
+            fh.truncate(tg.UPLOAD_LIMIT // 4)
+        clips.append(clip)
+    groups = tg.slide_groups(clips)
+    assert sum(groups, []) == clips
+    assert all(sum(c.stat().st_size for c in g) <= tg.UPLOAD_LIMIT
+               for g in groups)
+    assert [len(g) for g in groups] == [3, 3, 3]
+
+
+def test_a_clip_over_the_cap_says_so(tmp_path):
+    clip = tmp_path / "slide-1.mp4"
+    clip.write_bytes(b"")
+    with clip.open("r+b") as fh:
+        fh.truncate(tg.UPLOAD_LIMIT + 1)
+    with pytest.raises(tg.TelegramError, match="upload cap"):
+        tg.slide_groups([clip, tmp_path / "slide-2.mp4"])
 
 
 def test_send_uploads_the_whole_carousel(monkeypatch, tmp_path, posts_dir, quiet):

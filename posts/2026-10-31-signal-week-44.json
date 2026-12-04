@@ -1,0 +1,68 @@
+{
+  "post_type": "signal",
+  "domain": "Apple roundup",
+  "colorway": "ember",
+  "hook": "Apple says MacBook Pro screen hits 2000 nits — plus 3 more",
+  "items": [
+    {
+      "claim": "Apple says the MacBook Pro's PROLED XDR display hits up to 2000 nits peak brightness, with 10,000,000:1 contrast",
+      "attribution": "Apple, (2026)",
+      "source_url": "https://www.apple.com/macbook-pro/proled-xdr-display/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "computing"
+    },
+    {
+      "claim": "Apple's new MacBook Pro adds a Touch screen, with swipe, pinch-to-zoom and drawing directly on the display",
+      "attribution": "Apple Newsroom, (2026)",
+      "source_url": "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "computing"
+    },
+    {
+      "claim": "Apple says the M6 14-inch MacBook Pro has up to 30% faster graphics than the M5 model",
+      "attribution": "Apple Newsroom, (2026)",
+      "source_url": "https://www.apple.com/in/newsroom/2026/10/apple-introduces-the-new-14-inch-macbook-pro-with-m6/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "computing"
+    },
+    {
+      "claim": "Apple says the iMac's M6 has the first-ever Dual 16-core Neural Engine, for faster on-device AI",
+      "attribution": "Apple, (2026)",
+      "source_url": "https://www.apple.com/imac/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "computing"
+    }
+  ],
+  "caption": "Apple’s new MacBook Pro pushes display brilliance and adds Touch interaction. The M6‑powered models promise faster graphics and AI power across laptops and iMacs. Which upgrade excites you more, brighter screens or smarter AI?",
+  "keywords": [
+    "MacBook Pro",
+    "PROLED XDR",
+    "M6 chip",
+    "iMac AI"
+  ],
+  "hashtags": [
+    "#apple",
+    "#hardware",
+    "#gummietech"
+  ],
+  "alt_text": "Four slides list Apple product updates: a MacBook Pro with 2000‑nit PROLED XDR screen, a MacBook Pro with on‑screen Touch, a 14‑inch M6 MacBook Pro with faster graphics, and an iMac with a Dual 16‑core Neural Engine, each on solid colour backgrounds.",
+  "es": {
+    "domain": "novedades de Apple",
+    "hook": "Apple dice que la pantalla del MacBook Pro llega a 2000 nits — y tres novedades más",
+    "items": [
+      "Pantalla PROLED XDR: Apple dice que la pantalla PROLED XDR del MacBook Pro alcanza hasta 2000 nits de brillo máximo, con un contraste de 10 000 000:1.",
+      "Pantalla táctil: Apple añade una pantalla táctil al nuevo MacBook Pro, con gestos de deslizar, pellizcar para hacer zoom y dibujar directamente sobre la pantalla.",
+      "Rendimiento gráfico: Apple dice que el MacBook Pro de 14 pulgadas con chip M6 tiene un rendimiento gráfico hasta un 30 % más rápido que el modelo M5.",
+      "Neural Engine dual: Apple afirma que el iMac con chip M6 incorpora el primer Neural Engine dual de 16 núcleos, lo que permite una IA en el dispositivo más rápida."
+    ],
+    "_en": "e2678461d94c5dca"
+  },
+  "published_at": "2026-10-31",
+  "metrics": {
+    "asked_at": "2026-11-03"
+  }
+}

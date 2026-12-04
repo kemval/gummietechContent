@@ -77,11 +77,19 @@ class Format(NamedTuple):
 
     `record` is what the post itself must carry; `entries` is what each object
     inside a `key` section must carry. `catch` says whether the format has a
-    slide that drops to --ink — the dark slide *is* the catch, so a format
+    slide that drops to --night — the dark slide *is* the catch, so a format
     with no single caveat has none. `by_hand` says draft.py does not write
     it — a person does, or for a term or a Breakdown weekly.yml — so it is
     never a Drop day's Drop, and "Another story" cannot draft another in its
     place.
+
+    `en`/`es` are what the web archive calls the format, on each post's tag
+    and on the filter that lists every post of it.
+
+    `instructions` says the post tells the reader what to do, so "you" is
+    its voice even when its credit is a maker's release: wording.py's
+    reader rule guards against promising access, and a guide's tool is one
+    the fact-check has checked is free and out.
     """
     template: str
     sections: tuple[Section, ...]
@@ -89,6 +97,33 @@ class Format(NamedTuple):
     entries: tuple[str, ...] = ()
     catch: bool = True
     by_hand: bool = False
+    en: str = ""
+    es: str = ""
+    instructions: bool = False
+
+
+# The hardware ladder of Sunday's "Can I run it?": the same machines, in this
+# order, every week, so the sheet is recognisable at a glance and two weeks
+# can be compared. sheet.html gives it its own slides. It is
+# code's, not the writer's: weekly.problems() refuses a sheet that reorders,
+# renames or skips a rung. Each is a machine a reader may own, not a spec
+# they would have to translate: "6 GB of VRAM" makes them do sums.
+LADDER = (
+    "Flagship phone",
+    "Laptop, 8 GB, no GPU",
+    "MacBook Air, 16 GB",
+    "RTX 4060, 8 GB",
+    "RTX 4090, 24 GB",
+)
+
+# A rung's line, after its colon, in words. sheet.html sets all five rungs on
+# one slide at the sheet's type size, which holds five one-line entries and
+# not five two-line ones: the 2026-10-18 sample fitted with lines of four to
+# eight words. Counted by render.word_budget(), the one budget, so the
+# writer's finish(), review.yml's auto-fix and proof.py all hold it.
+# 2026-11-15: it lived in weekly.py alone, the auto-fix lengthened every rung
+# to 12 words, and slide 2 overflowed its frame at the gate.
+MAX_RUNG_WORDS = 8
 
 
 # What each carousel format is made of, in the order a reader meets it.
@@ -112,11 +147,21 @@ class Format(NamedTuple):
 # item or they are wrong. It also has no catch: the dark slide is where a
 # post's caveat goes, and a roundup has five of them or none.
 FORMATS: dict[str, Format] = {
+    # `what_to_do` (2026-11-05) is the step the source tells readers to take
+    # — update to a named version, turn a setting off, change a password —
+    # on its own slide before the catch. Only when the source states one:
+    # draft.py drops it when the model returns "", and a Drop without it is
+    # the five slides it always was. The owner asked for security news that
+    # says what to do; a step the source does not give is a false claim on
+    # the one slide a reader acts on, so the fact-check checks it word for
+    # word against the source.
     "drop": Format("drop.html", (
         Section("what_happened",  "What happened",  "Qué pasó"),
         Section("why_it_matters", "Why it matters", "Por qué importa"),
+        Section("what_to_do",     "What to do",     "Qué hacer",
+                optional=True),
         Section("the_catch",      "The catch",      "El detalle"),
-    )),
+    ), en="Drop", es="Drop"),
     "breakdown": Format("breakdown.html", (
         Section("the_question",   "The question",   "La pregunta"),
         Section("the_intuition",  "The intuition",  "La intuición"),
@@ -129,13 +174,14 @@ FORMATS: dict[str, Format] = {
         # learn.py can settle whether it earns its slide.
         Section("recap",          "In one line",    "En una línea",
                 optional=True),
-    ), by_hand=True),
+    ), by_hand=True, en="Breakdown", es="Breakdown"),
     "signal": Format(
         "signal.html",
         (Section("items", "This week", "Esta semana", many=True, key="claim"),),
         record=("hook", "alt_text", "items"),
         entries=("claim", "attribution", "source_url", "peer_reviewed"),
         catch=False,
+        en="Signal", es="Signal",
     ),
     # The glossary: one term, defined, then shown in a post this account
     # already published. `example_post` names that post's stem, and
@@ -151,6 +197,7 @@ FORMATS: dict[str, Format] = {
          Section("the_catch",  "The common mistake", "El error común")),
         record=(*RECORD, "example_post"),
         by_hand=True,
+        en="Glossary", es="Glosario",
     ),
     # The cheat sheet: several terms, one line each, from one source. Each
     # entry is one string, "Term: line" — `pair` — rather than an object, so
@@ -164,7 +211,56 @@ FORMATS: dict[str, Format] = {
         (Section("items", "The sheet", "La chuleta", many=True, pair=True),),
         catch=False,
         by_hand=True,
+        en="Cheat sheet", es="Chuleta",
     ),
+    # Sunday's "Can I run it?": a cheat sheet about one fresh model, and the
+    # one sheet with a catch. Its items are the hardware ladder (LADDER,
+    # above), then two or three lines decoding its benchmarks, and
+    # the catch is the limit of those benchmarks the source states. It shares
+    # sheet.html. `source_post` names the published post, or Signal item
+    # ("stem#3"), that it is built on, and weekly.finish() copies the credit
+    # from there. `figure_sources` says where each hardware figure comes from
+    # so the fact-check can follow it. It is never rendered: a figure with
+    # no source is the error this format would otherwise publish weekly.
+    "reference": Format(
+        "sheet.html",
+        (Section("items",     "Can I run it?", "¿Lo puedo correr?",
+                 many=True, pair=True),
+         Section("the_catch", "The catch",     "El detalle")),
+        record=(*RECORD, "source_post", "figure_sources"),
+        by_hand=True,
+        en="Can I run it?", es="¿Lo puedo correr?",
+    ),
+    # Sunday's Incident Report: something in production broke, and the
+    # people who ran it said why. The timeline is one slide per entry, as a
+    # Breakdown's mechanism is, and the catch is what people usually get
+    # wrong about the incident, not a weakness of the report. Its subject is
+    # a recent post-mortem from feeds/incidents.yaml, or else an evergreen
+    # row marked `**Kind** — incident`, offered by weekly.py, which copies
+    # the credit. Its source is a post-mortem or an
+    # official finding, so it says so (`incident_report`), not "preprint".
+    "incident": Format("incident.html", (
+        Section("what_broke", "What broke",  "Qué se rompió"),
+        Section("timeline",   "Timeline",    "Cronología", many=True),
+        Section("root_cause", "Root cause",  "La causa"),
+        Section("the_fix",    "The fix",     "El arreglo"),
+        Section("the_catch",  "The catch",   "El detalle"),
+    ), by_hand=True, en="Incident report", es="Informe de incidente"),
+    # Sunday's "Step by step" (2026-11-29): one free, practical tool anyone
+    # can use (an app, a setting, an open-source utility), what it does, and
+    # how to start, one step per slide. It is built on a published post or
+    # Signal item (`source_post`, whose credit weekly.finish() copies), but
+    # the steps come from the maker's own instructions, `steps_source`, which
+    # is never rendered: it is what the fact-check reads every step against,
+    # because a step the maker does not give is the error this format would
+    # otherwise publish weekly. The catch is a limit the source states: what
+    # it cannot do, what costs money, which platforms it skips.
+    "guide": Format("guide.html", (
+        Section("what_it_does", "What it does", "Qué hace"),
+        Section("steps",        "Step by step", "Paso a paso", many=True),
+        Section("the_catch",    "The catch",    "El detalle"),
+    ), record=(*RECORD, "source_post", "steps_source"),
+        by_hand=True, en="Step by step", es="Paso a paso", instructions=True),
     # A Drop whose paper ships its code, with one slide on running it. The
     # repo is required, and it is code_link()'s, never the model's: a run
     # post pointing at an invented repo is the worst wrong credit there is.
@@ -173,7 +269,7 @@ FORMATS: dict[str, Format] = {
         Section("try_it",         "Run it yourself",  "Córrelo tú"),
         Section("why_it_matters", "Why it matters",   "Por qué importa"),
         Section("the_catch",      "The catch",        "El detalle"),
-    ), record=(*RECORD, "code_url")),
+    ), record=(*RECORD, "code_url"), en="Run it", es="Córrelo"),
 }
 DEFAULT_FORMAT = "drop"
 
@@ -333,7 +429,8 @@ def preprint(record: dict) -> bool:
     render.py refuses such a record before this is asked.
     """
     return (not record.get("peer_reviewed", False)
-            and not record.get("announcement") and not record.get("news_report"))
+            and not record.get("announcement") and not record.get("news_report")
+            and not record.get("incident_report"))
 
 
 def announcement(record: dict) -> bool:
@@ -353,6 +450,18 @@ def news_report(record: dict) -> bool:
     model's. Absent on every post before 2026-10-17.
     """
     return bool(record.get("news_report")) and not record.get("peer_reviewed")
+
+
+def incident_report(record: dict) -> bool:
+    """Whether a source is an incident's own report — a post-mortem, an
+    inquiry board's, a regulator's finding — rather than a study.
+
+    Written only by weekly.py, for an Incident Report, so it is code's
+    label. Without it a Cloudflare post-mortem would
+    have had two labels to choose from and both were false: "Preprint" on
+    the slides, and "Peer-reviewed" on the archive page.
+    """
+    return bool(record.get("incident_report")) and not record.get("peer_reviewed")
 
 
 def post_preprint_flag(post: dict) -> bool:

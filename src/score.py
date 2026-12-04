@@ -11,8 +11,9 @@ status and a one-line reason.
     explain      can a smart non-expert get it in 5 slides?
     surprise     does it violate an intuition? (the share driver)
 
-and separately on relevance — would someone who uses technology want to
-know it today? — which lifts an item at LIFT_AT or above (see overall()).
+and separately on relevance — can someone who uses technology act on it:
+patch, avoid, download, turn on? — which lifts an item at LIFT_AT or above
+(see overall()).
 
 It also names the item's `beat` (see BEATS) in the same call, so it costs
 no quota. draft.py reads it to put the account's priority subjects first
@@ -51,11 +52,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 
 import llm                       # forwards per LLM_PROVIDER, failing over (llm.py)
-from ingest import COLUMNS, check_unmoved, open_sheet
+from datetime import datetime, timezone
+
+from ingest import (COLUMNS, MAX_STORY_AGE_DAYS, check_unmoved, open_sheet,
+                    story_age_days)
 
 # 15-20 items per request. One request per item would exhaust the daily cap
 # in an afternoon; this keeps a full day's ingest inside 20-30 calls.
@@ -72,12 +77,32 @@ AXES = ["novelty", "visual", "explain", "surprise"]
 # `visual`, both cut the queue from 14-19 to 1-2 of 60 rows (the model gives
 # nearly everything 4-7) while moving almost no launch across THRESHOLD. See
 # docs/decisions/voice-and-selection.md.
+#
+# Since 2026-11-05 relevance asks "can the reader act on this?", not "would
+# they want to know it today?". The second question lifted makers' spec
+# sheets: of the 18 posts from 10-12 to 11-01, nine were a company's own
+# announcement ("Apple says iPhone Duo's inner screen is 50 percent
+# larger"), and the Signal of week 44 was four Apple pages. The owner asked
+# for news that is useful and can be applied — security fixes, free tools,
+# practical guides — so a maker's own figures are marketing unless the item
+# says what a person can now do.
+#
+# 2026-12-04: "can act on it" turned out too wide. 21 of one day's 35 queued
+# rows got in on relevance alone, and the week's drafts were a Ford recall,
+# niche malware and a one-person YouTube extension from GitHub. The owner
+# asked for launches from products people know, open models that matter,
+# security only when millions are exposed, and the stories tech is talking
+# about. So the rubric now asks how many people it reaches, and small
+# projects and niche flaws are capped at 5. Re-scored on the 82 rows queued
+# 12-02..12-04: 32 stay queued. LIFT_AT stays 8: at 9 only 20 stayed, and
+# WhatsApp blocking old iPhones and the MiniMax-M4 open model (both 8) were
+# among the ones cut — what the owner asked for.
 RELEVANCE = "relevance"
 LIFT_AT = 8
 
 # What an item is about. Anything else the model says is stored as blank
 # rather than trusted into a column draft.py selects on.
-BEATS = ("ai", "software", "automation", "robotics", "computing",
+BEATS = ("ai", "software", "security", "automation", "robotics", "computing",
          "engineering", "quantum", "space", "science")
 
 # Since 2026-10-16 the account is technology only. A science item keeps the
@@ -97,8 +122,9 @@ THRESHOLD = 7.0
 # "Show HN" about a science topic is that topic; the medium is not the beat.
 BEAT_RULE = """Exactly one of: ai (machine learning, models, agents), software \
 (programming, languages, tools, infrastructure), automation, robotics, \
-computing (building computers: chips, processors, data infrastructure, \
-security), engineering (energy, batteries, materials and manufacturing for \
+security (flaws, patches, malware, scams, breaches and privacy: keeping \
+devices, accounts and data safe), computing (building computers: chips, \
+processors, data infrastructure), engineering (energy, batteries, materials and manufacturing for \
 technology, vehicles, built infrastructure), quantum (quantum computers, \
 qubits, quantum networks), space (rockets, satellites, spacecraft: the \
 hardware, not what it observes), science (everything else: biology, \
@@ -109,10 +135,20 @@ astronomy is science. Physics that is not about building a quantum computer \
 is science even when it says "quantum" (particles, entanglement, stars). A \
 material or battery is engineering only when the item says what technology \
 it is for. A trade's tools (metalworking, construction) are engineering, not \
-software. Name ai only when machine learning is the subject."""
+software. Name ai only when machine learning is the subject. quantum is \
+only about building, programming or benchmarking a quantum computer: \
+quantum physics for its own sake (decay, entanglement, many-body models, \
+clocks, sensors in a lab) is science. space is only rockets, satellites, \
+spacecraft and launches: what a telescope or probe observes (galaxies, \
+stars, planets, moons) is science. engineering needs a technology the item \
+names: a material, a measurement or a lab result with no product, device \
+or industry it is for is science."""
 
 PROMPT = """You are the editorial filter for @gummietech, an Instagram account \
-that explains science, technology and engineering to a smart non-expert audience.
+that explains technology to a smart non-expert audience and favours what \
+reaches many of them: launches in products they know, open models that \
+matter, security problems in things millions use, and the stories the tech \
+world is talking about.
 
 Score each item below from 1 to 10 on four axes:
 
@@ -124,20 +160,35 @@ text-only by default. Text-only policy news scores low.
 - explain: can a smart non-expert understand the point in five slides?
 - surprise: does it violate an intuition? This is what makes people share.
 
-Then score relevance from 1 to 10, separately: would a curious person who \
-uses technology want to know this today?
-- 9-10: a launch or change that many people will use or hear about this \
-week — a major AI model, a feature in a product millions use, a change to a \
-browser, phone or operating system.
-- 7-8: a release developers or enthusiasts will try or talk about.
-- 4-6: interesting, but only to one field.
+Then score relevance from 1 to 10, separately: does this change something \
+for many people who use technology, in a product or platform they know?
+- 9-10: a new feature, model or product from a company whose products \
+millions use (Google, Apple, Microsoft, OpenAI, Anthropic, Meta, Amazon, \
+GitHub, Samsung, NVIDIA and their peers), and the item says what people can \
+now do; an open-weight model from a major lab that people can download; a \
+security flaw, outage or scam hitting something millions use (Chrome, \
+iPhone, Android, Windows, WhatsApp, Gmail and the like), with what to do; a \
+setting millions can turn on or off.
+- 7-8: a story the whole tech press is covering this week; a major release \
+of an established open-source project or developer tool with a large user \
+base; a practical change to a platform developers widely use.
+- 4-5: at most this for a personal or small project, a "Show HN", or a new \
+repository with no established user base, however useful; malware, a \
+breach or a flaw in one company's systems or a niche product; a lab or \
+university prototype nobody can use yet.
 - 1-3: customer stories ("how X uses our product"), partnerships, \
-marketing, policy positions, and anything in the list below.
+marketing, policy positions, vehicle and appliance recalls, and anything in \
+the list below.
 
 A launch of a model, product feature or tool that people can use is news: \
-score it on what it can do, as long as the item states a concrete \
-capability. A release that publishes how it works — a technical report, a \
-paper, a method or an architecture — scores on what it shows.
+score it on what people can now do with it, as long as the item states a \
+concrete capability. A maker's own figures about its product — faster, \
+brighter, bigger, more parameters, a benchmark it ran itself — are not a \
+capability on their own: a new phone, laptop or chip described by its spec \
+sheet, or a model described by its size and scores, is marketing unless the \
+item also says what a person can now do that they could not before. A \
+release that publishes how it works — a technical report, a paper, a method \
+or an architecture — scores on what it shows.
 
 Score 3 or below on every axis and on relevance for: funding rounds and \
 acquisitions, hiring, firings and personnel news, lawsuits and company \
@@ -223,6 +274,26 @@ def overall(scores: dict) -> float:
     return max(mean, relevance) if relevance >= LIFT_AT else mean
 
 
+# A row's note, as main() writes it: "n6 v3 e7 s6 r8 · why". watch.py
+# restates the pattern, because it must not import the LLM clients.
+NOTE_AXIS_RE = re.compile(r"\b([nvesr])(\d+(?:\.\d+)?)\b")
+
+
+def axes_mean(note: str) -> float:
+    """The mean of AXES read back from a row's note, or 0 when it has none.
+
+    The overall score stops seeing the axes once relevance lifts a row, and
+    the lift lands on 9 or 10 for nearly every security item: on 2026-11-16,
+    36 of the top 45 fresh rows sat at exactly 9.00, so draft.pick_row()
+    breaks the tie on this instead.
+    """
+    found = dict(NOTE_AXIS_RE.findall(note.split("·")[0]))
+    values = [found.get(axis[0]) for axis in AXES]
+    if None in values:
+        return 0.0
+    return sum(float(v) for v in values) / len(AXES)
+
+
 def beat_of(result: dict) -> str:
     """The item's beat, or blank when the model said something off the list."""
     beat = str(result.get("beat", "")).strip().lower()
@@ -251,6 +322,10 @@ def backfill_beats(worksheet, rows: list[list[str]], col: dict,
     On 2026-09-28 the next priority rows were metalworking under `software`
     and a dead star under `computing`, named before BEAT_RULE said the beat
     is the subject. A model answer off the list leaves the old beat alone.
+
+    A row re-named into OUT_OF_SCOPE is rejected in the same write, as
+    score.py would have done at scoring time (queue_status): a queued
+    science row is one pick_row could still take when nothing else is left.
     """
     pending = [(n, row) for n, row in enumerate(rows[1:], start=2)
                if row[col["status"]] == "queued"
@@ -269,13 +344,18 @@ def backfill_beats(worksheet, rows: list[list[str]], col: dict,
         results = parse_scores(llm.generate(prompt, api_key, model))
         by_index = {int(r["i"]): r for r in results if "i" in r}
         letter = chr(65 + col["beat"])
+        status_letter = chr(65 + col["status"])
         updates = []
         for i, (n, _) in enumerate(batch, start=1):
             beat = beat_of(by_index.get(i, {}))
             if beat:
                 updates.append({"range": f"{letter}{n}", "values": [[beat]]})
-        named += len(updates)
-        print(f"  {start + len(batch):>5}/{len(pending)}  named {len(updates)}")
+            if beat in OUT_OF_SCOPE:
+                updates.append({"range": f"{status_letter}{n}",
+                                "values": [["rejected"]]})
+        count = sum(u["range"].startswith(letter) for u in updates)
+        named += count
+        print(f"  {start + len(batch):>5}/{len(pending)}  named {count}")
         # Per batch, for score.py's reason: a daily cap hit halfway keeps
         # what was already paid for, and a re-run starts where this stopped.
         if updates and not dry_run:
@@ -299,6 +379,10 @@ def main() -> int:
     ap.add_argument("--again", action="store_true",
                     help="with --beats, re-name every queued row's beat, "
                          "not only the blank ones")
+    ap.add_argument("--rescore", action="store_true",
+                    help="score the queued rows draft.py could still take "
+                         "(the last MAX_STORY_AGE_DAYS) again, after the "
+                         "prompt changed, instead of the new ones")
     args = ap.parse_args()
 
     api_key, model = llm.config()
@@ -315,6 +399,21 @@ def main() -> int:
                      "`python src/ingest.py` once — it rewrites the header.")
         return backfill_beats(worksheet, rows, col, api_key, model,
                               args.dry_run, again=args.again)
+
+    # --rescore (2026-12-04): the relevance rubric changed, and the fresh
+    # queue still carried 194 rows lifted under the old one. Only rows a Drop
+    # could still take: older ones are never drafted, so re-scoring them is
+    # quota spent on nothing. A row can leave the queue this way, never the
+    # sheet (sheet-growth.md).
+    now = datetime.now(timezone.utc)
+
+    def wanted(row: list[str]) -> bool:
+        if not args.rescore:
+            return row[col["status"]] == "new"
+        age = story_age_days(row, col, now)
+        return (row[col["status"]] == "queued" and age is not None
+                and age <= MAX_STORY_AGE_DAYS)
+
     pending = [
         {"row": n, "i": len(rows),                # placeholder, renumbered below
          "url": row[col["url"]],
@@ -322,13 +421,14 @@ def main() -> int:
          "summary": row[col["summary"]],
          "source": row[col["source"]]}
         for n, row in enumerate(rows[1:], start=2)
-        if row[col["status"]] == "new"
+        if wanted(row)
     ]
     if args.limit:
         pending = pending[:args.limit]
 
     if not pending:
-        print("Nothing to score — no rows with status 'new'.")
+        print("Nothing to score — no rows with status "
+              + ("'queued' from the fresh window." if args.rescore else "'new'."))
         return 0
 
     print(f"Scoring {len(pending)} items with {model} "
@@ -350,7 +450,7 @@ def main() -> int:
         for item in batch:
             result = by_index.get(item["i"])
             if not result:
-                continue                           # stays "new", picked up next run
+                continue                           # unchanged, picked up next run
             score = overall(result)
             status = queue_status(score, result)
             note = " ".join(f"{axis[0]}{result.get(axis, '?')}"
@@ -385,8 +485,10 @@ def main() -> int:
     print(f"\nScored {scored} of {len(pending)} · {verb} {queued} "
           f"at or above {THRESHOLD}")
     if scored < len(pending):
-        print(f"{len(pending) - scored} item(s) came back unscored and are "
-              "still 'new' — they'll be retried on the next run.")
+        print(f"{len(pending) - scored} item(s) came back unscored and keep "
+              "their old status and score — "
+              + ("run --rescore again for them." if args.rescore
+                 else "they'll be retried on the next run."))
     return 0
 
 

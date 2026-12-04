@@ -144,7 +144,7 @@ def test_a_breakdown_that_moved_its_catch_for_a_recap_passes():
 
 
 def test_two_dark_slides_are_a_block():
-    """The catch is the one slide that drops to ink, in every format."""
+    """The catch is the one slide that goes dark, in every format."""
     report = proof.Report()
     proof.check_rhythm(fields_to_slides(
         ["pink", "cream", "dark", "olive", "dark", "pink"]),
@@ -330,3 +330,33 @@ def test_an_empty_catch_withholds_the_button():
     report = proof.Report()
     proof.check_catch({"post_type": "drop", "the_catch": "Tested on two PCs."}, report)
     assert "BLOCK" not in report.render().splitlines()[0]
+
+
+def ghost_slide(ghost: dict, *lines: tuple[str, dict]) -> dict:
+    return {"id": "slide-4", "ghosts": [{"text": "(save)", "rect": ghost}],
+            "els": [{"kind": k, "text": k, "lines": [r]} for k, r in lines]}
+
+
+def test_a_ghost_word_over_a_row_of_the_sheet_is_a_block():
+    # 2026-11-01: "(save)" stayed full size over the whole sheet's last row.
+    report = proof.Report()
+    proof.check_ghosts(ghost_slide(box(60, 980, 340, 110),
+                                   ("dt", box(60, 1015, 290, 80))), report)
+    assert report.verdict == "BLOCK"
+
+
+def test_a_ghost_word_under_the_text_and_over_chrome_passes():
+    report = proof.Report()
+    proof.check_ghosts(ghost_slide(box(60, 900, 600, 200),
+                                   ("dd", box(392, 600, 400, 40)),
+                                   ("lbl", box(60, 1050, 200, 20))), report)
+    assert report.verdict == "PASS"
+
+
+def test_a_guide_may_speak_to_the_reader_about_a_makers_tool():
+    # 2026-11-29: the first guide fixture, credited to a maker's own page,
+    # was flagged for every "you" — but telling the reader what to do is the
+    # format. The maker's figure rule still holds.
+    from wording import problems
+    assert problems("Open Settings on your iPhone.", True, instructions=True) == []
+    assert problems("It is 40% faster.", True, instructions=True)
