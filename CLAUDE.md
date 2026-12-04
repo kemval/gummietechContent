@@ -200,7 +200,7 @@ card; GitHub Models was retired 2026-07-30.
 to about eight runs a day; a daily cron always runs but 3–6 hours late.
 Nothing here may depend on punctual execution. A workflow that must land
 near an hour asks several times and gates the extra firings to no-ops
-(`daily.yml`'s shape); never tighten the interval instead.
+(`daily.yml`'s shape); never tighten the interval instead. Each weekday is its own cron line, so a firing that lands a day late is gated by the day it was for (`src/firing.py`, from `github.event.schedule`).
 → `docs/decisions/scheduler.md`
 
 **The runner is pinned to `ubuntu-24.04`, and `ubuntu-latest` is the bug.**
