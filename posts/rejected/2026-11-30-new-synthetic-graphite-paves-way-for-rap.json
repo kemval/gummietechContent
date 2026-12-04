@@ -1,0 +1,44 @@
+{
+  "post_type": "drop",
+  "domain": "energy storage",
+  "colorway": "ember",
+  "hook": "Synthetic graphite can now be made in a split second.",
+  "hooks": [
+    "Synthetic graphite can now be made in a split second.",
+    "Researchers built a graphite that lets batteries charge way faster.",
+    "The team says the new material speeds charging dramatically."
+  ],
+  "what_happened": "Rice University's James Tour and colleagues made graphite from petroleum coke in about 0.2 seconds, using one electrical pulse and a little nickel.",
+  "why_it_matters": "In lithium-ion lab tests the graphite tolerated a charging rate equivalent to a four-minute charge and kept 80% of capacity after 1,000 cycles.",
+  "the_catch": "Temperature must be tuned: too hot and much of the nickel was lost, too cool and the graphite was less ordered.",
+  "caption": "A new synthetic graphite that can be made in about 0.2 seconds. Fast or slow?",
+  "keywords": [
+    "graphite",
+    "charging",
+    "ev"
+  ],
+  "hashtags": [
+    "#syntheticgraphite",
+    "#batterytech",
+    "#evcharging",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that a newly developed synthetic graphite can be produced in a split second and lets lithium‑ion batteries charge much faster.",
+  "source_url": "https://techxplore.com/news/2026-11-synthetic-graphite-paves-rapid-ev.html",
+  "attribution": "Zhu et al., Advanced Materials (2026)",
+  "peer_reviewed": true,
+  "beat": "engineering",
+  "picked_because": "Readers would miss learning about a breakthrough that could dramatically speed up EV charging for millions of drivers.",
+  "es": {
+    "domain": "almacenamiento de energía",
+    "hook": "El grafito sintético ahora se puede fabricar en una fracción de segundo.",
+    "what_happened": "James Tour de la Universidad de Rice y sus colegas produjeron grafito a partir de coque de petróleo en aproximadamente 0,2 segundos, usando un solo pulso eléctrico y una pequeña cantidad de níquel.",
+    "why_it_matters": "En pruebas de laboratorio con baterías de ion de litio, el grafito soportó una velocidad de carga equivalente a una carga de cuatro minutos y mantuvo el 80 % de su capacidad tras 1 000 ciclos.",
+    "the_catch": "La temperatura debe ajustarse: si está demasiado alta, se pierde gran parte del níquel; si está demasiado baja, el grafito queda menos ordenado.",
+    "_en": "8af9443b8f6057de"
+  },
+  "rejected": {
+    "at": "2026-11-30",
+    "reason": ""
+  }
+}

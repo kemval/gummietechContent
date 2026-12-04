@@ -174,9 +174,10 @@ def url_key(url: str) -> str:
     return (host + path + (f"?{query}" if query else "")).lower()
 
 
-def entry_prefixes(entry: dict) -> tuple[str, ...]:
-    """One feed entry's `announces` prefixes, as url_key() forms."""
-    return tuple(url_key(p) for p in entry.get("announces") or [])
+def entry_prefixes(entry: dict, key: str = "announces") -> tuple[str, ...]:
+    """One feed entry's `announces` (or `reports`) prefixes, as url_key()
+    forms."""
+    return tuple(url_key(p) for p in entry.get(key) or [])
 
 
 def announcement_prefixes(single_file=None) -> tuple[str, ...]:
@@ -184,10 +185,43 @@ def announcement_prefixes(single_file=None) -> tuple[str, ...]:
 
     Each newsroom feed declares them as `announces`, measured from the
     sheet. Read from the YAML so a new newsroom is one entry there, not a
-    second list in code.
+    second list in code. A company with no feed at all is declared under
+    `feedless_newsrooms` instead: nothing is fetched for it, but Hacker
+    News links its launches, and those pages are still its announcements.
+    """
+    feedless = (entry for feed_file in load_feed_files(single_file)
+                if feed_file.exists()
+                for entry in (yaml.safe_load(feed_file.read_text()) or {})
+                .get("feedless_newsrooms", []))
+    return tuple(p for entry in (*(e for _, e in all_feeds(single_file)),
+                                 *feedless)
+                 for p in entry_prefixes(entry))
+
+
+def report_prefixes(single_file=None) -> tuple[str, ...]:
+    """Where the news outlets in feeds/*.yaml publish their reporting.
+
+    The twin of announcement_prefixes(): each outlet declares them as
+    `reports`, measured from the sheet. A page under one of them with no
+    paper behind it is a news report (draft.news_report), and only those
+    are: an undeclared host could be a maker's own page, and calling that a
+    news report would be a false label.
     """
     return tuple(p for _, entry in all_feeds(single_file)
-                 for p in entry_prefixes(entry))
+                 for p in entry_prefixes(entry, "reports"))
+
+
+def secondary_sources(single_file=None) -> frozenset[str]:
+    """The names of the feeds marked `secondary: true` in feeds/*.yaml.
+
+    draft.pick_row() takes a row from one of them only when no row from
+    any other feed is left on a priority beat: university press releases,
+    papers and Show HN projects stay read and scored, but a Drop reaches
+    for them last (the owner's call, 2026-12-04). By name, because the
+    sheet's `source` column is the feed's name.
+    """
+    return frozenset(str(entry["name"]) for _, entry in all_feeds(single_file)
+                     if entry.get("secondary") and entry.get("name"))
 
 
 def announces_drift(entry: dict, links: list[str]) -> str | None:

@@ -9,17 +9,21 @@
 
 {# The cover's and the follow slide's [labels], in Spanish for render.py
    --lang es. `t` is render.py's: the English unless that flag is set. #}
-{% set SPEC_ES = {"domain": "campo", "status": "estado", "source": "fuente", "code": "código"} %}
+{% set SPEC_ES = {"domain": "campo", "status": "estado", "source": "fuente", "code": "código", "machines": "equipos"} %}
 {% set PREPRINT = t("Preprint — not yet peer-reviewed", "Preprint — aún sin revisión por pares") %}
 {# An announcement says what it is, not only what it is not. It is a cover
    status, never a .flag: proof.py counts .flag elements against
    formats.preprint_claims(), and an announcement is not a preprint claim. #}
 {% set ANNOUNCEMENT = t("Announcement — not a peer-reviewed study", "Anuncio — no es un estudio revisado por pares") %}
+{# The same for a news outlet's report (formats.news_report), and for an
+   incident's own post-mortem or official finding (formats.incident_report). #}
+{% set NEWS_REPORT = t("News report — not a peer-reviewed study", "Reportaje — no es un estudio revisado por pares") %}
+{% set INCIDENT_REPORT = t("Incident report — not a peer-reviewed study", "Informe de incidente — no es un estudio revisado por pares") %}
 
-{# The cover's [status]: the preprint label, the announcement label, or
-   nothing for a peer-reviewed paper. formats.preprint() decided which. #}
+{# The cover's [status]: the preprint, announcement or news report label,
+   or nothing for a peer-reviewed paper. formats.py decided which. #}
 {% macro status() -%}
-{%- if show_preprint_flag %}{{ PREPRINT }}{% elif show_announcement %}{{ ANNOUNCEMENT }}{% endif -%}
+{%- if show_preprint_flag %}{{ PREPRINT }}{% elif show_announcement %}{{ ANNOUNCEMENT }}{% elif show_news_report %}{{ NEWS_REPORT }}{% elif show_incident_report %}{{ INCIDENT_REPORT }}{% endif -%}
 {%- endmacro %}
 
 {# Four corner labels: the account and format, the field (or what the slide
@@ -45,20 +49,19 @@
 {%- endmacro %}
 
 {# The cover. `spec` is the row of [label] value pairs under the hook, each
-   a record field; a pair whose value is empty is left out. The figure is
-   set large only when render.cover_figure() found one, and never without
-   the hook's own words that qualify it. `word` is a glossary's term, set in
-   the figure's place with fixed copy as its label: a word, not a number, so
-   there is nothing in it to qualify. #}
+   a record field; a pair whose value is empty is left out. The hook is
+   plain type: no number set large, which gave the cover a layout of its
+   own, and no selection box (2026-10-24). `word` is a glossary's term, set
+   large with fixed copy as its label: a word, not a number, so there is
+   nothing in it to qualify. #}
 {% macro cover(fmt, n, field, spec, word="") -%}
 <div class="slide {{ field }}" id="slide-1"><div class="frame">
   {{ corners(fmt, 1, n) }}
-  <div class="hook">{{ boxed(hook, figures_only=True) }}</div>
+  <div class="hook">{{ hook|typeset }}</div>
   <dl class="spec">
     {% for label, value, required in spec if value %}<div><dt>[{{ t(label, SPEC_ES.get(label, label)) }}]</dt><dd{{ ' class="req"'|safe if required }}>{{ value }}</dd></div>{% endfor %}
   </dl>
-  {% if word %}<div class="figure"><div class="giant">{{ word }}</div><div class="qual">(n.) — the glossary</div></div>
-  {% elif figure %}<div class="figure"><div class="giant">{{ figure.value }}</div><div class="qual">{{ figure.qualifier }}</div></div>{% endif %}
+  {% if word %}<div class="figure"><div class="giant">{{ word }}</div><div class="qual">(n.) — the glossary</div></div>{% endif %}
 </div></div>
 {%- endmacro %}
 

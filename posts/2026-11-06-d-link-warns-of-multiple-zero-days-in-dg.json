@@ -1,0 +1,45 @@
+{
+  "post_type": "drop",
+  "domain": "network security",
+  "colorway": "bloom",
+  "hook": "D-Link's DGS-3130 switches have multiple zero‑day flaws.",
+  "hooks": [
+    "D-Link's DGS-3130 switches have multiple zero‑day flaws.",
+    "Attackers could steal data or reboot the switches if they exploit them."
+  ],
+  "what_happened": "D-Link shared mitigations for multiple unpatched DGS‑3130 switch flaws that could let attackers steal data, change configs, leak SNMP communities or cause resets.",
+  "why_it_matters": "Attackers with access to the network could compromise these switches, which are designed mainly for small and midsize businesses, exposing data and disrupting service.",
+  "what_to_do": "Disable DDP on the switches",
+  "the_catch": "No firmware patch exists and no date is set. Only the DGS-3130-30TS is confirmed affected; D-Link is still checking other models.",
+  "caption": "D-Link has uncovered multiple zero‑day vulnerabilities in its DGS‑3130 series switches that could let attackers steal data or reboot devices. Do you rely on DGS‑3130 switches?",
+  "keywords": [
+    "network",
+    "switches",
+    "vulnerabilities"
+  ],
+  "hashtags": [
+    "#dlink",
+    "#networksecurity",
+    "#switches",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains D-Link's DGS‑3130 switches zero‑day flaws, their risks, mitigation steps, and current lack of patches.",
+  "source_url": "https://www.bleepingcomputer.com/news/security/d-link-warns-of-multiple-zero-days-in-dgs-3130-series-switches/",
+  "attribution": "BleepingComputer",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "computing",
+  "es": {
+    "domain": "seguridad de redes",
+    "hook": "Los switches DGS-3130 de D-Link presentan varias vulnerabilidades de día cero",
+    "what_happened": "D-Link compartió mitigaciones para varias vulnerabilidades sin parchear en los switches DGS-3130 que podrían permitir a los atacantes robar datos, modificar configuraciones, filtrar comunidades SNMP o provocar reinicios",
+    "why_it_matters": "Los atacantes que tengan acceso a la red podrían comprometer estos switches, que están diseñados principalmente para pequeñas y medianas empresas, exponiendo datos y provocando interrupciones del servicio",
+    "what_to_do": "Desactiva DDP en los switches",
+    "the_catch": "No existe un parche de firmware y aún no se ha fijado una fecha de lanzamiento. Solo se ha confirmado que el modelo DGS-3130-30TS está afectado; D-Link sigue verificando otros modelos",
+    "_en": "07905b7ed6bd7669"
+  },
+  "published_at": "2026-11-06",
+  "metrics": {
+    "asked_at": "2026-11-09"
+  }
+}
