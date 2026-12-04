@@ -83,6 +83,17 @@ AXES = ["novelty", "visual", "explain", "surprise"]
 # for news that is useful and can be applied — security fixes, free tools,
 # practical guides — so a maker's own figures are marketing unless the item
 # says what a person can now do.
+#
+# 2026-12-04: "can act on it" turned out too wide. 21 of one day's 35 queued
+# rows got in on relevance alone, and the week's drafts were a Ford recall,
+# niche malware and a one-person YouTube extension from GitHub. The owner
+# asked for launches from products people know, open models that matter,
+# security only when millions are exposed, and the stories tech is talking
+# about. So the rubric now asks how many people it reaches, and small
+# projects and niche flaws are capped at 5. Re-scored on the 82 rows queued
+# 12-02..12-04: 32 stay queued. LIFT_AT stays 8: at 9 only 20 stayed, and
+# WhatsApp blocking old iPhones and the MiniMax-M4 open model (both 8) were
+# among the ones cut — what the owner asked for.
 RELEVANCE = "relevance"
 LIFT_AT = 8
 
@@ -132,7 +143,9 @@ or industry it is for is science."""
 
 PROMPT = """You are the editorial filter for @gummietech, an Instagram account \
 that explains technology to a smart non-expert audience and favours what \
-they can use: security fixes, free tools, practical how-tos.
+reaches many of them: launches in products they know, open models that \
+matter, security problems in things millions use, and the stories the tech \
+world is talking about.
 
 Score each item below from 1 to 10 on four axes:
 
@@ -144,23 +157,25 @@ text-only by default. Text-only policy news scores low.
 - explain: can a smart non-expert understand the point in five slides?
 - surprise: does it violate an intuition? This is what makes people share.
 
-Then score relevance from 1 to 10, separately: can a person who uses \
-technology act on this — do, change, protect or decide something — after \
-reading it?
-- 9-10: something many people should act on now: a security flaw in \
-software, a device or a service many people use, with a fix or a step to \
-take; a scam or attack going around and how to avoid it; a free tool, app \
-or open model people can download and use today, and the item says what it \
-does; a setting or feature in a phone, browser, operating system or app \
-millions use that people can turn on or off.
-- 7-8: something developers or enthusiasts can try or apply: an open-source \
-tool, library or model release with a concrete use; a practical guide or \
-technique for a specific tool; a widely used AI model or product people can \
-use now, when the item says what changed for its users.
-- 4-6: interesting, but nothing for the reader to do with it, or only for \
-one field.
+Then score relevance from 1 to 10, separately: does this change something \
+for many people who use technology, in a product or platform they know?
+- 9-10: a new feature, model or product from a company whose products \
+millions use (Google, Apple, Microsoft, OpenAI, Anthropic, Meta, Amazon, \
+GitHub, Samsung, NVIDIA and their peers), and the item says what people can \
+now do; an open-weight model from a major lab that people can download; a \
+security flaw, outage or scam hitting something millions use (Chrome, \
+iPhone, Android, Windows, WhatsApp, Gmail and the like), with what to do; a \
+setting millions can turn on or off.
+- 7-8: a story the whole tech press is covering this week; a major release \
+of an established open-source project or developer tool with a large user \
+base; a practical change to a platform developers widely use.
+- 4-5: at most this for a personal or small project, a "Show HN", or a new \
+repository with no established user base, however useful; malware, a \
+breach or a flaw in one company's systems or a niche product; a lab or \
+university prototype nobody can use yet.
 - 1-3: customer stories ("how X uses our product"), partnerships, \
-marketing, policy positions, and anything in the list below.
+marketing, policy positions, vehicle and appliance recalls, and anything in \
+the list below.
 
 A launch of a model, product feature or tool that people can use is news: \
 score it on what people can now do with it, as long as the item states a \

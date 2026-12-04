@@ -35,3 +35,21 @@ change, not a rescore. The pure-science feeds were removed (listed in
 The queue's existing rows were re-named with `score.py --beats --again`
 and every queued `science` row marked `rejected`, never deleted (see
 `sheet-growth.md`).
+
+**Known technology first, from 2026-12-04.** In one week the pick drafted a
+Ford recall (`engineering`), a construction loader that learned stunts
+(`robotics`), a graphite process (`engineering`), a Tech Xplore storage
+prototype, an arXiv slide generator and a one-person YouTube extension from
+GitHub. The owner rejected the first three and named all four kinds as the
+problem: off-topic, security everywhere, dry papers and press releases,
+obscure repositories. What they want instead: launches from products people
+know, open models that matter, security only when millions are exposed, and
+the stories tech is talking about. So `automation`, `robotics` and
+`engineering` moved to `SECONDARY_BEATS`, and feeds can be marked
+`secondary: true` — read and scored as before, but taken only when no other
+feed has a priority row left. Marked: Tech Xplore, Science Daily - Top Tech,
+MIT News, Nature Materials, Show HN 100+ and all of tier 2. It is a pick
+preference, not a filter, so a dry week still drafts; removing the key
+undoes it. A run day narrows to rows that link code inside this preference,
+so with arXiv and Show HN second it falls back to a plain Drop more often.
+The scoring half is in `voice-and-selection.md`.

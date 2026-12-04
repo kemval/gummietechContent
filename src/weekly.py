@@ -63,8 +63,11 @@ POSTS_DIR = REPO_ROOT / "posts"
 CREDIT = ("source_url", "doi", "attribution", "peer_reviewed", "announcement",
           "news_report", "incident_report")
 
-# draft.PRIORITY_BEATS, restated rather than imported: draft.py pulls in the
-# LLM clients and gspread, and this runs before pip install. Posts drafted
+# Every technology beat a published Drop may carry: draft.PRIORITY_BEATS plus
+# the automation, robotics and engineering it moved to SECONDARY_BEATS on
+# 2026-12-04 (a published one is still worth explaining). Restated rather
+# than imported: draft.py pulls in the LLM clients and gspread, and this
+# runs before pip install. Posts drafted
 # before score.py named a beat have none, so the signal colorway — AI,
 # computing, software, robotics — stands in for it.
 TECH_BEATS = frozenset({"ai", "software", "security", "automation", "robotics",
