@@ -485,8 +485,10 @@ def main() -> int:
     print(f"\nScored {scored} of {len(pending)} · {verb} {queued} "
           f"at or above {THRESHOLD}")
     if scored < len(pending):
-        print(f"{len(pending) - scored} item(s) came back unscored and are "
-              "still 'new' — they'll be retried on the next run.")
+        print(f"{len(pending) - scored} item(s) came back unscored and keep "
+              "their old status and score — "
+              + ("run --rescore again for them." if args.rescore
+                 else "they'll be retried on the next run."))
     return 0
 
 
