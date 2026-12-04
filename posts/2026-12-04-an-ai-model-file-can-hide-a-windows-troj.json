@@ -1,0 +1,50 @@
+{
+  "post_type": "breakdown",
+  "domain": "AI security",
+  "colorway": "bloom",
+  "hook": "An AI model file can hide a Windows trojan after its weights.",
+  "the_question": "Two Hugging Face models from one account loaded normally. Malspark says each also hid a Windows trojan.",
+  "the_intuition": "It seems a model file is only numbers, so downloading one cannot run anything.",
+  "mechanism": [
+    "The header says where model data ends. Runtimes read only that, so a program appended after the last tensor is never read.",
+    "Mir2k appended a Windows program, plain in one model and compressed in the other. Scanners reading only the last few kilobytes see nothing.",
+    "Days later, Mir2k rewrote each chat template, the text added to every prompt. Replies began with a PowerShell line that unpacks it if run."
+  ],
+  "why_it_matters": "Treat any command a model suggests as untrusted, Malspark advises. It links gguf-radar, an open-source scanner that never runs the file.",
+  "the_catch": "This is Malspark's own announcement, not a peer-reviewed study. Download counts are not people, and the second stage of one campaign was not recovered.",
+  "caption": "Malspark says two Hugging Face models carried a Windows trojan appended after their weights, where loaders never read. Days later, a rewritten chat template made each model open its replies with a command that unpacks it. The download alone held the program; running the command was the trigger. Do you scan model files before running them, or trust the download?",
+  "keywords": [
+    "GGUF",
+    "Hugging Face",
+    "malware",
+    "chat template",
+    "AI supply chain"
+  ],
+  "hashtags": [
+    "#ai",
+    "#cybersecurity",
+    "#huggingface",
+    "#howitworks",
+    "#gummietech"
+  ],
+  "alt_text": "An eight-slide carousel explaining how malware hid in GGUF model files on Hugging Face: a program appended after the last tensor is never read by runtimes, scanners checking only the file's last kilobytes miss it, and a rewritten chat template later made the model print a PowerShell line that unpacks it. Based on Malspark's own write-up.",
+  "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+  "attribution": "Malspark",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "security",
+  "es": {
+    "domain": "seguridad de IA",
+    "hook": "Un archivo de modelo de IA puede ocultar un troyano de Windows después de los pesos",
+    "the_question": "Dos modelos de Hugging Face de una misma cuenta se cargaron normalmente. Malspark afirma que cada uno también ocultó un troyano de Windows",
+    "the_intuition": "Parece que un archivo de modelo solo contiene números, por lo que descargarlo no puede ejecutar nada",
+    "mechanism": [
+      "El encabezado indica dónde termina la información del modelo. Los entornos de ejecución leen solo esa parte, de modo que un programa añadido después del último tensor nunca se lee",
+      "Mir2k añadió un programa de Windows, sin comprimir en un modelo y comprimido en el otro. Los escáneres que leen solo los últimos kilobytes no detectan nada",
+      "Días después, Mir2k reescribió cada plantilla de chat, añadiendo texto a cada solicitud. Las respuestas empezaron con una línea de PowerShell que lo descomprime si se ejecuta"
+    ],
+    "why_it_matters": "Malspark aconseja tratar cualquier comando que sugiera un modelo como no confiable y enlaza gguf‑radar, un escáner de código abierto que nunca ejecuta el archivo",
+    "the_catch": "Se trata del propio anuncio de Malspark, no de un estudio revisado por pares. Los conteos de descargas no representan a personas, y la segunda fase de una campaña no fue recuperada",
+    "_en": "f0aebb84fa186ae1"
+  }
+}
