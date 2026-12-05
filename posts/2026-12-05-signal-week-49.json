@@ -5,7 +5,7 @@
   "hook": "You can stop your Google searches training AI — plus 4 more",
   "items": [
     {
-      "claim": "You can keep Search history on but stop it training AI models",
+      "claim": "Google is rolling out a way to keep Search history on but opt future activity out of AI training",
       "attribution": "Google AI Blog (2026)",
       "source_url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
       "peer_reviewed": false,
@@ -29,15 +29,15 @@
       "beat": "ai"
     },
     {
-      "claim": "Chrome will stop trusting ECDSA P-256 CA certificates after March 15, 2027",
-      "attribution": "Hacker News (2026)",
+      "claim": "Chrome plans to stop trusting ECDSA P-256 CA keys from March 15, 2027",
+      "attribution": "Google Security Blog (2026)",
       "source_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
       "peer_reviewed": false,
       "announcement": true,
       "beat": "security"
     },
     {
-      "claim": "Invisispeech tooth clip lets you speak by turning mouth vibrations into text",
+      "claim": "Invisispeech tooth clip turns mouth vibrations into text commands — 50 fixed phrases in tests",
       "attribution": "Jiang et al., Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology (2026)",
       "source_url": "https://newatlas.com/wearables/invisispeech-tooth-sensor-silent-speech-ai/",
       "doi": "10.1145/3830398.3830550",
@@ -45,7 +45,7 @@
       "beat": "computing"
     }
   ],
-  "caption": "Google now lets you keep your search history private from AI training, while Chrome tightens its security. New malware can watch your screen silently, and a tiny tooth clip can turn your whispers into text. Which feature would you try first, silent speech or AI‑free search?",
+  "caption": "Google now lets you keep your search history private from AI training, while Chrome tightens its security. New malware can watch your screen silently, and a tooth clip can turn silent mouth movements into text commands. Which feature would you try first, silent speech or AI‑free search?",
   "keywords": [
     "search privacy",
     "android malware",
@@ -59,17 +59,17 @@
     "#ai",
     "#gummietech"
   ],
-  "alt_text": "Five slides list: you can keep Google search data out of AI training; TZRat can livestream screens silently; MedGemma 2 E4B runs offline on phones; Chrome will stop trusting ECDSA P‑256 certificates after March 15 2027; Invisispeech tooth clip turns mouth vibrations into text.",
+  "alt_text": "Five slides list: Google is rolling out a way to opt future search activity out of AI training; TZRat can livestream screens silently; MedGemma 2 E4B runs offline on phones; Chrome plans to stop trusting ECDSA P‑256 CA keys from March 15 2027; Invisispeech tooth clip turns silent mouth vibrations into text commands.",
   "es": {
     "domain": "señal tecnológica",
-    "hook": "Puedes evitar que tus búsquedas en Google entrenen IA — y 4 más",
+    "hook": "Puedes evitar que tus búsquedas en Google entrenen IA — y 4 cosas más",
     "items": [
-      "Historial de búsqueda: puedes mantenerlo activado pero evitar que entrene modelos de IA",
-      "TZRat: puede transmitir en vivo la pantalla del teléfono sin ningún aviso ni indicador",
-      "MedGemma 2 E4B: funciona totalmente sin conexión en teléfonos inteligentes, tabletas y portátiles",
-      "Chrome: dejará de confiar en los certificados CA ECDSA P-256 a partir del 15 de marzo de 2027",
-      "Invisispeech: te permite hablar con un clip dental que convierte las vibraciones de la boca en texto"
+      "Google: está implementando una forma de mantener activado el historial de búsqueda y excluir la actividad futura del entrenamiento de IA",
+      "TZRat: puede transmitir en vivo la pantalla de un teléfono sin ningún aviso ni indicador",
+      "MedGemma 2 E4B: funciona totalmente sin conexión en smartphones, tabletas y portátiles",
+      "Chrome: planea dejar de confiar en claves CA ECDSA P‑256 a partir del 15 de marzo de 2027",
+      "Invisispeech: clip dental convierte las vibraciones de la boca en comandos de texto — 50 frases fijas en pruebas"
     ],
-    "_en": "7646c315d1bf3223"
+    "_en": "b31b782137288aa6"
   }
 }
