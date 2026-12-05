@@ -1,0 +1,80 @@
+{
+  "post_type": "signal",
+  "domain": "Google roundup",
+  "colorway": "signal",
+  "hook": "Gemini 4 Live’s first reply takes 0.39 s — plus 4 more",
+  "items": [
+    {
+      "claim": "Gemini 4 Live replies in 0.39 s, >3× faster than Gemini 3.8.",
+      "attribution": "The Decoder (2026)",
+      "source_url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Gemini 4 Live Translate scores 0.64 on Google's AutoMQM test, up from Gemini 3.5's 0.54.",
+      "attribution": "Ars Technica (2026)",
+      "source_url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Android 17 QPR2 fixes 85 flaws, including one Critical and three High-rated remote-code bugs.",
+      "attribution": "Malwarebytes Labs (2026)",
+      "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/android-17-update-fixes-flaws-that-require-no-user-interaction",
+      "cve": "CVE-2026-59024",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Cato's ReLeak showed zero-click emails could steal Microsoft 365 Copilot data; Microsoft has patched it.",
+      "attribution": "BleepingComputer (2026)",
+      "source_url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Android 17 adds foldable multitasking handle for quicker split‑screen.",
+      "attribution": "Ars Technica (2026)",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/december-android-drop-brings-expanded-theme-colors-family-link-improvements-and-more/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    }
+  ],
+  "caption": "Google’s new Gemini 4 Live model can start answering you in under half a second. Android 17 also patches 85 security flaws and adds a foldable multitasking handle. Which speed boost matters more to you, voice replies or phone security?",
+  "keywords": [
+    "Gemini 4 Live",
+    "Android 17 security",
+    "zero-click attacks",
+    "real-time translation",
+    "foldable multitasking"
+  ],
+  "hashtags": [
+    "#ai",
+    "#android",
+    "#cybersecurity",
+    "#gummietech"
+  ],
+  "alt_text": "Five slides on solid backgrounds list: Gemini 4 Live replies in 0.39 s; Gemini 4 Live Translate scores 0.64 on Google's AutoMQM test, up from Gemini 3.5's 0.54; Android 17 QPR2 fixes 85 flaws, including one Critical and three High-rated remote-code bugs; Cato's ReLeak showed zero-click emails could steal Microsoft 365 Copilot data, and Microsoft has patched it; Android 17 adds foldable multitasking handle for quicker split‑screen.",
+  "es": {
+    "domain": "resumen de Google",
+    "hook": "La primera respuesta de Gemini 4 Live tarda 0,39 s — y 4 más",
+    "items": [
+      "Gemini 4 Live: responde en 0,39 s, más de 3 veces más rápido que Gemini 3.8.",
+      "Gemini 4 Live Translate: obtiene 0,64 en la prueba AutoMQM de Google, frente a 0,54 de Gemini 3.5.",
+      "Android 17 QPR2: corrige 85 fallas, incluida una vulnerabilidad crítica y tres de alta gravedad de código remoto.",
+      "Cato's ReLeak: demostró que correos electrónicos sin interacción pueden robar datos de Microsoft 365 Copilot; Microsoft ya lo ha parcheado.",
+      "Android 17: añade un control de multitarea plegable para dividir la pantalla más rápido."
+    ],
+    "_en": "bfec3e984e978c43"
+  },
+  "rejected": {
+    "at": "2026-12-05",
+    "reason": ""
+  }
+}

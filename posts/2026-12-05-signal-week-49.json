@@ -1,76 +1,75 @@
 {
   "post_type": "signal",
-  "domain": "Google roundup",
+  "domain": "Tech Signal",
   "colorway": "signal",
-  "hook": "Gemini 4 Live’s first reply takes 0.39 s — plus 4 more",
+  "hook": "You can stop your Google searches training AI — plus 4 more",
   "items": [
     {
-      "claim": "Gemini 4 Live replies in 0.39 s, >3× faster than Gemini 3.8.",
-      "attribution": "The Decoder (2026)",
-      "source_url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/",
+      "claim": "You can keep Search history on but stop it training AI models",
+      "attribution": "Google AI Blog (2026)",
+      "source_url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
       "peer_reviewed": false,
-      "news_report": true,
+      "announcement": true,
       "beat": "ai"
     },
     {
-      "claim": "Gemini 4 Live Translate scores 0.64 on Google's AutoMQM test, up from Gemini 3.5's 0.54.",
-      "attribution": "Ars Technica (2026)",
-      "source_url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
-      "peer_reviewed": false,
-      "news_report": true,
-      "beat": "ai"
-    },
-    {
-      "claim": "Android 17 QPR2 fixes 85 flaws, including one Critical and three High-rated remote-code bugs.",
-      "attribution": "Malwarebytes Labs (2026)",
-      "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/android-17-update-fixes-flaws-that-require-no-user-interaction",
-      "cve": "CVE-2026-59024",
-      "peer_reviewed": false,
-      "news_report": true,
-      "beat": "security"
-    },
-    {
-      "claim": "Cato's ReLeak showed zero-click emails could steal Microsoft 365 Copilot data; Microsoft has patched it.",
+      "claim": "TZRat can livestream a phone’s screen without any prompt or indicator",
       "attribution": "BleepingComputer (2026)",
-      "source_url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "security"
     },
     {
-      "claim": "Android 17 adds foldable multitasking handle for quicker split‑screen.",
-      "attribution": "Ars Technica (2026)",
-      "source_url": "https://arstechnica.com/gadgets/2026/12/december-android-drop-brings-expanded-theme-colors-family-link-improvements-and-more/",
+      "claim": "MedGemma 2 E4B runs fully offline on smartphones, tablets, laptops",
+      "attribution": "The Decoder (2026)",
+      "source_url": "https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers/",
       "peer_reviewed": false,
       "news_report": true,
-      "beat": "software"
+      "beat": "ai"
+    },
+    {
+      "claim": "Chrome will stop trusting ECDSA P-256 CA certificates after March 15, 2027",
+      "attribution": "Hacker News (2026)",
+      "source_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Invisispeech tooth clip lets you speak by turning mouth vibrations into text",
+      "attribution": "Jiang et al., Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology (2026)",
+      "source_url": "https://newatlas.com/wearables/invisispeech-tooth-sensor-silent-speech-ai/",
+      "doi": "10.1145/3830398.3830550",
+      "peer_reviewed": true,
+      "beat": "computing"
     }
   ],
-  "caption": "Google’s new Gemini 4 Live model can start answering you in under half a second. Android 17 also patches 85 security flaws and adds a foldable multitasking handle. Which speed boost matters more to you, voice replies or phone security?",
+  "caption": "Google now lets you keep your search history private from AI training, while Chrome tightens its security. New malware can watch your screen silently, and a tiny tooth clip can turn your whispers into text. Which feature would you try first, silent speech or AI‑free search?",
   "keywords": [
-    "Gemini 4 Live",
-    "Android 17 security",
-    "zero-click attacks",
-    "real-time translation",
-    "foldable multitasking"
+    "search privacy",
+    "android malware",
+    "offline AI",
+    "chrome security",
+    "silent speech"
   ],
   "hashtags": [
+    "#privacy",
+    "#malware",
     "#ai",
-    "#android",
-    "#cybersecurity",
     "#gummietech"
   ],
-  "alt_text": "Five slides on solid backgrounds list: Gemini 4 Live replies in 0.39 s; Gemini 4 Live Translate scores 0.64 on Google's AutoMQM test, up from Gemini 3.5's 0.54; Android 17 QPR2 fixes 85 flaws, including one Critical and three High-rated remote-code bugs; Cato's ReLeak showed zero-click emails could steal Microsoft 365 Copilot data, and Microsoft has patched it; Android 17 adds foldable multitasking handle for quicker split‑screen.",
+  "alt_text": "Five slides list: you can keep Google search data out of AI training; TZRat can livestream screens silently; MedGemma 2 E4B runs offline on phones; Chrome will stop trusting ECDSA P‑256 certificates after March 15 2027; Invisispeech tooth clip turns mouth vibrations into text.",
   "es": {
-    "domain": "resumen de Google",
-    "hook": "La primera respuesta de Gemini 4 Live tarda 0,39 s — y 4 más",
+    "domain": "señal tecnológica",
+    "hook": "Puedes evitar que tus búsquedas en Google entrenen IA — y 4 más",
     "items": [
-      "Gemini 4 Live: responde en 0,39 s, más de 3 veces más rápido que Gemini 3.8.",
-      "Gemini 4 Live Translate: obtiene 0,64 en la prueba AutoMQM de Google, frente a 0,54 de Gemini 3.5.",
-      "Android 17 QPR2: corrige 85 fallas, incluida una vulnerabilidad crítica y tres de alta gravedad de código remoto.",
-      "Cato's ReLeak: demostró que correos electrónicos sin interacción pueden robar datos de Microsoft 365 Copilot; Microsoft ya lo ha parcheado.",
-      "Android 17: añade un control de multitarea plegable para dividir la pantalla más rápido."
+      "Historial de búsqueda: puedes mantenerlo activado pero evitar que entrene modelos de IA",
+      "TZRat: puede transmitir en vivo la pantalla del teléfono sin ningún aviso ni indicador",
+      "MedGemma 2 E4B: funciona totalmente sin conexión en teléfonos inteligentes, tabletas y portátiles",
+      "Chrome: dejará de confiar en los certificados CA ECDSA P-256 a partir del 15 de marzo de 2027",
+      "Invisispeech: te permite hablar con un clip dental que convierte las vibraciones de la boca en texto"
     ],
-    "_en": "bfec3e984e978c43"
+    "_en": "7646c315d1bf3223"
   }
 }
