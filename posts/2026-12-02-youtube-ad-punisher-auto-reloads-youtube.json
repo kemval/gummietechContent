@@ -40,5 +40,8 @@
     "the_catch": "El soporte para Safari es experimental y puede no funcionar de forma fiable",
     "_en": "9284bc6375f91386"
   },
-  "published_at": "2026-12-02"
+  "published_at": "2026-12-02",
+  "metrics": {
+    "asked_at": "2026-12-05"
+  }
 }
