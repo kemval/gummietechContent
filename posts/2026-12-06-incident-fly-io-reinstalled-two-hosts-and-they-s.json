@@ -29,7 +29,7 @@
   ],
   "alt_text": "Incident report slide about Fly.io reinstalled hosts that reused old Machine IDs, leaving some new Machines stuck in pending.",
   "source_url": "https://fly.io/infra-log/duplicate-machine-ids/",
-  "attribution": "Fly.io, “Two reinstalled hosts handed out duplicate Machine IDs”, 27 Nov 2026",
+  "attribution": "Fly.io, “Two reinstalled hosts handed out duplicate Machine IDs”, 29 Oct 2026",
   "peer_reviewed": false,
   "incident_report": true,
   "es": {
