@@ -1,0 +1,49 @@
+{
+  "post_type": "incident",
+  "domain": "Cloud infrastructure",
+  "colorway": "bloom",
+  "hook": "Fly.io reinstalled two hosts, and they started reusing old Machine IDs.",
+  "what_broke": "For roughly two weeks, some Machines created on two hosts in DFW never started. Creates timed out with a 408.",
+  "timeline": [
+    "Months earlier: Both hosts handed out Machine IDs built from their node ID and a counter.",
+    "At reinstall: Wiped state databases reset the counters to zero. Fly.io forgot to assign fresh node IDs.",
+    "Roughly two weeks: A recycled ID held by a Machine elsewhere failed the ownership check. Creates retried about 8 minutes, then the API gave up."
+  ],
+  "root_cause": "IDs combine a host's node ID and a counter. The reinstall reset the counters, but both hosts kept their old node IDs.",
+  "the_fix": "Fly.io drained both hosts and gave them fresh node IDs. Its orchestrator flyd now refuses to start if another database claimed its node ID.",
+  "the_catch": "No two running Machines ever shared an ID. Existing Machines kept running; only creates got stuck, and not every stuck one was necessarily a collision.",
+  "caption": "Two servers were wiped and reinstalled, and one missing step meant their counters started over and old IDs came back. Fly.io's own write-up says a checklist was not enough, so it built a guard into its orchestrator. When something breaks at work, is it usually a missed step or a bad design?",
+  "keywords": [
+    "Fly.io",
+    "Machine IDs",
+    "node ID",
+    "flyd",
+    "ownership check"
+  ],
+  "hashtags": [
+    "#incidentreport",
+    "#postmortem",
+    "#devops",
+    "#infrastructure",
+    "#gummietech"
+  ],
+  "alt_text": "Incident report slide about Fly.io reinstalled hosts that reused old Machine IDs, leaving some new Machines stuck in pending.",
+  "source_url": "https://fly.io/infra-log/duplicate-machine-ids/",
+  "attribution": "Fly.io, “Two reinstalled hosts handed out duplicate Machine IDs”, 27 Nov 2026",
+  "peer_reviewed": false,
+  "incident_report": true,
+  "es": {
+    "domain": "infraestructura en la nube",
+    "hook": "Fly.io reinstaló dos hosts y comenzaron a reutilizar IDs de máquina antiguos",
+    "what_broke": "Durante aproximadamente dos semanas, algunas máquinas creadas en dos hosts en DFW nunca se iniciaron. Los intentos de creación expiraron con un error 408",
+    "timeline": [
+      "Meses antes: ambos hosts asignaban IDs de máquina construidos a partir de su ID de nodo y un contador",
+      "Al reinstalar: las bases de datos de estado borradas restablecieron los contadores a cero. Fly.io olvidó asignar nuevos IDs de nodo",
+      "Aproximadamente dos semanas: un ID reciclado que estaba en una máquina en otro lugar falló la verificación de propiedad. Los intentos de creación se reintentaron durante unos 8 minutos, y luego la API abandonó"
+    ],
+    "root_cause": "Los IDs combinan el ID de nodo de un host con un contador. La reinstalación restableció los contadores, pero ambos hosts conservaron sus antiguos IDs de nodo",
+    "the_fix": "Fly.io drenó ambos hosts y les asignó nuevos IDs de nodo. Su orquestador flyd ahora rechaza iniciar si otra base de datos ya ha reclamado su ID de nodo",
+    "the_catch": "Ninguna máquina en ejecución llegó a compartir un ID. Las máquinas existentes continuaron funcionando; solo los intentos de creación se bloquearon, y no todos los bloqueos fueron necesariamente colisiones",
+    "_en": "9b225bcbfc14e02f"
+  }
+}
