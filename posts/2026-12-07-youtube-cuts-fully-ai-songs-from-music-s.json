@@ -2,7 +2,7 @@
   "post_type": "drop",
   "domain": "music streaming",
   "colorway": "signal",
-  "hook": "YouTube will stop paying royalties on fully AI songs.",
+  "hook": "YouTube cuts fully AI songs from music subscription payouts.",
   "hooks": [
     "YouTube will stop paying royalties on fully AI songs.",
     "YouTube now blocks AI‑only tracks from payouts and flags voice‑mimicry.",
@@ -10,7 +10,7 @@
   ],
   "what_happened": "YouTube will exclude fully AI songs from subscription payouts and is launching a tool that scans for AI‑generated voice mimics of artists.",
   "why_it_matters": "Money shifts to human artists, and participating artists can request takedowns of AI copies of their voice.",
-  "the_catch": "The definition of “fully AI” is vague, so enforcement may be inconsistent.",
+  "the_catch": "YouTube's announcement doesn't define “fully AI”, which The Decoder calls vague.",
   "caption": "YouTube announced it will stop paying subscription royalties on fully AI‑generated songs and is adding a tool to detect AI‑mimicked vocals. Human or AI?",
   "keywords": [
     "YouTube",
@@ -31,11 +31,11 @@
   "beat": "ai",
   "picked_because": "Without this change, listeners and creators would keep seeing AI‑generated songs siphon subscription revenue that should go to human artists, and platforms would lack tools to detect voice‑mimicry.",
   "es": {
-    "domain": "streaming musical",
-    "hook": "YouTube dejará de pagar regalías por canciones totalmente generadas por IA.",
-    "what_happened": "YouTube excluirá las canciones totalmente generadas por IA de los pagos de suscripción y lanzará una herramienta que escaneará imitaciones de voz de artistas creadas por IA.",
-    "why_it_matters": "El dinero pasará a los artistas humanos y los artistas participantes podrán solicitar la eliminación de copias de sus voces generadas por IA.",
-    "the_catch": "La definición de «totalmente IA» es vaga, por lo que su aplicación podría ser inconsistente.",
-    "_en": "ce26d360b0402551"
+    "domain": "streaming de música",
+    "hook": "YouTube excluye de los pagos por suscripción de música las canciones totalmente generadas por IA",
+    "what_happened": "YouTube excluirá de los pagos por suscripción de música las canciones totalmente generadas por IA y está lanzando una herramienta que escanea imitaciones de voz de artistas generadas por IA",
+    "why_it_matters": "El dinero se traslada a los artistas humanos, y los artistas participantes pueden solicitar la eliminación de copias de su voz generadas por IA",
+    "the_catch": "El anuncio de YouTube no define qué significa «totalmente IA», lo que The Decoder califica de vago",
+    "_en": "8ff8981906b66673"
   }
 }
