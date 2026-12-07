@@ -1,0 +1,41 @@
+{
+  "post_type": "drop",
+  "domain": "music streaming",
+  "colorway": "signal",
+  "hook": "YouTube will stop paying royalties on fully AI songs.",
+  "hooks": [
+    "YouTube will stop paying royalties on fully AI songs.",
+    "YouTube now blocks AI‑only tracks from payouts and flags voice‑mimicry.",
+    "The change shows YouTube is shifting money toward human musicians."
+  ],
+  "what_happened": "YouTube will exclude fully AI songs from subscription payouts and is launching a tool that scans for AI‑generated voice mimics of artists.",
+  "why_it_matters": "More royalties go to human creators and artists can request takedowns of AI voice copies.",
+  "the_catch": "The definition of “fully AI” is vague, so enforcement may be inconsistent.",
+  "caption": "YouTube announced it will stop paying subscription royalties on fully AI‑generated songs and is adding a tool to detect AI‑mimicked vocals. Human or AI?",
+  "keywords": [
+    "YouTube",
+    "AI music",
+    "royalties"
+  ],
+  "hashtags": [
+    "#youtube",
+    "#aimusic",
+    "#royalties",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that YouTube will stop paying royalties on fully AI songs and adds a detection tool for AI‑mimicked vocals.",
+  "source_url": "https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/",
+  "attribution": "The Decoder",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "ai",
+  "picked_because": "Without this change, listeners and creators would keep seeing AI‑generated songs siphon subscription revenue that should go to human artists, and platforms would lack tools to detect voice‑mimicry.",
+  "es": {
+    "domain": "streaming de música",
+    "hook": "YouTube dejará de pagar regalías por canciones totalmente generadas por IA",
+    "what_happened": "YouTube excluirá las canciones totalmente generadas por IA de los pagos por suscripción y está lanzando una herramienta que escanea imitaciones de voz de artistas generadas por IA",
+    "why_it_matters": "Más regalías irán a los creadores humanos y los artistas podrán solicitar la eliminación de copias de voces generadas por IA",
+    "the_catch": "La definición de «totalmente IA» es vaga, por lo que su aplicación podría ser inconsistente",
+    "_en": "8f984dd1cea2ad3c"
+  }
+}
