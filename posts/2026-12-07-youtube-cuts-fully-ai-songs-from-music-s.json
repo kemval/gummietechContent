@@ -9,7 +9,7 @@
     "The change shows YouTube is shifting money toward human musicians."
   ],
   "what_happened": "YouTube will exclude fully AI songs from subscription payouts and is launching a tool that scans for AI‑generated voice mimics of artists.",
-  "why_it_matters": "More royalties go to human creators and artists can request takedowns of AI voice copies.",
+  "why_it_matters": "Money shifts to human artists, and participating artists can request takedowns of AI copies of their voice.",
   "the_catch": "The definition of “fully AI” is vague, so enforcement may be inconsistent.",
   "caption": "YouTube announced it will stop paying subscription royalties on fully AI‑generated songs and is adding a tool to detect AI‑mimicked vocals. Human or AI?",
   "keywords": [
@@ -31,11 +31,11 @@
   "beat": "ai",
   "picked_because": "Without this change, listeners and creators would keep seeing AI‑generated songs siphon subscription revenue that should go to human artists, and platforms would lack tools to detect voice‑mimicry.",
   "es": {
-    "domain": "streaming de música",
-    "hook": "YouTube dejará de pagar regalías por canciones totalmente generadas por IA",
-    "what_happened": "YouTube excluirá las canciones totalmente generadas por IA de los pagos por suscripción y está lanzando una herramienta que escanea imitaciones de voz de artistas generadas por IA",
-    "why_it_matters": "Más regalías irán a los creadores humanos y los artistas podrán solicitar la eliminación de copias de voces generadas por IA",
-    "the_catch": "La definición de «totalmente IA» es vaga, por lo que su aplicación podría ser inconsistente",
-    "_en": "8f984dd1cea2ad3c"
+    "domain": "streaming musical",
+    "hook": "YouTube dejará de pagar regalías por canciones totalmente generadas por IA.",
+    "what_happened": "YouTube excluirá las canciones totalmente generadas por IA de los pagos de suscripción y lanzará una herramienta que escaneará imitaciones de voz de artistas creadas por IA.",
+    "why_it_matters": "El dinero pasará a los artistas humanos y los artistas participantes podrán solicitar la eliminación de copias de sus voces generadas por IA.",
+    "the_catch": "La definición de «totalmente IA» es vaga, por lo que su aplicación podría ser inconsistente.",
+    "_en": "ce26d360b0402551"
   }
 }
