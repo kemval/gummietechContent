@@ -45,5 +45,6 @@
     "the_fix": "Fly.io drenó ambos hosts y les asignó nuevos IDs de nodo. Su orquestador flyd ahora rechaza iniciar si otra base de datos ya ha reclamado su ID de nodo",
     "the_catch": "Ninguna máquina en ejecución llegó a compartir un ID. Las máquinas existentes continuaron funcionando; solo los intentos de creación se bloquearon, y no todos los bloqueos fueron necesariamente colisiones",
     "_en": "9b225bcbfc14e02f"
-  }
+  },
+  "published_at": "2026-12-06"
 }
