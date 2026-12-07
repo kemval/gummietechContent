@@ -38,7 +38,7 @@ on:
       kind:
         description: Which post to write.
         type: choice
-        options: [glossary, breakdown, reference, incident, guide]
+        options: [glossary, breakdown, reference, incident, guide, kit]
         required: true
       force:
         description: >
@@ -200,8 +200,9 @@ jobs:
               }
             }
 
-      # A reference needs a model whose weights anyone can download, and a
-      # guide a free tool, and some weeks no candidate has either: on
+      # A reference needs a model whose weights anyone can download, a
+      # guide a free tool, and a kit tools whose makers' pages can be read,
+      # and some weeks no candidate has any: on
       # 2026-11-29 the writer, rightly, wrote nothing and the run failed,
       # leaving Sunday empty. A scheduled Sunday then tells an incident
       # instead — any Sunday kind fills the slot (weekly.KINDS). A
@@ -209,7 +210,7 @@ jobs:
       # when it has no subject either.
       - name: Fall back to the incident
         id: fallback
-        if: github.event_name == 'schedule' && (env.KIND == 'reference' || env.KIND == 'guide')
+        if: github.event_name == 'schedule' && (env.KIND == 'reference' || env.KIND == 'guide' || env.KIND == 'kit')
         run: |
           if [ -s /tmp/weekly/draft.json ]; then
             echo "used=false" >> "$GITHUB_OUTPUT"

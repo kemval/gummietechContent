@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>gummietech — Kit</title>
+<style>
+{% include 'slides.css' %}
+.tool-name { font-family: var(--display); font-weight: 800; font-size: 104px;
+             line-height: 1; letter-spacing: -0.02em; margin: 0 0 36px; }
+.tool-free { margin-top: 34px; }
+</style>
+</head>
+<body style="--lead: var(--{{ lead }})" data-palette="{{ lead }} {{ support }}">
+{#
+   Sunday's "Kit for…": cover → what it's for → one slide per tool (3–5)
+   → the catch → CTA. Seven to nine slides; the count follows `tools`, as a
+   Step by step's follows its steps.
+
+   Each tool is "Name: line" (formats.PAIR) and carries its own credit, as
+   a Signal item does: a kit has one maker per tool, and a reader saving one
+   slide must see whose tool it is. The line ends on "Free: …", which is set
+   on a line of its own because what the free plan covers is the claim this
+   format makes and the one the fact-check reads against the maker's page.
+#}
+{% import 'slide_parts.html' as parts with context %}
+{% set tools = tools or [] %}
+{% set n = 4 + tools|length %}
+{% set fields = rhythm(n) %}
+
+<!-- 1. COVER -->
+{{ parts.cover("kit", n, fields[0], [
+     ("domain", domain, false),
+     ("tools", tools|length ~ " free tools, all linked", false)]) }}
+
+<!-- 2. WHAT IT'S FOR — the rest slide -->
+<div class="slide {{ fields[1] }}" id="slide-2"><div class="frame">
+  {{ parts.corners("kit", 2, n, domain) }}
+  <div class="body top">
+    {{ parts.sec(1, t("What it's for", "Para qué")) }}
+    <p class="text display">{{ parts.boxed(what_for) }}</p>
+  </div>
+  <div class="giant ghost" aria-hidden="true" data-anchor="bottom">{{ t("(free)", "(gratis)") }}</div>
+</div></div>
+
+<!-- 3..n-2. ONE TOOL PER SLIDE -->
+{% for tool in tools %}
+{% set at = loop.index + 2 %}{% set current = loop.index %}
+{% set name, line = tool.tool.split(PAIR, 1) %}
+{% set what, sep, free = line.partition(" Free: ") %}
+<div class="slide {{ fields[at - 1] }}" id="slide-{{ at }}"><div class="frame">
+  {{ parts.corners("kit", at, n, "the kit") }}
+  <div class="body top">
+    {{ parts.sec(2, t("The kit", "El kit")) }}
+    <div class="steps">{% for _ in tools %}<i class="{{ 'on' if loop.index <= current }}"></i>{% endfor %}</div>
+    <h2 class="tool-name">{{ name|typeset }}</h2>
+    <p class="text">{{ what|typeset }}</p>
+    {% if sep %}<p class="text tool-free"><b>Free:</b> {{ free|typeset }}</p>{% endif %}
+    <dl class="credit"><dt>[source]</dt><dd>{{ tool.attribution }}</dd></dl>
+  </div>
+  <div class="giant ghost" aria-hidden="true" data-anchor="bottom">{{ "%02d"|format(loop.index) }}</div>
+</div></div>
+{% endfor %}
+
+<!-- THE CATCH — the dark slide -->
+{{ parts.catch("kit", n - 1, n, fields[n - 2], 3, t("The catch", "El detalle")) }}
+
+<!-- CTA + SOURCES -->
+{{ parts.follow("kit", n, fields[n - 1], [("sources", tools|length ~ " makers, all linked")]) }}
+
+<script>
+{% include 'slides_layout.js' %}
+</script>
+</body>
+</html>

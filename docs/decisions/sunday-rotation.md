@@ -199,8 +199,43 @@ runnable tool. It could not (above), so the tool got a format of its own.
   reference.
 - **`posts/era-guide.json` is its fixture** in check.yml.
 
+## Kit for…, the fourth kind (2026-12-07)
+
+Hype Check and True or false? were what was left of phase 4. Shown other
+options, the owner picked "Kit for…": one everyday job ("lock down your
+accounts") and three to five free tools for it, one slide each. It is the
+format people save most, and it never runs out of subjects. The owner
+approved the slides from a rendered prototype, and with them three rules:
+the kit takes Hype Check's turn, Claude proposes the job and the tools,
+and each tool's own page is its source.
+
+- **A fourth Sunday kind, `kit`.** `scheduled()` takes turns over four ISO
+  weeks. Four, not five, and in this order, because week 50 (2026-12-13),
+  the first guide, stays a guide (50 is 2 modulo both 3 and 4); week 51 is
+  the first kit. Past Sundays moved slots on paper, so
+  `test_a_sunday_with_nothing_is_said_on_the_monday` now asks
+  `scheduled()` instead of naming the kind.
+- **Built on no post.** A guide's tool is in a published post; a kit's
+  five are not, and requiring that would leave it nothing to build on. So
+  its credit is per tool (`attribution`, `source_url`), as a Signal item's
+  is, and `formats.entries` gives the archive one source line per maker.
+- **Each tool is "Name: line", ending on "Free: …".** One prose string per
+  tool, because `key` names one field and translate.py, proof.py and the
+  archive read exactly that one. The PAIR split gives the name its line;
+  the "Free:" split gives the slide its bold line. What the free plan
+  covers is this format's claim, and plans change, so the fact-check
+  reads it against the maker's page as it is that day.
+- **Every tool is an announcement, by code.** `finish` sets
+  `peer_reviewed: false, announcement: true` on each, so nothing calls a
+  pricing page a preprint.
+- **No tool page twice.** `finish` refuses a tool page any earlier kit
+  used, rejected ones included, so the kits do not settle into the same
+  four favourites. Only dated files count: `posts/era-kit.json` is
+  check.yml's fixture, not a kit.
+- **It falls back to the incident too**, in the same workflow step.
+
 ## Not built yet
 
-Hype Check and True or false?, phase 4 of the 2026-10-12 plan. Each would
-be a third kind on weekday 6, and `scheduled()` already handles any number
-of kinds.
+True or false?, the last of phase 4. Hype Check was replaced by the kit.
+A fifth kind would move every Sunday's turn again; check the next promised
+one with `scheduled()` before adding it.

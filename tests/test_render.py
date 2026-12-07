@@ -118,6 +118,10 @@ MINIMAL = {
     "guide": {"what_it_does": "W 2x.", "steps": ["S1.", "S2.", "S3."],
               "the_catch": "C.", "source_post": "2026-09-01-the-example",
               "steps_source": "https://x.org/help"},
+    "kit": {"what_for": "W 2x.", "the_catch": "C.",
+            "tools": [{"tool": "T: Does it. Free: all of it.",
+                       "attribution": "A", "source_url": "https://x.org",
+                       "peer_reviewed": False, "announcement": True}]},
     "run": {"what_happened": "W.", "try_it": "A GPU 2x.", "why_it_matters": "Y.",
             "the_catch": "C.", "code_url": "https://github.com/a/b"},
 }

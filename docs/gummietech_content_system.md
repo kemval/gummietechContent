@@ -209,6 +209,12 @@ Sundays now take turns over three ISO weeks.
   listing (`steps_source`), and the fact-check reads each one against it.
 - **"You" is its voice.** wording.py's reader rule does not apply to it.
 
+**Kit for… was added 2026-12-07,** the fourth Sunday format, in Hype
+Check's place: one everyday job and three to five free tools for it, one
+slide each, each credited to its maker, each ending on what its free plan
+covers. Sundays now take turns over four ISO weeks; the first kit is
+2026-12-20.
+
 Settled by: saves and shares per post against the Drop's median, over the
 first four of each format.
 

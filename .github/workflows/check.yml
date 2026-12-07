@@ -90,7 +90,8 @@ jobs:
       # One fixture per carousel format: era.json is a five-slide Drop,
       # era-breakdown.json an eight-slide Breakdown, era-signal.json a
       # seven-slide Signal with five sources, era-guide.json an eight-slide
-      # Step by step. All four are undated, so the
+      # Step by step, era-kit.json an eight-slide Kit with four makers. All
+      # five are undated, so the
       # archive never publishes them, which is what makes them safe to render
       # on every push. A format with no fixture here is a format nothing
       # exercises until a person is waiting for it at the gate — which is
@@ -100,13 +101,13 @@ jobs:
       # and the reel smoke below already drives the moving backdrop's clock.
       - name: Render every format
         run: |
-          for post in era era-breakdown era-signal era-guide; do
+          for post in era era-breakdown era-signal era-guide era-kit; do
             python src/render.py "posts/$post.json" --outdir "/tmp/smoke-$post" --no-motion
           done
 
       - name: Proof every format
         run: |
-          for post in era era-breakdown era-signal era-guide; do
+          for post in era era-breakdown era-signal era-guide era-kit; do
             python src/proof.py "posts/$post.json"
           done
 
