@@ -92,7 +92,9 @@ give the sentence a subject, or address the reader.
 implanted"). The Spanish is full sentences: put the articles and verbs back.
 - A cheat sheet's "items" are each "Term: line". Keep that shape: the \
 Spanish term, a colon and a space, then the Spanish line — the archive \
-splits each item there to set the term bold.
+splits each item there to set the term bold. A kit's "tools" are each \
+"Name: line" the same way, and the line's "Free:" is "Gratis:"; a tool's \
+name stays as its maker writes it.
 - "solo" never takes an accent. A model size stays as written: "4B", not \
 "4 B".
 - Keep every claim exactly as strong as the English. Do not add, drop, soften \

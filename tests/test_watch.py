@@ -10,6 +10,7 @@ and the self-held fact-check were both post-mortems of.
 """
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -138,22 +139,25 @@ def test_a_sunday_with_nothing_is_said_on_the_monday(posts):
     """2026-10-18: the Sunday rotation had been planned on 2026-10-12 and
     never built, and that Sunday sent the status report alone with nothing
     to say a post was owed. A Sunday is the last day of its week, so the
-    within-the-week rule would never ask about it."""
+    within-the-week rule would never ask about it. Which kind that Sunday
+    owes moves with the rotation (the kit made it four on 2026-12-07), so
+    it is asked of weekly.scheduled(), not written down here."""
     directory, write = posts
+    kind = watch.scheduled(date(2026, 10, 18))
     report = Report("WATCH")
     watch.check_weekly("2026-10-18", report, directory)    # the Sunday itself
-    assert not findings(report, "reference")
+    assert not findings(report, kind)
     report = Report("WATCH")
     watch.check_weekly("2026-10-19", report, directory)    # Monday
-    assert findings(report, "reference")
+    assert findings(report, kind)
     report = Report("WATCH")
     watch.check_weekly("2026-10-20", report, directory)    # once, not daily
-    assert not findings(report, "reference")
+    assert not findings(report, kind)
 
     write("2026-10-18-reference-it-runs.json", post_type="reference")
     report = Report("WATCH")
     watch.check_weekly("2026-10-19", report, directory)
-    assert not findings(report, "reference")
+    assert not findings(report, kind)
 
 
 def test_sunday_owes_only_the_kind_whose_week_it_is(posts):

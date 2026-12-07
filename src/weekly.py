@@ -2,7 +2,7 @@
 """
 The weekly carousels Claude writes: Tuesday's glossary term, Thursday's
 Breakdown, and on Sunday, in turn by ISO week, "Can I run it?", the
-Incident Report or "Step by step". What weekly.yml decides in code, around
+Incident Report, "Step by step" or "Kit for…". What weekly.yml decides in code, around
 the one step a model does.
 
     python src/weekly.py due <kind>             # exit 0 if this week still owes one
@@ -14,7 +14,8 @@ the one step a model does.
 [menu] is a JSON file: the brief saves an incident's recent candidates
 there, and finish checks the pick and copies its credit from it.
 
-<kind> is a key of KINDS: glossary, breakdown, reference, incident or guide.
+<kind> is a key of KINDS: glossary, breakdown, reference, incident, guide
+or kit.
 
 Neither is drafted by draft.py's free-tier model. A definition and a
 mechanism are exactly where a model invents a confident one, and docs §4
@@ -30,7 +31,8 @@ model is decided here, before and after it writes:
     list; an incident is a recent post-mortem the writer picks from a list
     code fetched from feeds/incidents.yaml, or else the next evergreen row
     marked as one; a guide's tool is a recent published post, or Signal
-    item, the writer picks from a list
+    item, the writer picks from a list; a kit is built on no post, so what
+    code decides is which tools earlier kits already used
   - a repeated term, a missing field, a mechanism of the wrong length
   - the credit. source_url, doi, attribution, peer_reviewed,
     announcement and news_report are copied
@@ -96,6 +98,12 @@ BENCHMARK_LINES = (2, 3)
 GUIDE_STEPS = (3, 5)
 GUIDE_DAYS = 30
 
+# A kit's tools, one slide each: three is the least that is a kit, five the
+# most a reader swipes through. Each tool's line ends on what its free plan
+# covers, after KIT_FREE, which kit.html sets bold.
+KIT_TOOLS = (3, 5)
+KIT_FREE = " Free: "
+
 
 class Kind(NamedTuple):
     """One weekly carousel Claude writes.
@@ -108,7 +116,7 @@ class Kind(NamedTuple):
     weekday: int            # date.weekday(): Monday is 0
 
 
-SUNDAY = ("reference", "incident", "guide")
+SUNDAY = ("reference", "incident", "guide", "kit")
 
 KINDS: dict[str, Kind] = {
     "glossary":  Kind("term", ("term", "sheet"), 1),      # Tuesday
@@ -120,15 +128,17 @@ KINDS: dict[str, Kind] = {
     "reference": Kind("reference", SUNDAY, 6),
     "incident":  Kind("incident", SUNDAY, 6),
     "guide":     Kind("guide", SUNDAY, 6),
+    "kit":       Kind("kit", SUNDAY, 6),
 }
 
 
 def scheduled(day: date) -> str:
     """The kind written on this day, or "" for a day with none.
 
-    Three kinds share Sunday, and they take turns by ISO week, in KINDS
-    order: week 42 of 2026, the first Sunday with any, is a reference, and
-    week 48 is still one (42 and 48 are both 0 modulo 2 and 3). The gate in
+    Four kinds share Sunday, and they take turns by ISO week, in KINDS
+    order. 2026-12-07: the kit made it four, chosen so week 50 (2026-12-13),
+    the first guide, is still one (50 is 2 modulo 3 and 4); week 51 is the
+    first kit. Weeks 42 and 46 were references under three kinds. The gate in
     weekly.yml and watch.check_weekly() both ask here, so they agree about
     whose Sunday it is.
     """
@@ -181,7 +191,7 @@ def published(directory: Path) -> list[tuple[str, dict]]:
     return [(path.stem, post) for path, post in reversed(posts(directory))
             if post.get("published_at")
             and post.get("post_type") not in ("signal", "term", "sheet",
-                                              "reference")]
+                                              "reference", "kit")]
 
 
 def is_tech(post: dict) -> bool:
@@ -354,6 +364,26 @@ def guide_sources(today: date,
         elif post.get("post_type") in ("drop", "run") and fits(post, path.stem):
             found.append((path.stem, post))
     return found
+
+
+# ---------------------------------------------------------------- the kit
+
+def kit_tools(directory: Path = POSTS_DIR) -> dict[str, str]:
+    """Every tool page an earlier kit used, lowercased, with that kit's hook.
+
+    posts/rejected/ too, so a kit turned down at the gate does not come back
+    as next month's. A tool is a page, not a name: one maker's two products
+    are two tools, and the fact-check reads the page. Only dated files:
+    posts/era-kit.json is check.yml's fixture, not a kit, and would
+    otherwise bar its four tools from every real one.
+    """
+    return {str(e.get("source_url", "")).strip().lower(): str(p.get("hook", ""))
+            for folder in (directory, directory / "rejected")
+            for path, p in posts(folder)
+            if re.match(r"\d{4}-\d{2}-\d{2}", path.name)
+            and p.get("post_type") == "kit"
+            for e in p.get("tools") or [] if isinstance(e, dict)
+            and str(e.get("source_url", "")).strip()}
 
 
 def resolve(ref: str, directory: Path = POSTS_DIR) -> dict:
@@ -588,6 +618,13 @@ def brief(name: str, directory: Path = POSTS_DIR,
                 f"({rec.get('source_url', '')})" for ref, rec in found]
         return GUIDE_BRIEF.format(menu="\n".join(menu), lo=GUIDE_STEPS[0],
                                   hi=GUIDE_STEPS[1])
+    if name == "kit":
+        used = kit_tools(directory)
+        hooks = sorted(set(used.values()))
+        return KIT_BRIEF.format(
+            kits="\n".join(f"  - {h}" for h in hooks) or "  (none)",
+            used="\n".join(f"  - {u}" for u in sorted(used)) or "  (none)",
+            lo=KIT_TOOLS[0], hi=KIT_TOOLS[1], free=KIT_FREE.strip())
     if name == "incident":
         recent = recent_incidents(today or date.today(), directory)
         if menu is not None:
@@ -884,6 +921,58 @@ Then:
 Finish by printing the ref you built on, steps_source and the hook.
 """.replace("{{rules}}", SHARED_RULES).replace("{{", "{").replace("}}", "}")
 
+KIT_BRIEF = """\
+Write this Sunday's "Kit for…" for @gummietech, an Instagram account on
+technology. It names one everyday job a reader has ("lock down your
+accounts", "edit a video", "study for an exam") and {{lo}} to {{hi}} free
+tools for it, one slide each. The point is a post people save, then open
+the tools from.
+
+Read first:
+  - src/formats.py, the "kit" entry
+  - docs/voice.md
+
+Kits already published or turned down (do not repeat the job):
+{{kits}}
+
+Tool pages earlier kits used (weekly.py refuses these):
+{{used}}
+
+Then:
+  1. Pick a job most people have, not a developer's: privacy, security and
+     everyday tools first. Pick {{lo}} to {{hi}} tools for it that are free
+     for that job (a free plan that does it counts), out now, and from
+     makers millions of people know or would trust. No paid-only tools, no
+     waitlists, nothing that needs code to install.
+  2. For each tool, read its maker's own page (the product page, pricing
+     page or help centre), in full. What it does and what its free plan
+     covers come from there and nowhere else; a free plan from memory is
+     the error the fact-check blocks most, because plans change. If you
+     cannot read a maker's page, pick another tool.
+  3. Write /tmp/weekly/draft.json with exactly these fields: post_type
+     ("kit"), domain, colorway, hook, what_for, tools, the_catch, caption,
+     keywords, hashtags, alt_text.
+
+  - hook names the job, not the tools: "A free kit to lock down your
+    accounts".
+  - what_for says what the kit does for the reader, in one or two
+    sentences.
+  - tools is a list of {{lo}} to {{hi}} objects, one slide each, each with
+    exactly: "tool", "attribution" (the maker, as it names itself) and
+    "source_url" (the maker's page you read). "tool" is
+    "<Name>: <What it does, starting with a capital.> {{free}} <what the free
+    plan covers>." — for example "Bitwarden: A password manager that
+    remembers a different password for every site. {{free}} unlimited
+    passwords on unlimited devices."
+  - the_catch is a limit a maker's page states: a cap on the free plan, a
+    platform it skips, what it does not do. A caveat you infer is the error
+    the fact-check blocks most.
+  - caption ends in a one-word question, such as "Missing one?"
+
+{{rules}}
+Finish by printing the hook and each tool's source_url.
+""".replace("{{rules}}", SHARED_RULES).replace("{{", "{").replace("}}", "}")
+
 INCIDENT_FALLBACK = """\
 If none of them qualifies, tell evergreen row #{rank} of
      docs/evergreen_queue.md instead, "{title}", and set source_pick to
@@ -971,6 +1060,8 @@ def problems(name: str, post: dict, directory: Path = POSTS_DIR,
                                  f"capital: {what.strip()[:30]!r}")
     if name == "guide":
         found.extend(guide_problems(post, directory, today))
+    if name == "kit":
+        found.extend(kit_problems(post, directory))
     if name == "breakdown":
         steps = post.get("mechanism")
         if not (isinstance(steps, list) and 2 <= len(steps) <= 3
@@ -1065,6 +1156,38 @@ def guide_problems(post: dict, directory: Path,
     return found
 
 
+def kit_problems(post: dict, directory: Path) -> list[str]:
+    """Why a "Kit for…" draft is not this Sunday's kit."""
+    lo, hi = KIT_TOOLS
+    tools = post.get("tools")
+    if not (isinstance(tools, list) and lo <= len(tools) <= hi
+            and all(isinstance(e, dict) for e in tools)):
+        return [f"tools must be a list of {lo} to {hi} objects — one slide each"]
+    found = []
+    used = kit_tools(directory)
+    for n, entry in enumerate(tools, start=1):
+        name, sep, line = str(entry.get("tool", "")).partition(PAIR)
+        what, free_sep, free = line.partition(KIT_FREE)
+        if not (sep and name.strip() and line.strip()):
+            found.append(f"tools[{n}].tool must be \"<Name>: <line>\"")
+        elif not (free_sep and what.strip() and free.strip()):
+            found.append(f"tools[{n}].tool must end on \"{KIT_FREE.strip()} "
+                         f"<what the free plan covers>\"")
+        elif what.strip()[:1].islower():
+            found.append(f"tools[{n}].tool's line starts with a capital: "
+                         f"{what.strip()[:30]!r}")
+        if not str(entry.get("attribution", "")).strip():
+            found.append(f"tools[{n}] has no attribution — the maker's name")
+        url = str(entry.get("source_url", "")).strip()
+        if not re.match(r"https?://\S+$", url):
+            found.append(f"tools[{n}].source_url must be the URL of the "
+                         f"maker's page, not {url[:40]!r}")
+        elif url.lower() in used:
+            found.append(f"tools[{n}] ({url}) is already in the kit "
+                         f"{used[url.lower()]!r} — pick another tool")
+    return found
+
+
 def built_from(name: str, post: dict, directory: Path,
                menu: list[dict] | None = None) -> tuple[str, dict]:
     """The published post (or Signal item) whose credit this draft carries:
@@ -1074,6 +1197,10 @@ def built_from(name: str, post: dict, directory: Path,
     elif name in ("reference", "guide"):
         ref = str(post["source_post"]).strip()
         return ref, resolve(ref, directory)
+    elif name == "kit":
+        # Built on no post: its credit is each tool's own, which the writer
+        # read and the fact-check reads again.
+        return "each maker's own page", {}
     elif name == "incident":
         pick = str(post.get("source_pick", "")).strip()
         for candidate in menu or []:
@@ -1122,15 +1249,26 @@ def finish(name: str, draft: Path, today: date,
     # subject of the post it is built from, and learn.py groups by it.
     if source.get("beat"):
         post["beat"] = source["beat"]
+    # A tool's page is its maker's, not a study: code's label, as an
+    # incident's is, so no slide or archive page calls a tool a preprint.
+    if name == "kit":
+        for entry in post["tools"]:
+            entry["peer_reviewed"] = False
+            entry["announcement"] = True
     post["hashtags"] = hashtags(post.get("hashtags"))
     words = post["term"] if name == "glossary" else post["hook"]
     prefix = {"glossary": "glossary-", "reference": "reference-",
-              "incident": "incident-", "guide": "guide-"}.get(name, "")
+              "incident": "incident-", "guide": "guide-",
+              "kit": "kit-"}.get(name, "")
     filed = f"{today.isoformat()}-{prefix}{slug(words)}"[:STEM_LIMIT].rstrip("-")
     path = directory / f"{filed}.json"
     path.write_text(json.dumps(post, indent=2, ensure_ascii=False) + "\n")
-    print(f"Built from {stem}; credit {post.get('attribution')!r} copied "
-          f"from it.")
+    if name == "kit":
+        print(f"Built from {stem}; each tool keeps its own credit: "
+              f"{', '.join(e['attribution'] for e in post['tools'])}.")
+    else:
+        print(f"Built from {stem}; credit {post.get('attribution')!r} copied "
+              f"from it.")
     print(f"Wrote {path.relative_to(REPO_ROOT)}")
     return 0
 

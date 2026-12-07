@@ -261,6 +261,23 @@ FORMATS: dict[str, Format] = {
         Section("the_catch",    "The catch",    "El detalle"),
     ), record=(*RECORD, "source_post", "steps_source"),
         by_hand=True, en="Step by step", es="Paso a paso", instructions=True),
+    # Sunday's "Kit for…" (2026-12-07): three to five free tools for one
+    # everyday job ("lock down your accounts"), one slide each. Not built on
+    # a published post: the writer picks the job and the tools, and each tool
+    # carries its own maker's credit, as a Signal item carries its source,
+    # because a kit has as many sources as tools. Each tool is "Name: line",
+    # and the line ends on "Free: <what the free plan covers>", which
+    # kit.html sets bold and the fact-check reads against the maker's page.
+    # weekly.finish() labels every tool an announcement (code's label): a
+    # maker's own page, not a study.
+    "kit": Format("kit.html", (
+        Section("what_for",  "What it's for", "Para qué"),
+        Section("tools",     "The kit",       "El kit", many=True, key="tool",
+                pair=True),
+        Section("the_catch", "The catch",     "El detalle"),
+    ), record=("hook", "alt_text", "tools"),
+        entries=("tool", "attribution", "source_url", "peer_reviewed"),
+        by_hand=True, en="Kit", es="Kit", instructions=True),
     # A Drop whose paper ships its code, with one slide on running it. The
     # repo is required, and it is code_link()'s, never the model's: a run
     # post pointing at an invented repo is the worst wrong credit there is.

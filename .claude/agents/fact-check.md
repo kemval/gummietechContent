@@ -298,6 +298,28 @@ format's voice: do not ask for it to be removed. Check:
 - **`the_catch`** must be stated or plainly shown by the source, as for a
   Drop.
 
+A "Kit for…" (`post_type: "kit"`, since 2026-12-07) names one everyday
+job and three to five free tools for it, one slide each. It is built on no
+published post: each entry of `tools` carries its own credit
+(`attribution`, `source_url`), as a Signal item does, and each `tool` is
+"Name: line" ending on "Free: <what the free plan covers>". "You" is this
+format's voice. Check, for every tool:
+
+- **`source_url` is the maker's own page** (product, pricing or help
+  page), not coverage or a review. Fetch it. A tool credited to anyone
+  else's page is a **BLOCK**.
+- **The name and the maker** match that page, and `attribution` is the
+  maker as it names itself.
+- **What it does** against that page. A feature the page does not give is
+  a **BLOCK**.
+- **"Free:"** is the claim this format makes, and plans change: read the
+  maker's pricing page as it is today. A free plan that does not cover what
+  the line says, a trial passed off as free, or a tool behind a waitlist
+  or not out yet, is a **BLOCK**, unless `the_catch` says so.
+- **`the_catch`** must be stated by one of the makers' pages.
+- **The tools fit the job** in the hook and `what_for`. One that does not
+  is a **FIX**.
+
 ### 7d. The Spanish: check `es` against the English
 
 `translate.py` writes an `es` block for the web archive before this check

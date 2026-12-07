@@ -161,6 +161,37 @@ def test_a_guide_is_built_on_an_offered_post_with_its_steps_from_the_maker(tmp_p
     assert len(weekly.guide_problems(bad, tmp_path, today)) == 3
 
 
+def test_the_kit_joins_sunday_without_moving_the_first_guide():
+    # 2026-12-07: a fourth Sunday kind changes every week's turn. The first
+    # guide had been promised for 2026-12-13, so the rotation was checked to
+    # keep it, with the first kit the Sunday after.
+    assert weekly.scheduled(date(2026, 12, 13)) == "guide"
+    assert weekly.scheduled(date(2026, 12, 20)) == "kit"
+
+
+def test_a_kit_credits_each_tool_and_never_repeats_one(tmp_path):
+    # 2026-12-07: the kit's first draft rule. A tool with no "Free:" line,
+    # no maker or no page, or one an earlier kit already used, is how a kit
+    # goes out unchecked or the same every month. The fixture era-kit.json
+    # is no earlier kit: only dated files are.
+    def tool(name, url):
+        return {"tool": f"{name}: Does a thing. Free: all of it.",
+                "attribution": name, "source_url": url}
+    (tmp_path / "2026-12-20-kit-accounts.json").write_text(json.dumps(
+        {"post_type": "kit", "hook": "Accounts",
+         "tools": [tool("A", "https://a.org/")]}))
+    (tmp_path / "era-kit.json").write_text(json.dumps(
+        {"post_type": "kit", "tools": [tool("B", "https://b.org/")]}))
+    good = {"tools": [tool("B", "https://b.org/"), tool("C", "https://c.org/"),
+                      tool("D", "https://d.org/")]}
+    assert weekly.kit_problems(good, tmp_path) == []
+    bad = {"tools": [tool("A", "https://A.org/"),
+                     {"tool": "C: Does a thing.", "attribution": "C",
+                      "source_url": "https://c.org/"},
+                     {"tool": "D: Does it. Free: all.", "source_url": "d.org"}]}
+    assert len(weekly.kit_problems(bad, tmp_path)) == 4
+
+
 def test_a_breakdown_skips_a_source_that_refuses_the_writer(tmp_path, monkeypatch):
     """2026-12-04: the newest Drop came from Tech Xplore, which answered 403
     to every fetch; the writer wrote nothing and a re-run would have picked

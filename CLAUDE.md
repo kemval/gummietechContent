@@ -143,6 +143,7 @@ templates/
   sheet.html         the cheat sheet, and Sunday's reference with its catch
   incident.html      Sunday's Incident Report, 8–9 slides
   guide.html         Sunday's Step by step, 7–9 slides
+  kit.html           Sunday's Kit for…, 7–9 slides, a credit per tool
   run.html           a Drop + the code slide; term.html — the glossary
   build.html         The Build's 9:16 kit, inside the reel and 4:5 grid crops
   reel.html          the same slides swiped through at 1080x1920
@@ -394,7 +395,7 @@ does not state. A source that cannot be read is a hold, not a pass.
 
 ```json
 {
-  "post_type": "drop | run | breakdown | term | sheet | reference | incident | guide | signal",
+  "post_type": "drop | run | breakdown | term | sheet | reference | incident | guide | kit | signal",
   "domain": "2-3 word field label, e.g. AI research, materials, astronomy",
   "colorway": "signal | orbit | bloom | ember",
   "hook": "",
@@ -551,9 +552,14 @@ publish.yml ─ published_at · commit · dispatch site.yml ─→ the archive
   2026-11-29) shows one free tool anyone can use: code lists published
   posts from the last `GUIDE_DAYS` (30) no guide covers, Claude picks one,
   and its steps come from the maker's own page (`steps_source`), which the
-  fact-check reads every step against. The three take turns by ISO week,
-  any of them fills the Sunday, and a scheduled reference or guide with no
-  candidate is written as the incident instead, in the same run.
+  fact-check reads every step against. A kit (Kit for…, 2026-12-07) is
+  one everyday job and `KIT_TOOLS` (3–5) free tools for it, built on no
+  post: Claude picks the job and the tools, each tool carries its own
+  maker's credit as a Signal item does and ends on "Free: …", and
+  `finish` refuses a tool page an earlier kit used. The four take turns by
+  ISO week, any of them fills the Sunday, and a scheduled reference, guide
+  or kit with no candidate is written as the incident instead, in the
+  same run.
   → `docs/decisions/sunday-rotation.md`
 - `review.yml` is the one reusable review; callers commit before calling it.
   Its only commit is the auto-fix's, so every caller grants `contents: write`.

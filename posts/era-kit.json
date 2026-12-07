@@ -1,0 +1,61 @@
+{
+  "post_type": "kit",
+  "domain": "Security",
+  "colorway": "bloom",
+  "hook": "A free kit to lock down your accounts",
+  "what_for": "Four free tools that keep your accounts safe: strong passwords, a second code, a breach check, and an email you can throw away.",
+  "tools": [
+    {
+      "tool": "Bitwarden: A password manager that creates and remembers a different password for every site. Free: unlimited passwords on unlimited devices.",
+      "attribution": "Bitwarden",
+      "source_url": "https://bitwarden.com/pricing/",
+      "peer_reviewed": false,
+      "announcement": true
+    },
+    {
+      "tool": "Ente Auth: An app for two-factor codes, with an encrypted backup so a lost phone does not lock you out. Free: the whole app.",
+      "attribution": "Ente",
+      "source_url": "https://ente.io/auth/",
+      "peer_reviewed": false,
+      "announcement": true
+    },
+    {
+      "tool": "Have I Been Pwned: Type your email and see which data breaches it has appeared in. Free: searching your email.",
+      "attribution": "Have I Been Pwned",
+      "source_url": "https://haveibeenpwned.com/",
+      "peer_reviewed": false,
+      "announcement": true
+    },
+    {
+      "tool": "Firefox Relay: Email masks that forward to your inbox, so sites never see your real address. Free: five email masks.",
+      "attribution": "Mozilla",
+      "source_url": "https://relay.firefox.com/",
+      "peer_reviewed": false,
+      "announcement": true
+    }
+  ],
+  "the_catch": "Free plans have limits: Firefox Relay stops at five masks, and a password manager only helps once you change your old passwords.",
+  "caption": "Four free tools, one job: keeping your accounts yours. Which one are you missing?",
+  "keywords": [
+    "passwords"
+  ],
+  "hashtags": [
+    "#security",
+    "#privacy",
+    "#gummietech"
+  ],
+  "alt_text": "An eight-slide carousel listing four free tools to protect online accounts: Bitwarden, Ente Auth, Have I Been Pwned and Firefox Relay.",
+  "es": {
+    "domain": "Seguridad",
+    "hook": "Un kit gratis para blindar tus cuentas",
+    "what_for": "Cuatro herramientas gratis que protegen tus cuentas: contraseñas seguras, un segundo código, una revisión de filtraciones y un correo que puedes desechar.",
+    "tools": [
+      "Bitwarden: Un gestor de contraseñas que crea y recuerda una contraseña distinta para cada sitio. Gratis: contraseñas ilimitadas en dispositivos ilimitados.",
+      "Ente Auth: Una app para códigos de doble factor, con una copia cifrada para que perder el teléfono no te deje fuera. Gratis: toda la app.",
+      "Have I Been Pwned: Escribe tu correo y mira en qué filtraciones de datos ha aparecido. Gratis: buscar tu correo.",
+      "Firefox Relay: Máscaras de correo que reenvían a tu bandeja, para que los sitios nunca vean tu dirección real. Gratis: cinco máscaras de correo."
+    ],
+    "the_catch": "Los planes gratis tienen límites: Firefox Relay llega hasta cinco máscaras, y un gestor de contraseñas solo ayuda cuando cambias tus contraseñas viejas.",
+    "_en": "7e75b8949a281d24"
+  }
+}
