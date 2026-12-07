@@ -47,5 +47,8 @@
     "the_catch": "Se trata del propio anuncio de Malspark, no de un estudio revisado por pares. Los conteos de descargas no representan a personas, y la segunda fase de una campaña no fue recuperada",
     "_en": "f0aebb84fa186ae1"
   },
-  "published_at": "2026-12-04"
+  "published_at": "2026-12-04",
+  "metrics": {
+    "asked_at": "2026-12-07"
+  }
 }
