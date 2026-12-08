@@ -202,6 +202,9 @@ to about eight runs a day; a daily cron always runs but 3–6 hours late.
 Nothing here may depend on punctual execution. A workflow that must land
 near an hour asks several times and gates the extra firings to no-ops
 (`daily.yml`'s shape); never tighten the interval instead. Each weekday is its own cron line, so a firing that lands a day late is gated by the day it was for (`src/firing.py`, from `github.event.schedule`).
+**To land on time, a free cron-job.org timer dispatches `series`, `daily`
+(Drop days only) and `weekly` (`kind: auto`) at 06:00 Costa Rica**
+(2026-12-08); the cron stays as the backup and the gates absorb the double.
 → `docs/decisions/scheduler.md`
 
 **The runner is pinned to `ubuntu-24.04`, and `ubuntu-latest` is the bug.**
