@@ -62,3 +62,34 @@ daily.yml decides Drop, run or Signal by it, and checks for a sibling's Drop
 under both that date and the runner's, because draft.py dates its file by
 the runner's clock. A cron line with several weekdays is refused, not
 guessed at.
+
+**An outside timer asks on time; GitHub's cron is the backup (2026-12-08).**
+By December the firings that were honoured landed 9–13 hours after their
+00:17 request, some a day late, and on 2026-12-08 none had landed by noon —
+the owner asked why nothing had reached Telegram. Asking earlier cannot fix
+that: the first request is already at midnight. A `workflow_dispatch` runs
+within seconds, so a free cron-job.org timer calls GitHub's dispatch API at
+06:00 America/Costa_Rica (12:00 UTC, the same date on the runner):
+
+| timer | days | body |
+|---|---|---|
+| `series.yml` | every day | `{"ref":"master"}` |
+| `daily.yml` | Mon, Wed, Fri, Sat | `{"ref":"master"}` |
+| `weekly.yml` | Tue, Thu, Sun | `{"ref":"master","inputs":{"kind":"auto"}}` |
+
+Every gate already makes a second firing a no-op, so the timer and the cron
+cannot both post. The timer leans on three things a change could break:
+
+- **daily.yml's timer must keep to the Drop days.** A dispatch is for
+  today and its gate only asks whether today already has a Drop, so a
+  Tuesday dispatch would draft one on the glossary's day.
+- **weekly.yml's `kind: auto`** asks `weekly.scheduled()` as a cron firing
+  does, and like a cron firing may fall back to the incident on a Sunday
+  (the gate's `picked` output). A kind named by a person still may not.
+- **The token** is a fine-grained PAT on this repository only, with
+  Actions: read and write and nothing else, held by cron-job.org. It can
+  start workflows, not change code. It expires; when it does, the timer's
+  runs fail with 401 in cron-job.org's history, and the cron alone carries
+  the pipeline again, late.
+
+If cron-job.org goes away, nothing breaks: the posts arrive late, as before.

@@ -36,10 +36,15 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: Which post to write.
+        description: >
+          Which post to write. `auto` asks weekly.scheduled(), as a cron
+          firing does: it is what the outside 06:00 timer sends (see
+          docs/decisions/scheduler.md), and it writes nothing on a day
+          that owes no weekly post.
         type: choice
-        options: [glossary, breakdown, reference, incident, guide, kit]
-        required: true
+        options: [auto, glossary, breakdown, reference, incident, guide, kit]
+        required: false
+        default: auto
       force:
         description: >
           Write one even though this week already has one — for a post
@@ -65,6 +70,9 @@ jobs:
     outputs:
       write: ${{ steps.check.outputs.write }}
       kind: ${{ steps.check.outputs.kind }}
+      # true when code chose the kind (a cron, or a dispatch with `auto`),
+      # not a person: only then may a Sunday fall back to the incident.
+      picked: ${{ steps.check.outputs.picked }}
       day: ${{ steps.check.outputs.day }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -83,7 +91,8 @@ jobs:
           DAY=$(python3 src/firing.py "$SCHEDULE")
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           echo "This firing is for $DAY."
-          if [ -z "$KIND" ]; then
+          if [ -z "$KIND" ] || [ "$KIND" = "auto" ]; then
+            echo "picked=true" >> "$GITHUB_OUTPUT"
             KIND=$(python3 -c 'import sys; sys.path.insert(0, "src"); from datetime import date; from weekly import scheduled; print(scheduled(date.fromisoformat(sys.argv[1])))' "$DAY")
           fi
           if [ -z "$KIND" ]; then
@@ -205,12 +214,13 @@ jobs:
       # and some weeks no candidate has any: on
       # 2026-11-29 the writer, rightly, wrote nothing and the run failed,
       # leaving Sunday empty. A scheduled Sunday then tells an incident
-      # instead — any Sunday kind fills the slot (weekly.KINDS). A
-      # dispatched one is a person's ask, so it still fails. The incident's brief exits non-zero, with what to do,
+      # instead — any Sunday kind fills the slot (weekly.KINDS), and so
+      # does a dispatch with kind `auto`, which is the timer standing in for
+      # the cron. A kind a person named is their ask, so it still fails. The incident's brief exits non-zero, with what to do,
       # when it has no subject either.
       - name: Fall back to the incident
         id: fallback
-        if: github.event_name == 'schedule' && (env.KIND == 'reference' || env.KIND == 'guide' || env.KIND == 'kit')
+        if: needs.gate.outputs.picked == 'true' && (env.KIND == 'reference' || env.KIND == 'guide' || env.KIND == 'kit')
         run: |
           if [ -s /tmp/weekly/draft.json ]; then
             echo "used=false" >> "$GITHUB_OUTPUT"
