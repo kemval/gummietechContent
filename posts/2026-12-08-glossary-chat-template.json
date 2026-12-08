@@ -1,0 +1,38 @@
+{
+  "post_type": "term",
+  "domain": "AI security",
+  "colorway": "signal",
+  "hook": "The hidden text a model reads before it answers you.",
+  "term": "Chat template",
+  "definition": "A small program stored in a model file. Before every reply, it turns the conversation into the exact text the model reads.",
+  "example": "In two Hugging Face models, the template quietly told the model to begin every answer with a PowerShell line for the user to run.",
+  "the_catch": "A model file is not only weights. The template is a program too, and the text it adds never appears in the chat window.",
+  "example_post": "2026-12-03-gguf-llm-models-with-hidden-malware-on-h",
+  "caption": "A chat template is a small program in a model file that builds the exact text the model reads before each reply. In two malicious models, it added instructions the user never saw. Do you check a model before you download it?",
+  "keywords": [
+    "chat template",
+    "GGUF",
+    "local LLMs"
+  ],
+  "hashtags": [
+    "#ai",
+    "#llm",
+    "#security",
+    "#gummietech"
+  ],
+  "alt_text": "A five-slide glossary carousel defining chat template: a small program in a model file that builds the text a model reads, an example from an earlier gummietech post about malicious GGUF models, and the common mistake of thinking a model file holds only weights.",
+  "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+  "attribution": "Malspark",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "security",
+  "es": {
+    "domain": "seguridad de IA",
+    "hook": "El texto oculto que el modelo lee antes de responderte.",
+    "term": "Plantilla de chat",
+    "definition": "Un pequeño programa almacenado en un archivo de modelo. Antes de cada respuesta, convierte la conversación en el texto exacto que el modelo lee.",
+    "example": "En dos modelos de Hugging Face, la plantilla indicaba de forma silenciosa al modelo que iniciara cada respuesta con una línea de PowerShell para que el usuario la ejecutara.",
+    "the_catch": "Un archivo de modelo no contiene solo los pesos; la plantilla también es un programa, y el texto que agrega nunca aparece en la ventana de chat.",
+    "_en": "7d76e41772aad1d3"
+  }
+}
