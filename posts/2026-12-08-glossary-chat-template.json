@@ -34,5 +34,6 @@
     "example": "En dos modelos de Hugging Face, la plantilla indicaba de forma silenciosa al modelo que iniciara cada respuesta con una línea de PowerShell para que el usuario la ejecutara.",
     "the_catch": "Un archivo de modelo no contiene solo los pesos; la plantilla también es un programa, y el texto que agrega nunca aparece en la ventana de chat.",
     "_en": "7d76e41772aad1d3"
-  }
+  },
+  "published_at": "2026-12-08"
 }
