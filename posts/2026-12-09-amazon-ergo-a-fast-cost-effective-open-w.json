@@ -1,0 +1,40 @@
+{
+  "post_type": "drop",
+  "domain": "software engineering",
+  "colorway": "orbit",
+  "hook": "Amazon Ergo writes code and solves engineering tasks quickly.",
+  "hooks": [
+    "Amazon Ergo writes code and solves engineering tasks quickly.",
+    "Amazon says it outputs over 400 tokens per second on Bedrock."
+  ],
+  "what_happened": "Amazon announced the Ergo model, a 1.1‑trillion‑parameter mixture‑of‑experts that delivers 74.2% on DeepSWE and over 400 tokens/sec.",
+  "why_it_matters": "Developers can run complex software‑engineering tasks quickly and cheaply using Ergo on Amazon Bedrock.",
+  "the_catch": "Turbo mode is only in limited preview and pricing is not announced yet.",
+  "caption": "Amazon Ergo is a 1.1 trillion‑parameter open‑weights model that scores 74.2% on DeepSWE and runs over 400 tokens per second on Bedrock. Fast or cheap?",
+  "keywords": [
+    "open‑weights",
+    "software‑engineering",
+    "Bedrock"
+  ],
+  "hashtags": [
+    "#amazon",
+    "#ergo",
+    "#ai",
+    "#gummietech"
+  ],
+  "alt_text": "The slides explain Amazon Ergo’s size, benchmark scores, speed, pricing preview and its limited‑preview turbo mode.",
+  "source_url": "https://www.aboutamazon.com/amazon-ergo",
+  "code_url": "https://huggingface.co/Amazon-FMR/Ergo",
+  "attribution": "Amazon",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "es": {
+    "domain": "ingeniería de software",
+    "hook": "Amazon Ergo escribe código y resuelve tareas de ingeniería rápidamente.",
+    "what_happened": "Amazon anunció el modelo Ergo, una mezcla de expertos de 1,1 billones de parámetros que alcanza el 74,2 % en DeepSWE y más de 400 tokens por segundo.",
+    "why_it_matters": "Los desarrolladores pueden ejecutar tareas complejas de ingeniería de software de forma rápida y económica usando Ergo en Amazon Bedrock.",
+    "the_catch": "El modo Turbo solo está disponible en una vista previa limitada y el precio aún no se ha anunciado.",
+    "_en": "cf9140efbc14c9a7"
+  }
+}
