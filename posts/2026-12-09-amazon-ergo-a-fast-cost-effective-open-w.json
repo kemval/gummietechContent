@@ -9,7 +9,7 @@
   ],
   "what_happened": "Amazon says its new open-weights Ergo, a 1.1-trillion-parameter mixture-of-experts model, scores 74.2% on DeepSWE and runs at over 400 tokens/sec on Bedrock.",
   "why_it_matters": "On its AI SWE test, Amazon says Ergo averages 14.3 minutes and $1.41 per task: 50% faster, about 10% cheaper than Kimi K3.1 Pro.",
-  "the_catch": "On DeepSWE, Amazon's own run puts Ergo second, behind Kimi K3.1 Pro at 77.9; its faster Turbo mode is limited preview, pricing unannounced.",
+  "the_catch": "Amazon's own DeepSWE run has Ergo behind Kimi K3.1 Pro, 74.2 to 77.9; its faster Turbo mode is limited preview, pricing unannounced.",
   "caption": "Amazon says its 1.1 trillion-parameter open-weights Ergo scores 74.2% on DeepSWE and runs at over 400 tokens per second on Bedrock. Fast or cheap?",
   "keywords": [
     "open‑weights",
@@ -32,9 +32,9 @@
   "es": {
     "domain": "ingeniería de software",
     "hook": "Amazon dice que el modelo de pesos abiertos Ergo genera más de 400 tokens por segundo.",
-    "what_happened": "Amazon dice que su nuevo modelo de pesos abiertos Ergo, un modelo de mezcla de expertos de 1,1 billones de parámetros, alcanzó un 74,2 % en DeepSWE y funciona a más de 400 tokens por segundo en Bedrock.",
-    "why_it_matters": "En su prueba de IA para SWE, Amazon indica que Ergo tarda en promedio 14,3 minutos y cuesta 1,41 $ por tarea: un 50 % más rápido y alrededor de un 10 % más barato que Kimi K3.1 Pro.",
-    "the_catch": "En DeepSWE, la propia prueba de Amazon sitúa a Ergo en segundo lugar, detrás de Kimi K3.1 Pro con 77,9 %; su modo Turbo, más rápido, está disponible solo en vista previa limitada y su precio no ha sido anunciado.",
-    "_en": "54fec5d3b1d23de6"
+    "what_happened": "Amazon dice que su nuevo modelo de pesos abiertos Ergo, un modelo de mezcla de expertos de 1,1 billón de parámetros, alcanzó el 74,2 % en DeepSWE y funciona a más de 400 tokens por segundo en Bedrock.",
+    "why_it_matters": "En su prueba de IA para ingeniería de software, Amazon dice que Ergo promedia 14,3 minutos y 1,41 $ por tarea: un 50 % más rápido y alrededor de un 10 % más barato que Kimi K3.1 Pro.",
+    "the_catch": "En la ejecución de DeepSWE de Amazon, Ergo quedó detrás de Kimi K3.1 Pro, con 74,2 frente a 77,9; su modo Turbo, más rápido, está disponible solo en vista previa limitada y su precio no ha sido anunciado.",
+    "_en": "f050d44096c71c35"
   }
 }
