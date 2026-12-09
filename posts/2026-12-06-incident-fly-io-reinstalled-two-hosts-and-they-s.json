@@ -46,5 +46,8 @@
     "the_catch": "Ninguna máquina en ejecución llegó a compartir un ID. Las máquinas existentes continuaron funcionando; solo los intentos de creación se bloquearon, y no todos los bloqueos fueron necesariamente colisiones",
     "_en": "9b225bcbfc14e02f"
   },
-  "published_at": "2026-12-06"
+  "published_at": "2026-12-06",
+  "metrics": {
+    "asked_at": "2026-12-09"
+  }
 }
