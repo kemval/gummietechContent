@@ -2,15 +2,15 @@
   "post_type": "drop",
   "domain": "software engineering",
   "colorway": "orbit",
-  "hook": "Amazon Ergo writes code and solves engineering tasks quickly.",
+  "hook": "Amazon says open-weights Ergo outputs 400+ tokens per second.",
   "hooks": [
     "Amazon Ergo writes code and solves engineering tasks quickly.",
     "Amazon says it outputs over 400 tokens per second on Bedrock."
   ],
-  "what_happened": "Amazon announced the Ergo model, a 1.1‑trillion‑parameter mixture‑of‑experts that delivers 74.2% on DeepSWE and over 400 tokens/sec.",
-  "why_it_matters": "Developers can run complex software‑engineering tasks quickly and cheaply using Ergo on Amazon Bedrock.",
-  "the_catch": "Turbo mode is only in limited preview and pricing is not announced yet.",
-  "caption": "Amazon Ergo is a 1.1 trillion‑parameter open‑weights model that scores 74.2% on DeepSWE and runs over 400 tokens per second on Bedrock. Fast or cheap?",
+  "what_happened": "Amazon says its new open-weights Ergo, a 1.1-trillion-parameter mixture-of-experts model, scores 74.2% on DeepSWE and runs at over 400 tokens/sec on Bedrock.",
+  "why_it_matters": "On its AI SWE test, Amazon says Ergo averages 14.3 minutes and $1.41 per task: 50% faster, about 10% cheaper than Kimi K3.1 Pro.",
+  "the_catch": "On DeepSWE, Amazon's own run puts Ergo second, behind Kimi K3.1 Pro at 77.9; its faster Turbo mode is limited preview, pricing unannounced.",
+  "caption": "Amazon says its 1.1 trillion-parameter open-weights Ergo scores 74.2% on DeepSWE and runs at over 400 tokens per second on Bedrock. Fast or cheap?",
   "keywords": [
     "open‑weights",
     "software‑engineering",
@@ -22,7 +22,7 @@
     "#ai",
     "#gummietech"
   ],
-  "alt_text": "The slides explain Amazon Ergo’s size, benchmark scores, speed, pricing preview and its limited‑preview turbo mode.",
+  "alt_text": "The slides explain Amazon Ergo's size, Amazon's claimed benchmark score and speed, its task time and cost, and its limited-preview Turbo mode.",
   "source_url": "https://www.aboutamazon.com/amazon-ergo",
   "code_url": "https://huggingface.co/Amazon-FMR/Ergo",
   "attribution": "Amazon",
@@ -31,10 +31,10 @@
   "beat": "ai",
   "es": {
     "domain": "ingeniería de software",
-    "hook": "Amazon Ergo escribe código y resuelve tareas de ingeniería rápidamente.",
-    "what_happened": "Amazon anunció el modelo Ergo, una mezcla de expertos de 1,1 billones de parámetros que alcanza el 74,2 % en DeepSWE y más de 400 tokens por segundo.",
-    "why_it_matters": "Los desarrolladores pueden ejecutar tareas complejas de ingeniería de software de forma rápida y económica usando Ergo en Amazon Bedrock.",
-    "the_catch": "El modo Turbo solo está disponible en una vista previa limitada y el precio aún no se ha anunciado.",
-    "_en": "cf9140efbc14c9a7"
+    "hook": "Amazon dice que el modelo de pesos abiertos Ergo genera más de 400 tokens por segundo.",
+    "what_happened": "Amazon dice que su nuevo modelo de pesos abiertos Ergo, un modelo de mezcla de expertos de 1,1 billones de parámetros, alcanzó un 74,2 % en DeepSWE y funciona a más de 400 tokens por segundo en Bedrock.",
+    "why_it_matters": "En su prueba de IA para SWE, Amazon indica que Ergo tarda en promedio 14,3 minutos y cuesta 1,41 $ por tarea: un 50 % más rápido y alrededor de un 10 % más barato que Kimi K3.1 Pro.",
+    "the_catch": "En DeepSWE, la propia prueba de Amazon sitúa a Ergo en segundo lugar, detrás de Kimi K3.1 Pro con 77,9 %; su modo Turbo, más rápido, está disponible solo en vista previa limitada y su precio no ha sido anunciado.",
+    "_en": "54fec5d3b1d23de6"
   }
 }
