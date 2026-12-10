@@ -38,5 +38,8 @@
     "the_catch": "El anuncio de YouTube no define qué significa «totalmente IA», lo que The Decoder califica de vago",
     "_en": "8ff8981906b66673"
   },
-  "published_at": "2026-12-07"
+  "published_at": "2026-12-07",
+  "metrics": {
+    "asked_at": "2026-12-10"
+  }
 }
