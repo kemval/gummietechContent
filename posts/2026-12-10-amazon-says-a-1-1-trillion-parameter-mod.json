@@ -1,0 +1,49 @@
+{
+  "post_type": "breakdown",
+  "domain": "AI models",
+  "colorway": "signal",
+  "hook": "Amazon says a 1.1-trillion-parameter model can run at 400+ tokens a second.",
+  "the_question": "Amazon says open-weights Ergo has 1.1 trillion parameters, yet outputs over 400 tokens per second on Bedrock. How is a model that big that fast?",
+  "the_intuition": "The common guess: a bigger model must be slower, because every word it writes has to pass through all of its parameters.",
+  "mechanism": [
+    "Ergo is a mixture-of-experts model. Each token passes through only a small part of the network: 55 billion of its 1.1 trillion parameters.",
+    "Amazon says Ergo's speed also comes from co-designing the model, hardware and software. On Bedrock it is served on AWS Trainium3.",
+    "Turbo mode pairs Trainium3 with an SRAM-based chip designed to take on work from token generation. Amazon says it reaches 2,200 output tokens per second."
+  ],
+  "why_it_matters": "Amazon says Ergo averages 14.3 minutes and $1.41 per AI SWE task: 50% faster than Kimi K3.1 Pro, at about 10% lower cost.",
+  "the_catch": "Amazon's own announcement, not a study. Turbo mode is in limited preview, with pricing to be announced. Ergo trails Kimi K3.1 Pro on DeepSWE.",
+  "caption": "Amazon says its open-weights Ergo has 1.1 trillion parameters but uses only 55 billion of them for each token, and that it outputs over 400 tokens per second on Bedrock. Fast or cheap: which would you pick in an AI model?",
+  "keywords": [
+    "Amazon Ergo",
+    "mixture of experts",
+    "open weights",
+    "AI inference"
+  ],
+  "hashtags": [
+    "#ai",
+    "#amazon",
+    "#llm",
+    "#howitworks",
+    "#gummietech"
+  ],
+  "alt_text": "A nine-slide carousel explaining how Amazon says its open-weights Ergo model runs fast: a mixture-of-experts design that uses 55 billion of 1.1 trillion parameters per token, chips and software co-designed with the model, and a limited-preview Turbo mode on two chips.",
+  "source_url": "https://www.aboutamazon.com/amazon-ergo",
+  "attribution": "Amazon",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "es": {
+    "domain": "modelos de IA",
+    "hook": "Amazon dice que un modelo de 1,1 billones de parámetros puede generar más de 400 tokens por segundo.",
+    "the_question": "Amazon afirma que el modelo de pesos abiertos Ergo tiene 1,1 billones de parámetros, pero produce más de 400 tokens por segundo en Bedrock. ¿Cómo puede un modelo tan grande ser tan rápido?",
+    "the_intuition": "La suposición habitual es que un modelo más grande debe ser más lento, porque cada palabra que genera tiene que pasar por todos sus parámetros.",
+    "mechanism": [
+      "Ergo es un modelo de mezcla de expertos. Cada token solo atraviesa una pequeña parte de la red: 55 000 000 000 de sus 1,1 billones de parámetros.",
+      "Amazon dice que la velocidad de Ergo también proviene del co‑diseño del modelo, el hardware y el software. En Bedrock se ejecuta en AWS Trainium3.",
+      "El modo Turbo combina Trainium3 con un chip basado en SRAM diseñado para asumir la carga de generación de tokens. Amazon afirma que alcanza 2 200 tokens de salida por segundo."
+    ],
+    "why_it_matters": "Amazon indica que Ergo tarda en promedio 14,3 minutos y cuesta $1,41 por tarea de IA SWE, lo que lo hace un 50 % más rápido que Kimi K3.1 Pro y alrededor de un 10 % más barato.",
+    "the_catch": "Se trata del propio anuncio de Amazon, no de un estudio. El modo Turbo está en vista previa limitada y su precio aún no se ha anunciado. En DeepSWE, Ergo queda detrás de Kimi K3.1 Pro.",
+    "_en": "43688cbd622ac916"
+  }
+}
