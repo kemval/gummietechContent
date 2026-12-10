@@ -16,7 +16,7 @@ feedparser==6.0.14
     # via -r requirements.in
 feedparser-sgmllib==2.1.0
     # via feedparser
-google-auth==2.63.1
+google-auth==2.63.3
     # via
     #   -r requirements.in
     #   google-auth-oauthlib
@@ -39,7 +39,7 @@ markupsafe==3.0.4
     #   jinja2
 oauthlib==4.0.0
     # via requests-oauthlib
-playwright==1.65.2
+playwright==1.65.3
     # via -r requirements.in
 pyasn1==0.6.4
     # via pyasn1-modules
