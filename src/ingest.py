@@ -72,7 +72,15 @@ SUMMARY_CHARS = 500
 # saying "just launched". The account's promise is to keep a reader ahead
 # of the news, and month-old news does not. Older rows stay queued in the
 # sheet; they are only no longer chosen. --row is the override.
-MAX_STORY_AGE_DAYS = 10
+#
+# 3, not 10 (2026-12-11): the 10-day window still let a Microsoft Exchange
+# zero-day published on 12-07 reach the gate on 12-11, with a Chrome patch
+# from 12-09 behind it, and the owner turned both down as last week's news.
+# Security and launch coverage is everywhere within a day or two; a reader
+# who has seen it once will not stop for it four days later. The Signal
+# walks the same pool, so a thin queue gives a shorter roundup
+# (SIGNAL_MIN_ITEMS) or no Drop at all, which is said, not hidden.
+MAX_STORY_AGE_DAYS = 3
 
 
 def story_age_days(row: list[str], col: dict, now: datetime) -> float | None:
