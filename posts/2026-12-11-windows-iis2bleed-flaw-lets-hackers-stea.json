@@ -1,0 +1,44 @@
+{
+  "post_type": "drop",
+  "domain": "web security",
+  "colorway": "bloom",
+  "hook": "IIS2Bleed lets attackers read memory from Windows servers.",
+  "hooks": [
+    "IIS2Bleed lets attackers read memory from Windows servers.",
+    "Hackers can steal ASP.NET keys and run code remotely.",
+    "Researchers obtained the machineKey after 36 requests, in 0.3 seconds."
+  ],
+  "what_happened": "A flaw in Windows http.sys lets unauthenticated attackers read server memory and steal ASP.NET keys, enabling remote code execution.",
+  "why_it_matters": "Stealing the machineKey lets attackers forge trusted ViewState data, so they can run commands on compromised web servers.",
+  "what_to_do": "Install Microsoft's December 2026 security updates.",
+  "the_catch": "No exploitation in the wild has been reported yet.",
+  "caption": "IIS2Bleed is a Windows http.sys flaw that lets attackers read memory and steal ASP.NET keys. Seen this before?",
+  "keywords": [
+    "IIS",
+    "vulnerability",
+    "ASP.NET"
+  ],
+  "hashtags": [
+    "#iis2bleed",
+    "#windowssecurity",
+    "#aspnet",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains the IIS2Bleed vulnerability that reads server memory, steals ASP.NET keys, and enables remote code execution.",
+  "source_url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+  "cve": "CVE-2026-145705",
+  "attribution": "BleepingComputer",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "security",
+  "picked_because": "Readers would miss learning about a critical IIS2Bleed vulnerability that could let attackers steal ASP.NET keys and execute code on many web servers.",
+  "es": {
+    "domain": "seguridad web",
+    "hook": "IIS2Bleed permite a los atacantes leer la memoria de servidores Windows.",
+    "what_happened": "Una vulnerabilidad en http.sys de Windows permite a atacantes no autenticados leer la memoria del servidor y robar las claves de ASP.NET, lo que posibilita la ejecución remota de código.",
+    "why_it_matters": "Robar la machineKey permite a los atacantes falsificar datos de ViewState de confianza, de modo que pueden ejecutar comandos en servidores web comprometidos.",
+    "what_to_do": "Instala las actualizaciones de seguridad de Microsoft de diciembre de 2026.",
+    "the_catch": "Aún no se ha reportado explotación en entornos reales.",
+    "_en": "61377f0bf847944b"
+  }
+}
