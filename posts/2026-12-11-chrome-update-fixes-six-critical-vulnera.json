@@ -2,15 +2,15 @@
   "post_type": "drop",
   "domain": "browser security",
   "colorway": "orbit",
-  "hook": "Google rolled out Chrome 159 with 273 fixes across all platforms.",
+  "hook": "Chrome 159 fixes 273 security flaws, six of them critical.",
   "hooks": [
     "Google rolled out Chrome 159 with 273 fixes across all platforms.",
     "Google says the update has 273 fixes, six critical."
   ],
   "what_happened": "Google released Chrome 159 for Windows, macOS, Linux and Android, adding 273 security fixes, including six critical memory‑safety bugs.",
-  "why_it_matters": "The fixes protect users from exploits that could run malicious code via graphics, audio or media components.",
-  "what_to_do": "Update Chrome to version 159.0.8154.58 (or .59) via Help > About in the browser or your system’s updater.",
-  "the_catch": "",
+  "why_it_matters": "All six critical flaws are memory-safety bugs in graphics, audio or media-analysis components of Chrome.",
+  "what_to_do": "Update Chrome to 159.0.8154.58 or .59: Help > About Google Chrome, your system's updater on Linux, or Google Play on Android.",
+  "the_catch": "The update is rolling out over the coming days and weeks, so it may not reach every user yet.",
   "caption": "Google’s Chrome 159 update fixes 273 security issues, including six critical memory‑safety bugs. Updated?",
   "keywords": [
     "Chrome",
@@ -30,5 +30,14 @@
   "peer_reviewed": false,
   "news_report": true,
   "beat": "security",
-  "picked_because": "Readers would miss critical security fixes in Chrome, leaving their browsers vulnerable to exploits affecting millions of users."
+  "picked_because": "Readers would miss critical security fixes in Chrome, leaving their browsers vulnerable to exploits affecting millions of users.",
+  "es": {
+    "domain": "seguridad del navegador",
+    "hook": "Chrome 159 corrige 273 fallas de seguridad, seis de ellas críticas.",
+    "what_happened": "Google lanzó Chrome 159 para Windows, macOS, Linux y Android, añadiendo 273 correcciones de seguridad, entre ellas seis errores críticos de seguridad de la memoria.",
+    "why_it_matters": "Los seis fallos críticos son errores de seguridad de la memoria en los componentes de gráficos, audio o análisis de medios de Chrome.",
+    "what_to_do": "Actualiza Chrome a la versión 159.0.8154.58 o .59: ve a Ayuda > Acerca de Google Chrome, usa el actualizador de tu sistema en Linux o Google Play en Android.",
+    "the_catch": "La actualización se está desplegando durante los próximos días y semanas, por lo que aún puede que no llegue a todos los usuarios.",
+    "_en": "098be3364556dfa1"
+  }
 }
