@@ -9,8 +9,8 @@
     "Shadowserver counts nearly 5,000 exposed Exchange servers vulnerable to the earlier flaw."
   ],
   "what_happened": "Microsoft reports a critical‑severity XSS zero‑day in Exchange Server that attackers exploit via crafted emails to run JavaScript in Outlook Web Access.",
-  "why_it_matters": "The flaw lets attackers run code in users’ browsers, so admins must apply Microsoft’s emergency mitigation to protect Outlook Web Access.",
-  "what_to_do": "No EEMS or air-gapped? Run .\\EOMT.ps1 -CVE \"CVE-2026-42897\" in an elevated Exchange Management Shell.",
+  "why_it_matters": "The flaw lets attackers run code in users’ browsers. Microsoft has no patch yet, only an emergency mitigation.",
+  "what_to_do": "No EEMS or air-gapped? Download latest EOMT, run .\\EOMT.ps1 -CVE \"CVE-2026-42897\" in elevated Exchange Management Shell.",
   "the_catch": "The mitigation is temporary and does not protect OWA sessions in Internet Explorer or Edge IE mode.",
   "caption": "Microsoft disclosed a critical XSS zero‑day in Exchange Server that lets attackers run JavaScript in Outlook Web Access. Are you running the emergency mitigation?",
   "keywords": [
@@ -34,11 +34,11 @@
   "picked_because": "Readers would miss learning that a critical Exchange Server zero‑day is being actively exploited, putting countless Outlook Web Access users at risk.",
   "es": {
     "domain": "seguridad de correo electrónico",
-    "hook": "El Exchange Server de Microsoft tiene una vulnerabilidad crítica de día cero que ya está siendo explotada.",
-    "what_happened": "Microsoft informa de una vulnerabilidad XSS de gravedad crítica y de día cero en Exchange Server que los atacantes explotan mediante correos electrónicos manipulados para ejecutar JavaScript en Outlook Web Access.",
-    "why_it_matters": "La vulnerabilidad permite a los atacantes ejecutar código en los navegadores de los usuarios, por lo que debes aplicar la mitigación de emergencia de Microsoft para proteger Outlook Web Access.",
-    "what_to_do": "¿No dispones de EEMS o tu entorno está aislado? Ejecuta .\\\\EOMT.ps1 -CVE \"CVE-2026-42897\" en una Exchange Management Shell con privilegios elevados.",
+    "hook": "Microsoft Exchange Server tiene una vulnerabilidad crítica de día cero que está siendo explotada.",
+    "what_happened": "Microsoft informa de una vulnerabilidad de día cero de tipo XSS con gravedad crítica en Exchange Server; los atacantes la explotan mediante correos electrónicos manipulados para ejecutar JavaScript en Outlook Web Access.",
+    "why_it_matters": "Esta falla permite a los atacantes ejecutar código en los navegadores de los usuarios. Microsoft aún no dispone de un parche, solo de una mitigación de emergencia.",
+    "what_to_do": "¿No tienes EEMS o un entorno aislado? Descarga la última EOMT y ejecuta .\\\\EOMT.ps1 -CVE \\\"CVE-2026-42897\\\" en una Exchange Management Shell con privilegios elevados.",
     "the_catch": "La mitigación es temporal y no protege las sesiones de OWA en Internet Explorer ni en el modo IE de Edge.",
-    "_en": "60b72017031e52f3"
+    "_en": "66204c6d379873e3"
   }
 }
