@@ -8,8 +8,8 @@
     "Google says the update has 273 fixes, six critical."
   ],
   "what_happened": "Google released Chrome 159 for Windows, macOS, Linux and Android, adding 273 security fixes, including six critical memory‑safety bugs.",
-  "why_it_matters": "All six critical flaws are memory-safety bugs in graphics, audio or media-analysis components of Chrome.",
-  "what_to_do": "Update Chrome to 159.0.8154.58 or .59: Help > About Google Chrome, your system's updater on Linux, or Google Play on Android.",
+  "why_it_matters": "All six critical flaws are memory-safety bugs in Chrome's graphics (ANGLE, Dawn), WebAudio and ShapeDetection components.",
+  "what_to_do": "Update Chrome to 159.0.8154.58 (Windows and Mac: .58 or .59): Help > About Google Chrome, your system's updater on Linux, or Google Play on Android.",
   "the_catch": "The update is rolling out over the coming days and weeks, so it may not reach every user yet.",
   "caption": "Google’s Chrome 159 update fixes 273 security issues, including six critical memory‑safety bugs. Updated?",
   "keywords": [
@@ -23,7 +23,7 @@
     "#software",
     "#gummietech"
   ],
-  "alt_text": "Slide 1: Chrome update patches six critical bugs. Slide 2: Google rolled out Chrome 159 with 273 fixes. Slide 3: Google says the update has 273 fixes, six critical. Slide 4: The fixes protect users from exploits via graphics, audio, media. Slide 5: Update Chrome to version 159.0.8154.58 via Help > About or system updater.",
+  "alt_text": "Slide 1: Chrome 159 fixes 273 security flaws, six of them critical. Slide 2: Google released Chrome 159 for Windows, macOS, Linux and Android with 273 security fixes, six critical. Slide 3: All six critical flaws are memory-safety bugs in graphics, WebAudio and ShapeDetection components. Slide 4: Update Chrome to 159.0.8154.58 via Help > About Google Chrome, system updater or Google Play. Slide 5: The update is rolling out over the coming days and weeks, so it may not reach every user yet.",
   "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities",
   "cve": "CVE-2026-147933",
   "attribution": "Malwarebytes",
@@ -33,11 +33,11 @@
   "picked_because": "Readers would miss critical security fixes in Chrome, leaving their browsers vulnerable to exploits affecting millions of users.",
   "es": {
     "domain": "seguridad del navegador",
-    "hook": "Chrome 159 corrige 273 fallas de seguridad, seis de ellas críticas.",
-    "what_happened": "Google lanzó Chrome 159 para Windows, macOS, Linux y Android, añadiendo 273 correcciones de seguridad, entre ellas seis errores críticos de seguridad de la memoria.",
-    "why_it_matters": "Los seis fallos críticos son errores de seguridad de la memoria en los componentes de gráficos, audio o análisis de medios de Chrome.",
-    "what_to_do": "Actualiza Chrome a la versión 159.0.8154.58 o .59: ve a Ayuda > Acerca de Google Chrome, usa el actualizador de tu sistema en Linux o Google Play en Android.",
-    "the_catch": "La actualización se está desplegando durante los próximos días y semanas, por lo que aún puede que no llegue a todos los usuarios.",
-    "_en": "098be3364556dfa1"
+    "hook": "Chrome 159 corrige 273 vulnerabilidades de seguridad, seis de ellas críticas",
+    "what_happened": "Google lanzó Chrome 159 para Windows, macOS, Linux y Android, incorporando 273 correcciones de seguridad, incluyendo seis fallas críticas de seguridad de memoria",
+    "why_it_matters": "Las seis fallas críticas son vulnerabilidades de seguridad de memoria en los componentes gráficos de Chrome (ANGLE, Dawn), WebAudio y ShapeDetection",
+    "what_to_do": "Actualiza Chrome a la versión 159.0.8154.58 (en Windows y macOS: .58 o .59): ve a Ayuda > Acerca de Google Chrome; en Linux, usa el actualizador de tu sistema; o en Android, actualiza a través de Google Play",
+    "the_catch": "La actualización se está desplegando durante los próximos días y semanas, por lo que puede que aún no llegue a todos los usuarios",
+    "_en": "60f80530c4cc9b47"
   }
 }
