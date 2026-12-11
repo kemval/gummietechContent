@@ -77,9 +77,12 @@ CREDIT = ("source_url", "doi", "attribution", "peer_reviewed", "announcement",
 TECH_BEATS = frozenset({"ai", "software", "security", "automation", "robotics",
                         "computing", "engineering"})
 
-# ingest.MAX_STORY_AGE_DAYS, restated for TECH_BEATS' reason. The reason
-# draft.pick_row() has it applies on Sunday too: "can I run the model that
-# came out last month" is a question nobody is asking any more.
+# How recent a Sunday reference's model must be. It was ingest's
+# MAX_STORY_AGE_DAYS restated, and stayed at 10 when that went to 3
+# (2026-12-11) on purpose: a Drop is news, stale in days, but "can I run
+# it?" is still asked a week or two after a model's launch. Not a month:
+# "can I run the model that came out last month" is a question nobody is
+# asking any more.
 FRESH_DAYS = 10
 
 # An Incident Report's timeline entry is "<time>: <Sentence>". incident.html

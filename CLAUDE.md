@@ -223,7 +223,7 @@ key is the first CVE its page names (`draft.lead_cve()`, recorded as `cve`).
 → `docs/decisions/dedup.md`
 
 **Drafting takes only fresh news.** `pick_row()` skips a queued row whose
-story is older than `ingest.MAX_STORY_AGE_DAYS` (10), by `published`, else
+story is older than `ingest.MAX_STORY_AGE_DAYS` (3, since 2026-12-11), by `published`, else
 `fetched_at`; undated is too old. The rows stay queued, and `--row` is the
 override. `watch.py` counts the queue the same way. The queue ranks by score
 alone and held a month of backlog, so a launch went out 34 days late.

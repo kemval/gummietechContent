@@ -712,8 +712,18 @@ def test_a_stale_row_loses_to_a_fresh_one_however_it_scored():
 
 def test_a_queue_with_nothing_fresh_stops_rather_than_drafting_old_news():
     rows = [HEADER, sheet_row("old launch", 9.5, beat="ai", age_days=34)]
-    with pytest.raises(SystemExit, match="last 10 days"):
+    with pytest.raises(SystemExit, match="last 3 days"):
         draft.pick_row(rows, COL, None)
+
+
+def test_a_four_day_old_zero_day_is_not_news_any_more():
+    """2026-12-11: an Exchange zero-day published 12-07 reached the gate on
+    12-11 at the top of the queue, and was turned down as last week's."""
+    rows = [HEADER, sheet_row("exchange zero-day", 10, beat="security",
+                              age_days=4),
+            sheet_row("today", 8, beat="security", age_days=0.5)]
+    _, item = draft.pick_row(rows, COL, None)
+    assert item["title"] == "today"
 
 
 def test_a_row_named_by_hand_ignores_its_age():

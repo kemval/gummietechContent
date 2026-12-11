@@ -113,6 +113,19 @@ rule lives in `ingest.py` next to that window, so `draft.py` and
 row to a story published that morning. The voice guide also gained "no
 time words", since the model cannot know today's date.
 
+**Three days, not ten (2026-12-11).** Ten days still let week-old news
+through. On 2026-12-11 the Drop drafted an Exchange zero-day published
+12-07, then a Chrome patch from 12-09 on "Another story", and the owner
+turned both down as last week's news. Neither was a repeat of a post:
+security and launch coverage is everywhere within a day or two, so four
+days late already reads as a repeat. `MAX_STORY_AGE_DAYS` is now 3. The
+cost is a thinner pool: a Saturday Signal can come out short
+(`SIGNAL_MIN_ITEMS`), and a quiet stretch can leave a Drop day with
+nothing fresh, which `pick_row()` says rather than drafting old news.
+Same-story siblings from other outlets were already held off by the lead
+CVE (`lead_cve()`): BleepingComputer's report, its CISA follow-up and
+Krebs's Patch Tuesday all lead with CVE-2026-145693.
+
 **What the model would not follow, code enforces.** The voice was tested
 on the production models before it shipped. Three launches were drafted on
 Gemini and each draft was fact-checked, in three rounds; rules were moved

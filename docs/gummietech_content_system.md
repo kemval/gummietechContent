@@ -157,8 +157,10 @@ It is one sheet (`"reference"`) about one fresh AI model with downloadable
 weights:
 
 - **The subject is the week's launch,** not an archive pick: a published AI
-  post or Signal item from the last ten days (the Drop's freshness rule),
-  then an older Run it post if nothing fresh is left. Its credit is copied
+  post or Signal item from the last ten days (`weekly.FRESH_DAYS`, longer
+  than the Drop's three: a model stays worth running for a week or two
+  after the news about it has gone stale), then an older Run it post if
+  nothing fresh is left. Its credit is copied
   from that post, as a term's is.
 - **The same five machines every week,** in code (`formats.LADDER`): a
   flagship phone, an 8 GB laptop with no GPU, a 16 GB MacBook Air, an 8 GB
