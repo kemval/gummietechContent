@@ -1,0 +1,34 @@
+{
+  "post_type": "drop",
+  "domain": "browser security",
+  "colorway": "orbit",
+  "hook": "Google rolled out Chrome 159 with 273 fixes across all platforms.",
+  "hooks": [
+    "Google rolled out Chrome 159 with 273 fixes across all platforms.",
+    "Google says the update has 273 fixes, six critical."
+  ],
+  "what_happened": "Google released Chrome 159 for Windows, macOS, Linux and Android, adding 273 security fixes, including six critical memory‑safety bugs.",
+  "why_it_matters": "The fixes protect users from exploits that could run malicious code via graphics, audio or media components.",
+  "what_to_do": "Update Chrome to version 159.0.8154.58 (or .59) via Help > About in the browser or your system’s updater.",
+  "the_catch": "",
+  "caption": "Google’s Chrome 159 update fixes 273 security issues, including six critical memory‑safety bugs. Updated?",
+  "keywords": [
+    "Chrome",
+    "security",
+    "update"
+  ],
+  "hashtags": [
+    "#chrome",
+    "#security",
+    "#software",
+    "#gummietech"
+  ],
+  "alt_text": "Slide 1: Chrome update patches six critical bugs. Slide 2: Google rolled out Chrome 159 with 273 fixes. Slide 3: Google says the update has 273 fixes, six critical. Slide 4: The fixes protect users from exploits via graphics, audio, media. Slide 5: Update Chrome to version 159.0.8154.58 via Help > About or system updater.",
+  "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities",
+  "cve": "CVE-2026-147933",
+  "attribution": "Malwarebytes",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "security",
+  "picked_because": "Readers would miss critical security fixes in Chrome, leaving their browsers vulnerable to exploits affecting millions of users."
+}

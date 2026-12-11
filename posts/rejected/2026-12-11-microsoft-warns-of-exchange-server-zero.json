@@ -40,5 +40,9 @@
     "what_to_do": "¿No tienes EEMS o un entorno aislado? Descarga la última EOMT y ejecuta .\\\\EOMT.ps1 -CVE \\\"CVE-2026-42897\\\" en una Exchange Management Shell con privilegios elevados.",
     "the_catch": "La mitigación es temporal y no protege las sesiones de OWA en Internet Explorer ni en el modo IE de Edge.",
     "_en": "66204c6d379873e3"
+  },
+  "rejected": {
+    "at": "2026-12-11",
+    "reason": ""
   }
 }
