@@ -1,0 +1,44 @@
+{
+  "post_type": "drop",
+  "domain": "email security",
+  "colorway": "bloom",
+  "hook": "Microsoft's Exchange Server has a critical zero‑day flaw being exploited.",
+  "hooks": [
+    "Microsoft's Exchange Server has a critical zero‑day flaw being exploited.",
+    "Hackers are using an email to run code in Outlook Web Access.",
+    "Microsoft says nearly 5,000 Exchange Server instances are vulnerable to the flaw."
+  ],
+  "what_happened": "Microsoft reports a critical‑severity XSS zero‑day in Exchange Server that attackers exploit via crafted emails to run JavaScript in Outlook Web Access.",
+  "why_it_matters": "The flaw lets attackers run code in users’ browsers, so admins must apply Microsoft’s emergency mitigation to protect Outlook Web Access.",
+  "what_to_do": "Run the EOMT script ‘.\\EOMT.ps1 -CVE \"CVE-2026-42897\"’ in an elevated Exchange Management Shell.",
+  "the_catch": "The mitigation is temporary and does not protect OWA sessions in Internet Explorer or Edge IE mode.",
+  "caption": "Microsoft disclosed a critical XSS zero‑day in Exchange Server that lets attackers run JavaScript in Outlook Web Access. Are you running the emergency mitigation?",
+  "keywords": [
+    "exchange",
+    "zero‑day",
+    "security"
+  ],
+  "hashtags": [
+    "#exchange",
+    "#zeroday",
+    "#security",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains the Exchange Server zero‑day flaw, its exploitation, Microsoft’s emergency mitigation, and its limitation.",
+  "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+  "cve": "CVE-2026-145693",
+  "attribution": "BleepingComputer",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "security",
+  "picked_because": "Readers would miss learning that a critical Exchange Server zero‑day is being actively exploited, putting countless Outlook Web Access users at risk.",
+  "es": {
+    "domain": "seguridad de correo electrónico",
+    "hook": "El Exchange Server de Microsoft tiene una vulnerabilidad crítica de día cero que está siendo explotada.",
+    "what_happened": "Microsoft informa de una vulnerabilidad de día cero tipo XSS, de gravedad crítica, en Exchange Server; los atacantes la explotan mediante correos electrónicos manipulados para ejecutar JavaScript en Outlook Web Access.",
+    "why_it_matters": "La vulnerabilidad permite a los atacantes ejecutar código en los navegadores de los usuarios, por lo que tú, administrador, debes aplicar la mitigación de emergencia de Microsoft para proteger Outlook Web Access.",
+    "what_to_do": "Ejecuta el script EOMT ‘.\\\\EOMT.ps1 -CVE \"CVE-2026-42897\"’ en una Shell de Exchange Management con privilegios elevados.",
+    "the_catch": "La mitigación es temporal y no protege las sesiones de OWA en Internet Explorer ni en el modo IE de Edge.",
+    "_en": "aaad5f7d4321c9f1"
+  }
+}
