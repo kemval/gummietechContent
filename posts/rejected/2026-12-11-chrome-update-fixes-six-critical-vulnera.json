@@ -39,5 +39,9 @@
     "what_to_do": "Actualiza Chrome a la versión 159.0.8154.58 (en Windows y macOS: .58 o .59): ve a Ayuda > Acerca de Google Chrome; en Linux, usa el actualizador de tu sistema; o en Android, actualiza a través de Google Play",
     "the_catch": "La actualización se está desplegando durante los próximos días y semanas, por lo que puede que aún no llegue a todos los usuarios",
     "_en": "60f80530c4cc9b47"
+  },
+  "rejected": {
+    "at": "2026-12-11",
+    "reason": ""
   }
 }
