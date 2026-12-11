@@ -8,7 +8,7 @@
     "Hackers can steal ASP.NET keys and run code remotely.",
     "Researchers obtained the machineKey after 36 requests, in 0.3 seconds."
   ],
-  "what_happened": "A flaw in Windows http.sys lets unauthenticated attackers read server memory and steal ASP.NET keys, enabling remote code execution.",
+  "what_happened": "A flaw in Windows http.sys lets unauthenticated attackers read server memory and steal ASP.NET keys, which can lead to remote code execution.",
   "why_it_matters": "Stealing the machineKey lets attackers forge trusted ViewState data, so they can run commands on compromised web servers.",
   "what_to_do": "Install Microsoft's December 2026 security updates.",
   "the_catch": "No exploitation in the wild has been reported yet.",
@@ -35,10 +35,10 @@
   "es": {
     "domain": "seguridad web",
     "hook": "IIS2Bleed permite a los atacantes leer la memoria de servidores Windows.",
-    "what_happened": "Una vulnerabilidad en http.sys de Windows permite a atacantes no autenticados leer la memoria del servidor y robar las claves de ASP.NET, lo que posibilita la ejecución remota de código.",
-    "why_it_matters": "Robar la machineKey permite a los atacantes falsificar datos de ViewState de confianza, de modo que pueden ejecutar comandos en servidores web comprometidos.",
+    "what_happened": "Una vulnerabilidad en http.sys de Windows permite a los atacantes no autenticados leer la memoria del servidor y robar claves de ASP.NET, lo que puede conducir a la ejecución remota de código.",
+    "why_it_matters": "Robar la machineKey permite a los atacantes falsificar datos de ViewState de confianza, para que puedan ejecutar comandos en servidores web comprometidos.",
     "what_to_do": "Instala las actualizaciones de seguridad de Microsoft de diciembre de 2026.",
     "the_catch": "Aún no se ha reportado explotación en entornos reales.",
-    "_en": "61377f0bf847944b"
+    "_en": "84a833e79c71484a"
   }
 }
