@@ -44,5 +44,8 @@
     "kicker": "the 10% is the part on my résumé"
   },
   "sent_at": "2026-12-09",
-  "published_at": "2026-12-09"
+  "published_at": "2026-12-09",
+  "metrics": {
+    "asked_at": "2026-12-12"
+  }
 }
