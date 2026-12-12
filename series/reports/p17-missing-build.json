@@ -34,5 +34,6 @@
     "note": "last known photo · all checks green",
     "tabs": "git revert HEAD",
     "kicker": "if found, don't tell my manager it was ever gone"
-  }
+  },
+  "sent_at": "2026-12-12"
 }
