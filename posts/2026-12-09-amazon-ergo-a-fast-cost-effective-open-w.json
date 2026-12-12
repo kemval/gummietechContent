@@ -37,5 +37,8 @@
     "the_catch": "En la ejecución de DeepSWE de Amazon, Ergo quedó detrás de Kimi K3.1 Pro, con 74,2 frente a 77,9; su modo Turbo, más rápido, está disponible solo en vista previa limitada y su precio no ha sido anunciado.",
     "_en": "f050d44096c71c35"
   },
-  "published_at": "2026-12-09"
+  "published_at": "2026-12-09",
+  "metrics": {
+    "asked_at": "2026-12-12"
+  }
 }
