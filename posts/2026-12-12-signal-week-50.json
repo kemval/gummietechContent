@@ -1,0 +1,75 @@
+{
+  "post_type": "signal",
+  "domain": "This Week",
+  "colorway": "orbit",
+  "hook": "Windows Search finally drops the clunky preview pane — plus 4 more",
+  "items": [
+    {
+      "claim": "Windows 11 Search drops WebView2 shell and preview pane, easing user complaints",
+      "attribution": "Ars Technica (2026)",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/microsoft-finally-addresses-years-of-complaints-about-windows-search/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    },
+    {
+      "claim": "GPT‑6.3 Astra outperforms Gemini 4 Neon and Claude Fable 5.2 on benchmark",
+      "attribution": "OpenAI (2026)",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Midjourney V9 can generate full paragraphs of text within images",
+      "attribution": "The Decoder (2026)",
+      "source_url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Discord Phoenix reduces RAM and CPU usage compared to the Electron client",
+      "attribution": "Ars Technica (2026)",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    },
+    {
+      "claim": "WalletLink can alter the payee and amount of a bank transfer",
+      "attribution": "Malwarebytes Labs (2026)",
+      "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    }
+  ],
+  "caption": "Microsoft finally fixed the Search bar you’ve complained about. OpenAI’s new model also raises the bar for AI coding. Which update will you notice first, smoother search or faster AI?",
+  "keywords": [
+    "Windows Search",
+    "GPT-6.3",
+    "Midjourney V9",
+    "Discord Phoenix",
+    "WalletLink"
+  ],
+  "hashtags": [
+    "#windows",
+    "#ai",
+    "#design",
+    "#gummietech"
+  ],
+  "alt_text": "Slide 1 says Windows Search drops the WebView2 shell and preview pane; slide 2 says GPT‑6.3 Astra outperforms Gemini 4 Neon and Claude Fable 5.2 on benchmark; slide 3 says Midjourney V9 can generate full paragraphs of text within images; slide 4 says Discord Phoenix reduces RAM and CPU usage compared to the Electron client; slide 5 says WalletLink can alter the payee and amount of a bank transfer.",
+  "es": {
+    "domain": "esta semana",
+    "hook": "Windows Search finalmente elimina el engorroso panel de vista previa — y 4 más",
+    "items": [
+      "Windows 11 Search: elimina la capa WebView2 y el panel de vista previa, aliviando las quejas de los usuarios",
+      "GPT‑6.3 Astra: supera a Gemini 4 Neon y a Claude Fable 5.2 en el benchmark",
+      "Midjourney V9: puede generar párrafos completos de texto dentro de imágenes",
+      "Discord Phoenix: reduce el uso de RAM y CPU en comparación con el cliente Electron",
+      "WalletLink: puede modificar el beneficiario y el importe de una transferencia bancaria"
+    ],
+    "_en": "668614f84b12158a"
+  }
+}
