@@ -37,7 +37,7 @@
       "beat": "software"
     },
     {
-      "claim": "WalletLink can alter the payee and amount of a bank transfer",
+      "claim": "WalletLink can swap the payee of a bank transfer, and sometimes the amount",
       "attribution": "Malwarebytes Labs (2026)",
       "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
       "peer_reviewed": false,
@@ -59,17 +59,17 @@
     "#design",
     "#gummietech"
   ],
-  "alt_text": "Slide 1 says Windows Search drops the WebView2 shell and preview pane; slide 2 says GPT‑6.3 Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, OpenAI says; slide 3 says Midjourney says V9 can generate full paragraphs of text within images; slide 4 says Discord says its Rust-based Phoenix client will use less RAM and CPU than Electron; slide 5 says WalletLink can alter the payee and amount of a bank transfer.",
+  "alt_text": "Slide 1 says Windows Search drops the WebView2 shell and preview pane; slide 2 says GPT‑6.3 Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, OpenAI says; slide 3 says Midjourney says V9 can generate full paragraphs of text within images; slide 4 says Discord says its Rust-based Phoenix client will use less RAM and CPU than Electron; slide 5 says WalletLink can swap the payee of a bank transfer, and sometimes the amount.",
   "es": {
     "domain": "esta semana",
-    "hook": "Windows Search finalmente elimina el panel de vista previa engorroso — y 4 más",
+    "hook": "Windows Search finalmente elimina el torpe panel de vista previa — y 4 más",
     "items": [
-      "Windows 11 Search elimina la capa WebView2 y el panel de vista previa, aliviando las quejas de los usuarios",
-      "GPT‑6.3 Astra: supera a Gemini 4 Neon y Claude Fable 5.2 en Terminal‑Bench 4.1, según OpenAI",
+      "Windows 11 Search: elimina la capa WebView2 y el panel de vista previa, aliviando las quejas de los usuarios",
+      "GPT‑6.3 Astra: supera a Gemini 4 Neon y Claude Fable 5.2 en Terminal-Bench 4.1, según OpenAI",
       "Midjourney: afirma que V9 puede generar párrafos completos de texto dentro de imágenes",
-      "Discord: dice que su cliente Phoenix, basado en Rust, usará menos RAM y CPU que Electron",
-      "WalletLink: puede modificar el beneficiario y el importe de una transferencia bancaria"
+      "Discord: informa que su cliente Phoenix, basado en Rust, consumirá menos RAM y CPU que Electron",
+      "WalletLink: puede cambiar el beneficiario de una transferencia bancaria, y a veces también el importe"
     ],
-    "_en": "2b80895146a6511b"
+    "_en": "ce5166fa49e4a7e6"
   }
 }
