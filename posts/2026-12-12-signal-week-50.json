@@ -13,7 +13,7 @@
       "beat": "software"
     },
     {
-      "claim": "GPT‑6.3 Astra outperforms Gemini 4 Neon and Claude Fable 5.2 on benchmark",
+      "claim": "GPT‑6.3 Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, OpenAI says",
       "attribution": "OpenAI (2026)",
       "source_url": "https://openai.com/index/introducing-gpt-6-3-astra",
       "peer_reviewed": false,
@@ -21,7 +21,7 @@
       "beat": "ai"
     },
     {
-      "claim": "Midjourney V9 can generate full paragraphs of text within images",
+      "claim": "Midjourney says V9 can generate full paragraphs of text within images",
       "attribution": "The Decoder (2026)",
       "source_url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/",
       "peer_reviewed": false,
@@ -29,7 +29,7 @@
       "beat": "ai"
     },
     {
-      "claim": "Discord Phoenix reduces RAM and CPU usage compared to the Electron client",
+      "claim": "Discord says its Rust-based Phoenix client will use less RAM and CPU than Electron",
       "attribution": "Ars Technica (2026)",
       "source_url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/",
       "peer_reviewed": false,
@@ -45,7 +45,7 @@
       "beat": "security"
     }
   ],
-  "caption": "Microsoft finally fixed the Search bar you’ve complained about. OpenAI’s new model also raises the bar for AI coding. Which update will you notice first, smoother search or faster AI?",
+  "caption": "Microsoft is rolling out a lighter Windows Search. OpenAI says its new model beats rivals on one coding benchmark. Which update will you notice first?",
   "keywords": [
     "Windows Search",
     "GPT-6.3",
@@ -59,17 +59,17 @@
     "#design",
     "#gummietech"
   ],
-  "alt_text": "Slide 1 says Windows Search drops the WebView2 shell and preview pane; slide 2 says GPT‑6.3 Astra outperforms Gemini 4 Neon and Claude Fable 5.2 on benchmark; slide 3 says Midjourney V9 can generate full paragraphs of text within images; slide 4 says Discord Phoenix reduces RAM and CPU usage compared to the Electron client; slide 5 says WalletLink can alter the payee and amount of a bank transfer.",
+  "alt_text": "Slide 1 says Windows Search drops the WebView2 shell and preview pane; slide 2 says GPT‑6.3 Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, OpenAI says; slide 3 says Midjourney says V9 can generate full paragraphs of text within images; slide 4 says Discord says its Rust-based Phoenix client will use less RAM and CPU than Electron; slide 5 says WalletLink can alter the payee and amount of a bank transfer.",
   "es": {
     "domain": "esta semana",
-    "hook": "Windows Search finalmente elimina el engorroso panel de vista previa — y 4 más",
+    "hook": "Windows Search finalmente elimina el panel de vista previa engorroso — y 4 más",
     "items": [
-      "Windows 11 Search: elimina la capa WebView2 y el panel de vista previa, aliviando las quejas de los usuarios",
-      "GPT‑6.3 Astra: supera a Gemini 4 Neon y a Claude Fable 5.2 en el benchmark",
-      "Midjourney V9: puede generar párrafos completos de texto dentro de imágenes",
-      "Discord Phoenix: reduce el uso de RAM y CPU en comparación con el cliente Electron",
+      "Windows 11 Search elimina la capa WebView2 y el panel de vista previa, aliviando las quejas de los usuarios",
+      "GPT‑6.3 Astra: supera a Gemini 4 Neon y Claude Fable 5.2 en Terminal‑Bench 4.1, según OpenAI",
+      "Midjourney: afirma que V9 puede generar párrafos completos de texto dentro de imágenes",
+      "Discord: dice que su cliente Phoenix, basado en Rust, usará menos RAM y CPU que Electron",
       "WalletLink: puede modificar el beneficiario y el importe de una transferencia bancaria"
     ],
-    "_en": "668614f84b12158a"
+    "_en": "2b80895146a6511b"
   }
 }
