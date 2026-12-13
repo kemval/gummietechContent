@@ -5,7 +5,7 @@
   "hook": "An auto-updated editor extension let an attacker copy GitHub's internal repositories.",
   "what_broke": "An attacker copied about 4,300 private GitHub-internal repositories on May 18, 2026. They also ran unauthorized workflows in 11 internal repositories to extract secrets.",
   "timeline": [
-    "15:21 UTC: The extension updated itself on an employee's laptop and sent their GitHub CLI token to the attacker.",
+    "About 15:21 UTC: The extension updated itself on an employee's laptop and sent their GitHub CLI token to the attacker.",
     "16:45 UTC: GitHub's automated detection flagged deleted workflow runs and bulk archive downloads, just as the downloading began.",
     "19:58 UTC: GitHub's incident team revoked the compromised OAuth token."
   ],
@@ -34,16 +34,16 @@
   "incident_report": true,
   "es": {
     "domain": "seguridad",
-    "hook": "Una extensión del editor que se actualizó automáticamente permitió a un atacante copiar los repositorios internos de GitHub.",
-    "what_broke": "Un atacante copió alrededor de 4 300 repositorios privados internos de GitHub el 18 de mayo de 2026. Además, ejecutó flujos de trabajo no autorizados en 11 repositorios internos para extraer secretos.",
+    "hook": "Una extensión del editor que se actualiza automáticamente permitió a un atacante copiar repositorios internos de GitHub.",
+    "what_broke": "Un atacante copió alrededor de 4 300 repositorios internos privados de GitHub el 18 de mayo de 2026. Además, ejecutó flujos de trabajo no autorizados en 11 repositorios internos para extraer secretos.",
     "timeline": [
-      "15:21 UTC: La extensión se actualizó en el portátil de un empleado y envió su token de GitHub CLI al atacante.",
-      "16:45 UTC: La detección automatizada de GitHub marcó ejecuciones de flujos de trabajo eliminadas y descargas masivas de archivos, justo cuando comenzaba la descarga.",
-      "19:58 UTC: El equipo de incidentes de GitHub revocó el token OAuth comprometido."
+      "Alrededor de las 15:21 UTC, la extensión se actualizó automáticamente en la laptop de un empleado y envió su token de GitHub CLI al atacante.",
+      "A las 16:45 UTC, la detección automatizada de GitHub señaló ejecuciones de flujos de trabajo eliminadas y descargas masivas de archivos, justo cuando comenzaba la descarga.",
+      "A las 19:58 UTC, el equipo de incidentes de GitHub revocó el token OAuth comprometido."
     ],
-    "root_cause": "Una versión maliciosa de la extensión Nx Console para VS Code se actualizó en el portátil de un empleado y robó un token OAuth de GitHub CLI.",
-    "the_fix": "GitHub revocó el token, rotó las credenciales expuestas y reinstaló el sistema operativo del portátil. Además, está imponiendo una lista blanca y controles de auto-actualización para las extensiones de VS Code.",
-    "the_catch": "GitHub afirma que no encontró evidencia de que el atacante accediera a repositorios o datos de clientes. Algunos repositorios internos contenían información limitada proporcionada por clientes, como datos de contacto comercial.",
-    "_en": "e101983dc407988c"
+    "root_cause": "Una versión maliciosa de la extensión Nx Console para VS Code se actualizó automáticamente en la laptop de un empleado y robó un token OAuth de GitHub CLI.",
+    "the_fix": "GitHub revocó el token, rotó las credenciales expuestas y reinstaló la imagen del portátil. Además, está imponiendo una lista blanca y controles de auto‑actualización para las extensiones de VS Code.",
+    "the_catch": "GitHub afirma no haber encontrado evidencia de que el atacante accediera a repositorios o datos de clientes. Algunos repositorios internos contenían información limitada proporcionada por clientes, como datos de contacto comercial.",
+    "_en": "128c25743c19fce2"
   }
 }
