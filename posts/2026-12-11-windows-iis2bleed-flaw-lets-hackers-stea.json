@@ -41,5 +41,8 @@
     "the_catch": "Aún no se ha reportado explotación en entornos reales.",
     "_en": "84a833e79c71484a"
   },
-  "published_at": "2026-12-11"
+  "published_at": "2026-12-11",
+  "metrics": {
+    "asked_at": "2026-12-14"
+  }
 }
