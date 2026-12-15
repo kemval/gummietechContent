@@ -72,5 +72,8 @@
     ],
     "_en": "ce5166fa49e4a7e6"
   },
-  "published_at": "2026-12-12"
+  "published_at": "2026-12-12",
+  "metrics": {
+    "asked_at": "2026-12-15"
+  }
 }
