@@ -1,0 +1,41 @@
+{
+  "post_type": "drop",
+  "domain": "cloud computing",
+  "colorway": "ember",
+  "hook": "Microsoft Azure outage lasted more than 11 hours.",
+  "hooks": [
+    "Microsoft Azure outage lasted more than 11 hours.",
+    "The storage servers crashed and took down VMs and databases.",
+    "Microsoft says 7 % of affected storage units were manually recovered before automation."
+  ],
+  "what_happened": "A memory‑corruption issue in Azure’s Host Agent caused storage clusters to fail, leading to an 11‑hour outage affecting VMs and databases.",
+  "why_it_matters": "The outage forced hundreds of flight cancellations in India and highlights the need for faster, automated recovery of cloud storage.",
+  "the_catch": "Microsoft says the memory‑corruption cause is still under investigation.",
+  "caption": "Microsoft reports an 11‑hour Azure outage caused by memory corruption in its storage host agent. Impacted?",
+  "keywords": [
+    "Azure",
+    "outage",
+    "storage"
+  ],
+  "hashtags": [
+    "#azure",
+    "#cloudoutage",
+    "#storagetech",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains the 11‑hour Azure outage, its memory‑corruption cause, impact on services, and the need for faster recovery.",
+  "source_url": "https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/",
+  "attribution": "Ars Technica",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "software",
+  "picked_because": "Readers would miss learning about a major Microsoft outage that could disrupt millions of users' productivity and cloud services today.",
+  "es": {
+    "domain": "computación en la nube",
+    "hook": "La interrupción de Microsoft Azure duró más de 11 horas.",
+    "what_happened": "Un problema de corrupción de memoria en el Host Agent de Azure hizo que los clústeres de almacenamiento fallaran, lo que provocó una interrupción de 11 horas que afectó a máquinas virtuales y bases de datos.",
+    "why_it_matters": "La interrupción obligó a cancelar cientos de vuelos en la India y subraya la necesidad de una recuperación más rápida y automatizada del almacenamiento en la nube.",
+    "the_catch": "Microsoft indica que la causa de la corrupción de memoria sigue bajo investigación.",
+    "_en": "a92035b48521d0f4"
+  }
+}
