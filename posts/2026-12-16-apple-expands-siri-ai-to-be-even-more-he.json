@@ -8,8 +8,8 @@
     "Apple expanded Siri AI across its apps with the 27.3 updates.",
     "Apple says software version 27.3 adds four languages to Siri AI."
   ],
-  "what_happened": "Apple added deeper app controls and visual search to Siri AI in its 27.3 software updates.",
-  "why_it_matters": "Apple says users can ask Siri to organize photo albums, manage emails, or track health metrics.",
+  "what_happened": "Apple added more complex in-app tasks and Visual Intelligence access with Apple Pencil to Siri AI in its 27.3 updates.",
+  "why_it_matters": "Apple says users can ask Siri to organize photo albums, move emails into folders, or see health insights.",
   "the_catch": "Apple says HomePod mini 2 requires a connected iPhone for personal context understanding.",
   "caption": "Apple expanded Siri AI capabilities across its apps in the 27.3 software update for iPhone, iPad, and Mac. Do you use voice assistants to organize your photos and email folders?",
   "keywords": [
@@ -32,10 +32,10 @@
   "picked_because": "Missing the Siri AI 27.3 update would leave users without new capabilities and language support across all Apple devices.",
   "es": {
     "domain": "software móvil",
-    "hook": "Apple actualizó la IA de Siri para gestionar tareas dentro de aplicaciones como Fotos.",
-    "what_happened": "Apple añadió controles de aplicación más profundos y búsqueda visual a la IA de Siri en sus actualizaciones de software, versión 27,3.",
-    "why_it_matters": "Apple dice que los usuarios pueden pedirle a Siri que organice álbumes de fotos, gestione correos electrónicos o haga seguimiento de métricas de salud.",
+    "hook": "Apple actualizó la IA de Siri para realizar tareas dentro de aplicaciones como Fotos.",
+    "what_happened": "Apple añadió tareas más complejas dentro de aplicaciones y acceso a la inteligencia visual mediante el Apple Pencil a la IA de Siri en sus actualizaciones 27,3.",
+    "why_it_matters": "Apple afirma que los usuarios pueden solicitar a Siri que organice álbumes de fotos, mueva correos electrónicos a carpetas o consulte información de salud.",
     "the_catch": "Apple indica que el HomePod mini 2 requiere un iPhone conectado para entender el contexto personal.",
-    "_en": "a722f656662b03ea"
+    "_en": "3384b480ff862eb6"
   }
 }
