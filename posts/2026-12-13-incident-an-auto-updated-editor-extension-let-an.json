@@ -46,5 +46,8 @@
     "the_catch": "GitHub afirma no haber encontrado evidencia de que el atacante accediera a repositorios o datos de clientes. Algunos repositorios internos contenían información limitada proporcionada por clientes, como datos de contacto comercial.",
     "_en": "128c25743c19fce2"
   },
-  "published_at": "2026-12-13"
+  "published_at": "2026-12-13",
+  "metrics": {
+    "asked_at": "2026-12-16"
+  }
 }
