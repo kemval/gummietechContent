@@ -4,9 +4,9 @@
   "colorway": "bloom",
   "hook": "An attack that rides in on software you already trust.",
   "term": "Supply-chain attack",
-  "definition": "An attack that reaches its victims through software or updates they already use and trust, instead of attacking them directly.",
+  "definition": "An attack that arrives through software you already depend on, like a trusted extension's update.",
   "example": "A malicious Nx Console release updated itself on a GitHub employee's laptop and sent out their token. The attacker copied about 4,300 internal repositories.",
-  "the_catch": "It is not only a risk from strange downloads. Here the trusted tool was the way in: the extension updated automatically to the malicious version.",
+  "the_catch": "GitHub's lesson: editor extensions run with the developer's access, so treat them as supply-chain dependencies with the same scrutiny as code.",
   "example_post": "2026-12-13-incident-an-auto-updated-editor-extension-let-an",
   "caption": "A supply-chain attack reaches people through software they already trust, like an extension that updates itself. GitHub's own write-up describes one that exposed about 4,300 internal repositories. Do you let your apps auto-update, or do you update by hand?",
   "keywords": [
@@ -20,18 +20,18 @@
     "#github",
     "#gummietech"
   ],
-  "alt_text": "A five-slide glossary carousel defining a supply-chain attack: an attack that reaches victims through software or updates they already trust, an example from an earlier gummietech post about a malicious editor extension update at GitHub, and the common mistake of thinking the victim did something wrong.",
+  "alt_text": "A five-slide glossary carousel defining a supply-chain attack: an attack that arrives through software you already depend on, an example from an earlier gummietech post about a malicious editor extension update at GitHub, and the catch: GitHub's lesson that editor extensions run with the developer's access.",
   "source_url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
   "attribution": "GitHub, “Update on the May 2026 GitHub security incident”, 10 Dec 2026",
   "peer_reviewed": false,
   "incident_report": true,
   "es": {
     "domain": "seguridad de software",
-    "hook": "Un ataque que se introduce a través del software en el que ya confías",
+    "hook": "Un ataque que se infiltra a través del software en el que ya confías.",
     "term": "Ataque de cadena de suministro",
-    "definition": "Un ataque que llega a sus víctimas a través del software o de las actualizaciones que ya usan y en los que confían, en lugar de atacarlas directamente",
-    "example": "Una versión maliciosa de Nx Console se actualizó en la laptop de un empleado de GitHub y envió el token. El atacante copió aproximadamente 4 300 repositorios internos",
-    "the_catch": "No es solo un riesgo por descargas sospechosas. En este caso, la herramienta de confianza fue la vía de entrada: la extensión se actualizó automáticamente a la versión maliciosa",
-    "_en": "7db56e251999b237"
+    "definition": "Un ataque que llega a través del software del que ya dependes, como la actualización de una extensión de confianza.",
+    "example": "Una versión maliciosa de Nx Console se actualizó en la laptop de un empleado de GitHub y envió su token. El atacante copió aproximadamente 4 300 repositorios internos.",
+    "the_catch": "Lección de GitHub: las extensiones del editor se ejecutan con el acceso del desarrollador, por lo que debes tratarlas como dependencias de cadena de suministro con el mismo escrutinio que al código.",
+    "_en": "e79b2bf529887166"
   }
 }
