@@ -102,6 +102,17 @@
 #                   Raspberry Pi, Citizen Lab, EFF, How-To Geek, Lifehacker
 #                   (deals), Privacy Guides (360d stale), Ai2 (mostly climate
 #                   work, a `science` beat never queued).
+#
+# Retired 2026-12-16: Cloudflare blocks GitHub's runners, and no free route
+# gets past it (a proxy costs money). Re-probe from a runner, not a laptop.
+#
+#   The Robot Report  403 with `cf-mitigated: challenge` from every network
+#                     since 2026-12-15. Robotics is a secondary beat;
+#                     IEEE Spectrum's main feed carries its big stories (its
+#                     /feeds/topic/robotics.rss overlapped 3 of 10).
+#   NASASpaceflight   200 from a home network, 403 from the runners on most
+#                     ingest runs since 2026-12-09. Space stays covered by
+#                     NASA Technology.
 
 # --- retired 2026-10-17: the account went technology only ---
 #
@@ -115,7 +126,8 @@
 # are in git history. Mixed tech outlets (Ars Technica, MIT Technology
 # Review, Tech Xplore, New Atlas) stay, and score.py's beat filters them:
 # a `science` item is never queued. Space stays as technology through
-# NASASpaceflight and NASA Technology, a secondary beat.
+# NASA Technology, a secondary beat (NASASpaceflight retired 2026-12-16,
+# below).
 
 # `reports` (2026-10-17) lists where a news outlet publishes its own
 # reporting, measured from the sheet's rows. A page under one of them with
@@ -389,12 +401,25 @@ feeds:
     topic: engineering
     reports: [spectrum.ieee.org/]
 
-  # Trade press, so some items are deals and financing. DROP_PATTERNS catches
-  # "acquires" but not "to acquire" — expect a few business items at scoring.
-  - name: The Robot Report
-    url: https://www.therobotreport.com/feed/
-    topic: robotics
-    reports: [therobotreport.com/]
+  # Added 2026-12-16, in place of The Robot Report (see the retired list at
+  # the end of this file). Google's consumer launches — Chrome, Android,
+  # Search, Gmail, Workspace, Fitbit — ~1.3/day: products millions use, which
+  # the AI and Safety & Security feeds above leave out. The whole-blog feed
+  # (blog.google/rss/, ~3.6/day) was passed over: half of it is the AI feed
+  # again plus company-news PR.
+  - name: Google Products & Platforms
+    url: https://blog.google/products-and-platforms/rss/
+    topic: tech
+    announces: [blog.google/]
+
+  # Added 2026-12-16, in place of NASASpaceflight. Firefox's own release
+  # notes for people, ~0.2/day, often a step a reader can take (update,
+  # turn on a setting). Its posts moved off blog.mozilla.org, whose feed is
+  # Mozilla policy and board news now.
+  - name: Firefox Blog
+    url: https://www.firefox.com/en-US/blog/feed/
+    topic: tech
+    announces: [firefox.com/en-us/blog/]
 
   - name: InfoQ AI/ML/Data
     url: https://feed.infoq.com/ai-ml-data-eng/
@@ -444,14 +469,10 @@ feeds:
   # sweep, and a permanent "1 empty" in a checker's summary is how a person
   # learns to skim past its output. Space is the best-covered topic in this
   # file anyway — Phys.org Space, Universe Today, NASASpaceflight, AAS Nova,
-  # two ESA feeds and three NASA ones. Restore the entry if Future ever fixes
+  # two ESA feeds and three NASA ones (as of 2026-10; all but NASA
+  # Technology retired since). Restore the entry if Future ever fixes
   # the slug; re-probe https://www.space.com/feeds.xml and look for <item>.
 
-
-  - name: NASASpaceflight
-    url: https://www.nasaspaceflight.com/feed/
-    topic: space
-    reports: [nasaspaceflight.com/]
 
   - name: New Atlas
     url: https://newatlas.com/index.rss
