@@ -33,5 +33,6 @@
     "example": "Una versión maliciosa de Nx Console se actualizó en la laptop de un empleado de GitHub y envió su token. El atacante copió aproximadamente 4 300 repositorios internos.",
     "the_catch": "Lección de GitHub: las extensiones del editor se ejecutan con el acceso del desarrollador, por lo que debes tratarlas como dependencias de cadena de suministro con el mismo escrutinio que al código.",
     "_en": "e79b2bf529887166"
-  }
+  },
+  "published_at": "2026-12-15"
 }
