@@ -38,5 +38,8 @@
     "the_catch": "Microsoft afirma que las causas subyacentes de la corrupción de memoria siguen bajo investigación; la revisión completa del incidente aún no se ha publicado.",
     "_en": "4e6a1aad7b87d4b5"
   },
-  "published_at": "2026-12-14"
+  "published_at": "2026-12-14",
+  "metrics": {
+    "asked_at": "2026-12-17"
+  }
 }
