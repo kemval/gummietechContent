@@ -1,0 +1,49 @@
+{
+  "post_type": "breakdown",
+  "domain": "Mobile software",
+  "colorway": "signal",
+  "hook": "How Siri AI works inside your apps, not just answers",
+  "the_question": "Apple says a person can ask Siri to move every email from their son's school into a Family folder.",
+  "the_intuition": "The common guess is that Siri still just answers questions, and the person does the tapping.",
+  "mechanism": [
+    "Apple says Siri AI handles complex tasks across its apps, including Mail, Photos, Calendar, Notes and Safari. A request becomes an action inside the app.",
+    "In Safari, Apple says Siri can draw on a whole web page, even the part not in view, to answer a question or act.",
+    "Apple says Siri AI and Apple Intelligence use on-device processing and Private Cloud Compute. For recognized Health queries, Apple says data is not stored."
+  ],
+  "why_it_matters": "Apple describes sorting photos into an album or finding gluten-free items on a menu by asking, not by scrolling and tapping.",
+  "the_catch": "This is Apple's own announcement, not a study. Siri AI is in beta, and Apple says server-side features have daily usage limits.",
+  "caption": "Apple says its 27.3 software updates let Siri AI work across apps like Mail, Photos and Safari, with some requests handled on the device and some in Private Cloud Compute. It is Apple's own description, and Siri AI is in beta. Would you rather ask Siri to sort your inbox or do it yourself?",
+  "keywords": [
+    "Siri AI",
+    "Apple Intelligence",
+    "Private Cloud Compute",
+    "voice assistant"
+  ],
+  "hashtags": [
+    "#siri",
+    "#apple",
+    "#appleintelligence",
+    "#howitworks",
+    "#gummietech"
+  ],
+  "alt_text": "An eight-slide carousel explaining how Apple says Siri AI works in its 27.3 software updates: it acts inside apps like Mail and Photos, can draw on a whole web page in Safari, and uses on-device processing and Private Cloud Compute. Based on Apple's own announcement.",
+  "source_url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+  "attribution": "Apple",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "es": {
+    "domain": "software móvil",
+    "hook": "Cómo funciona Siri AI dentro de tus aplicaciones, no solo responde",
+    "the_question": "Apple dice que una persona puede pedirle a Siri que mueva todos los correos electrónicos de la escuela de su hijo a una carpeta Familia",
+    "the_intuition": "La suposición más común es que Siri todavía solo responde preguntas y la persona tiene que tocar la pantalla",
+    "mechanism": [
+      "Apple dice que Siri AI maneja tareas complejas en sus aplicaciones, incluyendo Mail, Fotos, Calendario, Notas y Safari. Una solicitud se convierte en una acción dentro de la aplicación",
+      "En Safari, Apple dice que Siri puede usar toda la página web, incluso la parte que no está visible, para responder una pregunta o realizar una acción",
+      "Apple dice que Siri AI y Apple Intelligence utilizan procesamiento en el dispositivo y Private Cloud Compute. Para consultas de Salud reconocidas, Apple afirma que los datos no se almacenan"
+    ],
+    "why_it_matters": "Apple describe ordenar fotos en un álbum o buscar alimentos sin gluten en un menú simplemente preguntando, sin necesidad de desplazarse ni tocar",
+    "the_catch": "Este es un anuncio de Apple, no un estudio. Siri AI está en versión beta, y Apple indica que las funciones en el servidor tienen límites de uso diario",
+    "_en": "cc50487bdfbd5b0e"
+  }
+}
