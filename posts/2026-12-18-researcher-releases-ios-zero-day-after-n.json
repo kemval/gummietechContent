@@ -5,11 +5,11 @@
   "hook": "Hotd0g lets iOS apps break out of the sandbox.",
   "hooks": [
     "Hotd0g lets iOS apps break out of the sandbox.",
-    "Someone released a tool that can read and write most iPhone files.",
+    "Someone released a tool that reads and writes files in iPhone folders.",
     "Hotd0g works on iOS 15.0 to 27.3 (RC)."
   ],
   "what_happened": "Researcher lostfnm released Hotd0g, an unpatched sandbox escape that reads and writes files under three iOS folders, on iOS 15.0 to 27.3 (RC).",
-  "why_it_matters": "It shows iOS sandbox protections can be bypassed, letting apps access data they normally cannot.",
+  "why_it_matters": "lostfnm says it bypasses iOS sandbox protections, letting apps reach data they normally cannot.",
   "the_catch": "It cannot access the Keychain, TCC, or live Health data.",
   "caption": "Hotd0g is an unpatched iOS sandbox escape that reads and writes files on iOS 15.0 to 27.3 (RC). Seen this?",
   "keywords": [
@@ -33,10 +33,10 @@
   "picked_because": "Readers would miss the disclosure of a critical iOS zero‑day that could let attackers execute code on iPhones before a patch is released.",
   "es": {
     "domain": "seguridad",
-    "hook": "Hotd0g permite que las aplicaciones de iOS escapen de la sandbox.",
-    "what_happened": "El investigador lostfnm lanzó Hotd0g, un escape de sandbox sin parchear que lee y escribe archivos en tres carpetas de iOS, compatible con iOS 15,0 a 27,3 (RC).",
-    "why_it_matters": "Muestra que las protecciones de sandbox de iOS pueden ser eludidas, permitiendo que las aplicaciones accedan a datos que normalmente no pueden.",
-    "the_catch": "No puede acceder al Keychain, a TCC ni a los datos de Salud en tiempo real.",
-    "_en": "61b326fd28774f84"
+    "hook": "Hotd0g permite a las aplicaciones iOS escapar de la sandbox.",
+    "what_happened": "El investigador lostfnm lanzó Hotd0g, un escape de sandbox sin parchear que lee y escribe archivos en tres carpetas de iOS, para iOS 15,0 a 27,3 (RC).",
+    "why_it_matters": "lostfnm afirma que elude las protecciones de la sandbox de iOS, permitiendo que las aplicaciones accedan a datos a los que normalmente no pueden.",
+    "the_catch": "No puede acceder al Keychain, al TCC ni a los datos de Health en tiempo real.",
+    "_en": "29dde08b1b4100db"
   }
 }
