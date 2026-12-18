@@ -34,5 +34,8 @@
     "the_catch": "Lección de GitHub: las extensiones del editor se ejecutan con el acceso del desarrollador, por lo que debes tratarlas como dependencias de cadena de suministro con el mismo escrutinio que al código.",
     "_en": "e79b2bf529887166"
   },
-  "published_at": "2026-12-15"
+  "published_at": "2026-12-15",
+  "metrics": {
+    "asked_at": "2026-12-18"
+  }
 }
