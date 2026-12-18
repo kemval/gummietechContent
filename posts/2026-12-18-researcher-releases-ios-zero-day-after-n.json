@@ -38,5 +38,6 @@
     "why_it_matters": "lostfnm afirma que elude las protecciones de la sandbox de iOS, permitiendo que las aplicaciones accedan a datos a los que normalmente no pueden.",
     "the_catch": "No puede acceder al Keychain, al TCC ni a los datos de Health en tiempo real.",
     "_en": "29dde08b1b4100db"
-  }
+  },
+  "published_at": "2026-12-18"
 }
