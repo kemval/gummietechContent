@@ -34,5 +34,9 @@
     "what_to_do": "En Windows o macOS, abre el menú de tres puntos de Chrome, selecciona Ayuda > Acerca de Google Chrome y presiona Reiniciar si se te solicita.",
     "the_catch": "Google está desplegando la actualización durante días y semanas, por lo que tu Chrome puede que aún no la tenga.",
     "_en": "31927da3eff8f658"
+  },
+  "rejected": {
+    "at": "2026-12-18",
+    "reason": ""
   }
 }
