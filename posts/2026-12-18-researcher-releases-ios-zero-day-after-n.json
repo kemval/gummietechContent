@@ -1,0 +1,42 @@
+{
+  "post_type": "drop",
+  "domain": "security",
+  "colorway": "bloom",
+  "hook": "Hotd0g lets iOS apps break out of the sandbox.",
+  "hooks": [
+    "Hotd0g lets iOS apps break out of the sandbox.",
+    "Someone released a tool that can read and write most iPhone files.",
+    "Hotd0g works on iOS 15.0 to 27.3 (RC)."
+  ],
+  "what_happened": "A GitHub repo released Hotd0g, a sandbox escape that can read and write most iOS file system locations on iOS 15.0‑27.3.",
+  "why_it_matters": "It shows iOS sandbox protections can be bypassed, letting apps access data they normally cannot.",
+  "the_catch": "It cannot access the Keychain, TCC, or live Health data.",
+  "caption": "Hotd0g is an iOS sandbox escape that reads and writes files on iOS 15‑27.3. Seen this?",
+  "keywords": [
+    "ios",
+    "sandbox",
+    "exploit"
+  ],
+  "hashtags": [
+    "#ios",
+    "#security",
+    "#exploit",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that Hotd0g breaks the iOS sandbox on versions 15‑27.3, cannot reach Keychain or Health data, and notes its limitation.",
+  "source_url": "https://github.com/lostfnm/hotd0g",
+  "code_url": "https://github.com/lostfnm/hotd0g",
+  "attribution": "GitHub",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "security",
+  "picked_because": "Readers would miss the disclosure of a critical iOS zero‑day that could let attackers execute code on iPhones before a patch is released.",
+  "es": {
+    "domain": "seguridad",
+    "hook": "Hotd0g permite a las aplicaciones iOS salir del entorno aislado.",
+    "what_happened": "Un repositorio en GitHub publicó Hotd0g, una herramienta de escape del entorno aislado que puede leer y escribir en la mayoría de las ubicaciones del sistema de archivos en iOS 15.0‑27.3.",
+    "why_it_matters": "Esto demuestra que las protecciones del entorno aislado de iOS pueden ser vulneradas, lo que permite a las aplicaciones acceder a datos que normalmente no pueden.",
+    "the_catch": "No puede acceder al Keychain, al TCC ni a los datos en tiempo real de Health.",
+    "_en": "12666a9dc810b1df"
+  }
+}

@@ -39,5 +39,9 @@
     "what_to_do": "Cuando se despliegue, los padres podrán elegir la versión de Search sin IA mediante la aplicación Family Link.",
     "the_catch": "La opción de exclusión se implementará durante los próximos meses, no será instantánea.",
     "_en": "361043ab5634c968"
+  },
+  "rejected": {
+    "at": "2026-12-18",
+    "reason": ""
   }
 }
