@@ -2,11 +2,11 @@
   "post_type": "drop",
   "domain": "browser security",
   "colorway": "bloom",
-  "hook": "Google says the update includes 236 security fixes, 22 of them critical.",
+  "hook": "Chrome's update includes 236 security fixes, 22 of them critical.",
   "what_happened": "Google released Chrome 159.0.8154.107, fixing 236 security flaws, including 22 critical ones, across Windows, macOS, Linux, and Android.",
   "why_it_matters": "Some of the flaws could let attackers run malicious code when you visit a malicious website.",
   "what_to_do": "On Windows or Mac, open Chrome's three-dot menu, choose Help > About Google Chrome, and click Relaunch if prompted.",
-  "the_catch": "Google says it rolls out over the coming days or weeks, so you may not have it yet.",
+  "the_catch": "It is rolling out over days and weeks, so your Chrome may not have it yet.",
   "caption": "Google’s Chrome 159 update patches 236 security flaws, with 22 rated critical. Updated?",
   "keywords": [
     "chrome",
@@ -28,11 +28,11 @@
   "picked_because": "Readers would miss learning that a Chrome update patches hundreds of security flaws, protecting billions of browsers from attacks",
   "es": {
     "domain": "seguridad del navegador",
-    "hook": "Google dice que la actualización incluye 236 correcciones de seguridad, 22 de ellas críticas.",
-    "what_happened": "Google lanzó Chrome 159.0.8154.107, corrigiendo 236 vulnerabilidades de seguridad, incluyendo 22 críticas, en Windows, macOS, Linux y Android.",
-    "why_it_matters": "Algunas de esas vulnerabilidades podrían permitir a los atacantes ejecutar código malicioso cuando visitas un sitio web malicioso.",
-    "what_to_do": "En Windows o macOS, abre el menú de tres puntos de Chrome, selecciona Ayuda > Acerca de Google Chrome y, si se te solicita, haz clic en Reiniciar.",
-    "the_catch": "Google indica que el despliegue será durante los próximos días o semanas, por lo que es posible que aún no lo tengas.",
-    "_en": "d3c7111893498d9e"
+    "hook": "La actualización de Chrome incluye 236 correcciones de seguridad, 22 de ellas críticas.",
+    "what_happened": "Google lanzó Chrome 159.0.8154.107, corrigiendo 236 vulnerabilidades de seguridad, incluyendo 22 críticas, en los sistemas operativos Windows, macOS, Linux y Android.",
+    "why_it_matters": "Algunas de esas vulnerabilidades podrían permitir a los atacantes ejecutar código malicioso al visitar un sitio web malicioso.",
+    "what_to_do": "En Windows o macOS, abre el menú de tres puntos de Chrome, selecciona Ayuda > Acerca de Google Chrome y presiona Reiniciar si se te solicita.",
+    "the_catch": "Google está desplegando la actualización durante días y semanas, por lo que tu Chrome puede que aún no la tenga.",
+    "_en": "31927da3eff8f658"
   }
 }
