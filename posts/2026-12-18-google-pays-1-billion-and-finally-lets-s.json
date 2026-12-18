@@ -2,17 +2,17 @@
   "post_type": "drop",
   "domain": "AI search",
   "colorway": "orbit",
-  "hook": "Google Search can now run without AI Overviews for schools.",
+  "hook": "Google will let schools turn off AI in Search, in coming months.",
   "hooks": [
-    "Google Search can now run without AI Overviews for schools.",
+    "Google will let schools turn off AI in Search, in coming months.",
     "Google agreed to let schools and parents turn off AI in Search.",
     "Google says it will pay $1 billion to settle the FTC case."
   ],
-  "what_happened": "Google will let school admins and parents opt out of AI Overviews, AI Mode, and Lens in Search, after paying $1 billion settlement.",
+  "what_happened": "Google will pay $1 billion in an FTC settlement and let school admins and parents opt out of AI Overviews, AI Mode and Lens.",
   "why_it_matters": "Schools can keep Search without AI, preserving control and avoiding loss of access that would have started in 2027.",
-  "what_to_do": "Use the Family Link app to opt out of AI Overviews, AI Mode, and Lens in Search.",
+  "what_to_do": "When it rolls out, parents can choose the AI-free Search version through the Family Link app.",
   "the_catch": "The opt‑out option will be rolled out over the coming months, not instantly.",
-  "caption": "Google will pay $1 billion and let schools turn off AI features in Search. AI on or off?",
+  "caption": "Google will pay $1 billion and let schools turn off AI features in Search. AI on or off?",
   "keywords": [
     "Google",
     "AI",
@@ -24,7 +24,7 @@
     "#privacysettlement",
     "#gummietech"
   ],
-  "alt_text": "The carousel explains that Google will pay $1 billion and let schools opt out of AI features in Search via the Family Link app.",
+  "alt_text": "The carousel explains that Google will pay $1 billion and let schools opt out of AI features in Search via the Family Link app.",
   "source_url": "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement/",
   "attribution": "The Decoder",
   "peer_reviewed": false,
@@ -32,12 +32,12 @@
   "beat": "security",
   "picked_because": "Readers would miss the biggest FTC settlement ever, changing how schools and kids can opt out of AI‑powered Google Search.",
   "es": {
-    "domain": "búsqueda de IA",
-    "hook": "Google Search ahora puede funcionar sin AI Overviews para las escuelas",
-    "what_happened": "Google permitirá que los administradores escolares y los padres opten por excluirse de AI Overviews, AI Mode y Lens in Search, después de pagar un acuerdo de mil millones de dólares",
-    "why_it_matters": "Las escuelas pueden seguir usando Search sin IA, preservando el control y evitando la pérdida de acceso que habría comenzado en 2027",
-    "what_to_do": "Usa la aplicación Family Link para excluirte de AI Overviews, AI Mode y Lens in Search",
-    "the_catch": "La opción de exclusión se implementará en los próximos meses, no será instantánea",
-    "_en": "0b5cdcdff72765be"
+    "domain": "búsqueda con IA",
+    "hook": "Google permitirá a las escuelas desactivar la IA en Search en los próximos meses.",
+    "what_happened": "Google pagará mil millones de dólares en un acuerdo con la FTC y permitirá que los administradores escolares y los padres opten por no usar AI Overviews, AI Mode y Lens.",
+    "why_it_matters": "Las escuelas pueden mantener Search sin IA, preservando el control y evitando la pérdida de acceso que habría comenzado en 2027.",
+    "what_to_do": "Cuando se despliegue, los padres podrán elegir la versión de Search sin IA mediante la aplicación Family Link.",
+    "the_catch": "La opción de exclusión se implementará durante los próximos meses, no será instantánea.",
+    "_en": "361043ab5634c968"
   }
 }
