@@ -1,0 +1,29 @@
+{
+  "post_type": "drop",
+  "domain": "browser security",
+  "colorway": "bloom",
+  "hook": "Google says the update includes 236 security fixes, 22 of them critical.",
+  "what_happened": "Google released Chrome 159.0.8154.107, fixing 236 security flaws, including 22 critical ones, across Windows, macOS, Linux, and Android.",
+  "why_it_matters": "The fixes stop attackers from running malicious code via compromised web pages, protecting your computer and data.",
+  "what_to_do": "Open Chrome’s three‑dot menu, choose Help > About Google Chrome, and click Relaunch to apply the update.",
+  "the_catch": "",
+  "caption": "Google’s Chrome 159 update patches 236 security flaws, with 22 rated critical. Updated?",
+  "keywords": [
+    "chrome",
+    "security",
+    "update"
+  ],
+  "hashtags": [
+    "#chrome",
+    "#security",
+    "#software",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that Chrome 159 fixes 236 security bugs, 22 critical, and tells users how to update.",
+  "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-236-security-flaws-22-of-them-critical",
+  "attribution": "Malwarebytes",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "security",
+  "picked_because": "Readers would miss learning that a Chrome update patches hundreds of security flaws, protecting billions of browsers from attacks"
+}
