@@ -38,5 +38,8 @@
     "the_catch": "Apple indica que HomePod mini 2 necesita un iPhone conectado para comprender el contexto personal.",
     "_en": "01a593e725692d7f"
   },
-  "published_at": "2026-12-16"
+  "published_at": "2026-12-16",
+  "metrics": {
+    "asked_at": "2026-12-19"
+  }
 }
