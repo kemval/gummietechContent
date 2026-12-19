@@ -21,7 +21,7 @@
       "beat": "ai"
     },
     {
-      "claim": "37 million Govee devices exposed via hard‑coded secret key",
+      "claim": "Govee's hard-coded key could have exposed 37 million devices, researcher says",
       "attribution": "Malwarebytes Labs (2026)",
       "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
       "cve": "CVE-2026-127225",
@@ -38,7 +38,7 @@
       "beat": "security"
     },
     {
-      "claim": "Rust Xbox app starts nearly 80% faster in Ars tests; Microsoft claims 70% less memory",
+      "claim": "Rust Xbox app starts nearly 80% faster in Ars tests; Microsoft claims up to 70% less memory",
       "attribution": "Ars Technica (2026)",
       "source_url": "https://arstechnica.com/gadgets/2026/12/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app/",
       "peer_reviewed": false,
@@ -46,7 +46,7 @@
       "beat": "software"
     }
   ],
-  "caption": "OpenAI's GPT‑Live‑1.2 lets ChatGPT see, hear, and speak in real time. A hard‑coded key exposed 37 million Govee devices, and a MediaTek router-driver flaw lets anyone in range join without the password. Which bug scares you more?",
+  "caption": "OpenAI's GPT‑Live‑1.2 lets ChatGPT see, hear, and speak in real time. A hard‑coded key could have exposed 37 million Govee devices, and some MediaTek‑driver routers may let anyone in range join without the password. Which bug scares you more?",
   "keywords": [
     "GPT‑Live‑1.2",
     "full‑duplex video",
@@ -65,12 +65,12 @@
     "domain": "destacados tecnológicos",
     "hook": "ChatGPT ahora ve, oye y habla en vivo — y 4 más",
     "items": [
-      "ChatGPT ahora puede escuchar, hablar y ver video simultáneamente",
-      "GPT‑Live‑1.2 reemplaza el modo de voz avanzada por procesamiento de video en vivo",
-      "37 millones de dispositivos Govee expuestos mediante una clave secreta codificada",
-      "Fallo en el controlador del router MediaTek: eludir completamente la autenticación funciona en WPA2 y WPA3",
-      "Aplicación Xbox en Rust se inicia casi un 80 % más rápido en pruebas de Ars; Microsoft afirma un 70 % menos de memoria"
+      "ChatGPT: ya puede escuchar, hablar y ver video simultáneamente",
+      "GPT‑Live‑1.2: reemplaza el modo de voz avanzada por procesamiento de video en tiempo real",
+      "Clave codificada de Govee: podría haber expuesto a 37 millones de dispositivos, según un investigador",
+      "Falla del controlador del router MediaTek: permite eludir totalmente la autenticación en WPA2 y WPA3",
+      "Aplicación Xbox en Rust: se inicia casi un 80 % más rápido en pruebas de Ars; Microsoft afirma que usa hasta un 70 % menos de memoria"
     ],
-    "_en": "596b02528fc31988"
+    "_en": "1ec0e4073003f681"
   }
 }
