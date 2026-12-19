@@ -1,0 +1,77 @@
+{
+  "post_type": "signal",
+  "domain": "Tech Highlights",
+  "colorway": "signal",
+  "hook": "ChatGPT now sees, hears, and talks live — plus 4 more",
+  "items": [
+    {
+      "claim": "ChatGPT can now listen, speak, and see video simultaneously",
+      "attribution": "OpenAI (2026)",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "GPT‑Live‑1.2 replaces Advanced Voice Mode with live video processing",
+      "attribution": "The Decoder (2026)",
+      "source_url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "37 million Govee devices exposed via hard‑coded secret key",
+      "attribution": "Malwarebytes Labs (2026)",
+      "source_url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
+      "cve": "CVE-2026-127225",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Full authentication bypass works on WPA2 and WPA3 networks",
+      "attribution": "Hackaday (2026)",
+      "source_url": "https://hackaday.com/2026/12/18/this-week-in-security-mediatek-wi-fi-dirty-wrap-nemesiis-fallout-ai-hulud/",
+      "cve": "CVE-2023-32831",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Rust Xbox app cuts startup time up to 80% and memory 70%",
+      "attribution": "Ars Technica (2026)",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    }
+  ],
+  "caption": "OpenAI's GPT‑Live‑1.2 lets ChatGPT see, hear, and speak in real time, turning your phone into a live guide. A hard‑coded key exposed 37 million Govee devices, and a MediaTek driver flaw lets anyone join your Wi‑Fi. Which bug scares you more?",
+  "keywords": [
+    "GPT‑Live‑1.2",
+    "full‑duplex video",
+    "Govee security flaw",
+    "MediaTek Wi‑Fi bug",
+    "Rust Xbox app"
+  ],
+  "hashtags": [
+    "#ai",
+    "#security",
+    "#hardware",
+    "#gummietech"
+  ],
+  "alt_text": "Five slides each show a short headline on a solid background: slide 1 announces ChatGPT can see, hear and speak live; slide 2 notes GPT‑Live‑1.2 replaces Advanced Voice Mode with video; slide 3 reports 37 million Govee devices exposed by a hard‑coded key; slide 4 describes a MediaTek Wi‑Fi driver authentication bypass; slide 5 highlights a Rust Xbox app cutting startup time and memory use.",
+  "es": {
+    "domain": "destacados tecnológicos",
+    "hook": "ChatGPT ahora ve, oye y habla en tiempo real — y 4 más",
+    "items": [
+      "ChatGPT ahora puede escuchar, hablar y ver video simultáneamente",
+      "GPT‑Live‑1.2 reemplaza el modo de voz avanzado por procesamiento de video en tiempo real",
+      "37 millones de dispositivos Govee expuestos mediante una clave secreta codificada",
+      "El bypass completo de autenticación funciona en redes WPA2 y WPA3",
+      "La app Rust Xbox reduce el tiempo de inicio hasta un 80 % y el uso de memoria hasta un 70 %"
+    ],
+    "_en": "4a22510845b8b430"
+  }
+}
