@@ -46,5 +46,8 @@
     "the_catch": "Este es un anuncio de Apple, no un estudio. Siri AI está en versión beta, y Apple indica que las funciones en el servidor tienen límites de uso diario",
     "_en": "cc50487bdfbd5b0e"
   },
-  "published_at": "2026-12-17"
+  "published_at": "2026-12-17",
+  "metrics": {
+    "asked_at": "2026-12-20"
+  }
 }
