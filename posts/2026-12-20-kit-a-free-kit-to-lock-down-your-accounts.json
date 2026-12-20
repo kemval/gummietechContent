@@ -1,0 +1,58 @@
+{
+  "post_type": "kit",
+  "domain": "Security tools",
+  "colorway": "bloom",
+  "hook": "A free kit to lock down your accounts",
+  "what_for": "Three free tools cover the basics. One keeps your passwords, one holds your second codes, one tells you when your email is in a breach.",
+  "tools": [
+    {
+      "tool": "Bitwarden: A password manager that keeps your passwords in one place. Free: unlimited devices and unlimited passwords.",
+      "attribution": "Bitwarden",
+      "source_url": "https://bitwarden.com/pricing/",
+      "peer_reviewed": false,
+      "announcement": true
+    },
+    {
+      "tool": "Proton Authenticator: An app that makes the second code you type after your password. Free: it is free to use, with no account needed.",
+      "attribution": "Proton",
+      "source_url": "https://proton.me/authenticator",
+      "peer_reviewed": false,
+      "announcement": true
+    },
+    {
+      "tool": "Have I Been Pwned: A site that checks if your email was exposed in a data breach. Free: breach notifications for your email address.",
+      "attribution": "Have I Been Pwned",
+      "source_url": "https://haveibeenpwned.com/NotifyMe",
+      "peer_reviewed": false,
+      "announcement": true
+    }
+  ],
+  "the_catch": "Proton Authenticator needs a Proton Account to sync your 2FA codes across devices. Signing in is not required to use it.",
+  "caption": "Passwords, second codes and breach alerts, all free. Set up one tonight and the other two get easier. Which one are you missing?",
+  "keywords": [
+    "password manager",
+    "2FA",
+    "data breach",
+    "account security"
+  ],
+  "hashtags": [
+    "#cybersecurity",
+    "#privacy",
+    "#passwordmanager",
+    "#2fa",
+    "#gummietech"
+  ],
+  "alt_text": "A slide listing three free security tools: Bitwarden, Proton Authenticator and Have I Been Pwned.",
+  "es": {
+    "domain": "herramientas de seguridad",
+    "hook": "Un kit gratuito para asegurar tus cuentas",
+    "what_for": "Tres herramientas gratuitas cubren lo esencial. Una guarda tus contraseñas, otra guarda tus códigos de verificación de dos factores, y la tercera te avisa cuando tu correo electrónico está en una filtración.",
+    "tools": [
+      "Bitwarden: Un gestor de contraseñas que almacena tus contraseñas en un solo lugar. Gratis: dispositivos ilimitados y contraseñas ilimitadas.",
+      "Proton Authenticator: Una aplicación que genera el código de verificación de dos factores que ingresas después de tu contraseña. Gratis: es gratuito, sin necesidad de cuenta.",
+      "Have I Been Pwned: Un sitio que verifica si tu correo electrónico fue expuesto en una filtración de datos. Gratis: notificaciones de filtraciones para tu dirección de correo electrónico."
+    ],
+    "the_catch": "Proton Authenticator necesita una cuenta de Proton para sincronizar tus códigos 2FA entre dispositivos. No es necesario iniciar sesión para usarlo.",
+    "_en": "0a426614b049926d"
+  }
+}
