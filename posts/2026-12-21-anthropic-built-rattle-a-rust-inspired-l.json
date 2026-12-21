@@ -5,13 +5,12 @@
   "hook": "Anthropic released Rattle, a Rust‑inspired language that verifies code.",
   "hooks": [
     "Anthropic released Rattle, a Rust‑inspired language that verifies code.",
-    "You can write code that proves it works after tiny edits.",
-    "Anthropic says Rattle can recompile in under 100 milliseconds after small changes."
+    "Anthropic says Rattle should recompile in under 100 milliseconds after small edits."
   ],
   "what_happened": "Anthropic released Rattle, a Rust‑inspired language that lets developers write specifications and proofs alongside code, checking them automatically.",
   "why_it_matters": "Anthropic says Rattle is meant to show software can stay safe when AI writes most code; it aims to recompile in under 100 ms.",
   "the_catch": "Anthropic says it isn't production-ready, has no security audit and has known gaps. Building it still needs an unverified Rust toolchain.",
-  "caption": "Anthropic unveiled Rattle, a Rust‑inspired language that formally verifies code down to machine level and recompiles in under 100 ms. Speed or safety?",
+  "caption": "Anthropic released Rattle, a Rust‑inspired language where developers write proofs alongside code. Anthropic says it should recompile in under 100 ms. It is a research preview.",
   "keywords": [
     "formal verification",
     "Rust",
