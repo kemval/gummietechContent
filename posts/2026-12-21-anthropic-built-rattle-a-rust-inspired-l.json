@@ -1,0 +1,41 @@
+{
+  "post_type": "drop",
+  "domain": "programming languages",
+  "colorway": "orbit",
+  "hook": "Anthropic released Rattle, a Rust‑inspired language that verifies code.",
+  "hooks": [
+    "Anthropic released Rattle, a Rust‑inspired language that verifies code.",
+    "You can write code that proves it works after tiny edits.",
+    "Anthropic says Rattle can recompile in under 100 milliseconds after small changes."
+  ],
+  "what_happened": "Anthropic released Rattle, a Rust‑inspired language that lets developers write specifications and proofs alongside code, checking them automatically.",
+  "why_it_matters": "It shows software can stay safe when AI writes most code, and offers fast recompilation and formal verification.",
+  "the_catch": "Anthropic notes Rattle isn’t production‑ready, lacks a security audit, has known gaps, and requires an unverified Rust toolchain.",
+  "caption": "Anthropic unveiled Rattle, a Rust‑inspired language that formally verifies code down to machine level and recompiles in under 100 ms. Speed or safety?",
+  "keywords": [
+    "formal verification",
+    "Rust",
+    "programming language"
+  ],
+  "hashtags": [
+    "#rattle",
+    "#formalverification",
+    "#programming",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains Rattle, a Rust‑inspired language that verifies code, its fast recompilation claim, and its current limitations.",
+  "source_url": "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/",
+  "attribution": "The Decoder",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "software",
+  "picked_because": "Missing the announcement of Anthropic's Rattle language, which could reshape how AI‑generated code is verified for safety across many products, and influence future developer tooling.",
+  "es": {
+    "domain": "lenguajes de programación",
+    "hook": "Anthropic lanzó Rattle, un lenguaje inspirado en Rust que verifica el código.",
+    "what_happened": "Anthropic lanzó Rattle, un lenguaje inspirado en Rust que permite a los desarrolladores escribir especificaciones y pruebas junto al código, verificándolas automáticamente.",
+    "why_it_matters": "Demuestra que el software puede mantenerse seguro cuando la IA escribe la mayor parte del código, y ofrece recompilación rápida y verificación formal.",
+    "the_catch": "Anthropic indica que Rattle no está listo para producción, carece de una auditoría de seguridad, tiene brechas conocidas y requiere una cadena de herramientas de Rust no verificada.",
+    "_en": "7661ff7304d8f37e"
+  }
+}
