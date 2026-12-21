@@ -39,5 +39,8 @@
     "the_catch": "No puede acceder al Keychain, al TCC ni a los datos de Health en tiempo real.",
     "_en": "29dde08b1b4100db"
   },
-  "published_at": "2026-12-18"
+  "published_at": "2026-12-18",
+  "metrics": {
+    "asked_at": "2026-12-21"
+  }
 }
