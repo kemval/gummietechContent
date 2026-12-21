@@ -9,8 +9,8 @@
     "Anthropic says Rattle can recompile in under 100 milliseconds after small changes."
   ],
   "what_happened": "Anthropic released Rattle, a Rust‑inspired language that lets developers write specifications and proofs alongside code, checking them automatically.",
-  "why_it_matters": "It shows software can stay safe when AI writes most code, and offers fast recompilation and formal verification.",
-  "the_catch": "Anthropic notes Rattle isn’t production‑ready, lacks a security audit, has known gaps, and requires an unverified Rust toolchain.",
+  "why_it_matters": "Anthropic says Rattle is meant to show software can stay safe when AI writes most code; it aims to recompile in under 100 ms.",
+  "the_catch": "Anthropic says it isn't production-ready, has no security audit and has known gaps. Building it still needs an unverified Rust toolchain.",
   "caption": "Anthropic unveiled Rattle, a Rust‑inspired language that formally verifies code down to machine level and recompiles in under 100 ms. Speed or safety?",
   "keywords": [
     "formal verification",
@@ -33,9 +33,9 @@
   "es": {
     "domain": "lenguajes de programación",
     "hook": "Anthropic lanzó Rattle, un lenguaje inspirado en Rust que verifica el código.",
-    "what_happened": "Anthropic lanzó Rattle, un lenguaje inspirado en Rust que permite a los desarrolladores escribir especificaciones y pruebas junto al código, verificándolas automáticamente.",
-    "why_it_matters": "Demuestra que el software puede mantenerse seguro cuando la IA escribe la mayor parte del código, y ofrece recompilación rápida y verificación formal.",
-    "the_catch": "Anthropic indica que Rattle no está listo para producción, carece de una auditoría de seguridad, tiene brechas conocidas y requiere una cadena de herramientas de Rust no verificada.",
-    "_en": "7661ff7304d8f37e"
+    "what_happened": "Anthropic lanzó Rattle, un lenguaje inspirado en Rust que permite a los desarrolladores escribir especificaciones y pruebas junto al código y verificarlas automáticamente.",
+    "why_it_matters": "Anthropic afirma que Rattle demuestra que el software puede mantenerse seguro cuando la IA escribe la mayor parte del código; el objetivo es recompilar en menos de 100 ms.",
+    "the_catch": "Anthropic indica que Rattle aún no está listo para producción, no ha pasado una auditoría de seguridad y presenta brechas conocidas; además, construirlo aún requiere una cadena de herramientas de Rust no verificada.",
+    "_en": "c43cc5692194fe60"
   }
 }
