@@ -5,10 +5,10 @@
   "hook": "A zero-day is a security flaw with no fix yet.",
   "term": "Zero-day",
   "definition": "A security flaw that has no fix yet. It stays a zero-day until the maker patches it.",
-  "example": "Researcher lostfnm released Hotd0g, a sandbox escape for iOS 15.0 to 27.3 (RC). The write-up calls it a 0 day until it is fixed.",
-  "the_catch": "The word says nothing about how bad a flaw is. Hotd0g, for one, cannot reach the Keychain, TCC or live Health data.",
+  "example": "Researcher lostfnm released Hotd0g, a sandbox escape for iOS 15.0 to 27.3 (RC). The write-up says that as of writing, it is a 0 day.",
+  "the_catch": "Hotd0g is a zero-day, yet it cannot reach the Keychain, TCC or live Health data.",
   "example_post": "2026-12-18-researcher-releases-ios-zero-day-after-n",
-  "caption": "A zero-day is a security flaw with no fix yet. It stays one until the maker patches it. Hotd0g, a sandbox escape for iOS 15.0 to 27.3 (RC), is labelled one in its own write-up. The label tells you nothing about how much damage it can do: Hotd0g cannot reach the Keychain, TCC or live Health data. Do you install phone updates right away, or put them off?",
+  "caption": "A zero-day is a security flaw with no fix yet. It stays one until the maker patches it. Hotd0g, a sandbox escape for iOS 15.0 to 27.3 (RC), is labelled one in its own write-up. Hotd0g cannot reach the Keychain, TCC or live Health data. Do you install phone updates right away, or put them off?",
   "keywords": [
     "zero-day",
     "security flaw",
@@ -21,7 +21,7 @@
     "#ios",
     "#gummietech"
   ],
-  "alt_text": "A glossary carousel defining zero-day: a security flaw with no fix yet. The example is Hotd0g, an iOS sandbox escape its author calls a 0 day, and the common mistake is reading the word as a measure of how bad a flaw is.",
+  "alt_text": "A glossary carousel defining zero-day: a security flaw with no fix yet. The example is Hotd0g, an iOS sandbox escape its author calls a 0 day, and the catch is that it cannot reach the Keychain, TCC or live Health data.",
   "source_url": "https://github.com/lostfnm/hotd0g",
   "attribution": "lostfnm, GitHub",
   "peer_reviewed": false,
@@ -29,11 +29,11 @@
   "beat": "security",
   "es": {
     "domain": "seguridad",
-    "hook": "Un Zero‑day es una vulnerabilidad de seguridad que aún no tiene solución",
-    "term": "Zero‑day",
-    "definition": "Una vulnerabilidad de seguridad que aún no tiene solución. Sigue siendo un Zero‑day hasta que el fabricante lo parchea",
-    "example": "El investigador lostfnm lanzó Hotd0g, un escape de sandbox para iOS 15.0 a 27.3 (RC). El informe lo califica como un Zero‑day hasta que se solucione",
-    "the_catch": "El término no indica cuán grave es la vulnerabilidad. Hotd0g, por ejemplo, no puede acceder al Keychain, a TCC ni a datos de Health en tiempo real",
-    "_en": "5ba0c862b2c711ae"
+    "hook": "Un zero‑day es una vulnerabilidad de seguridad que aún no tiene solución.",
+    "term": "Zero-day",
+    "definition": "Una vulnerabilidad de seguridad que aún no tiene solución. Sigue siendo un zero‑day hasta que el fabricante la parchea.",
+    "example": "El investigador lostfnm lanzó Hotd0g, un escape de sandbox para iOS 15.0 a 27.3 (RC). El artículo indica que, al momento de redactar, es un zero‑day.",
+    "the_catch": "Hotd0g es un zero‑day, pero no puede acceder al Keychain, a TCC ni a los datos de Health en tiempo real.",
+    "_en": "d92ece09b0345949"
   }
 }
