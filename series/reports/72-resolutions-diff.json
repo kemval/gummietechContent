@@ -1,0 +1,58 @@
+{
+  "number": 72,
+  "eyebrow": "status report",
+  "title": "my resolutions, as a diff",
+  "module": "diff",
+  "image": "72-resolutions-diff.png",
+  "caption": "my new year's resolutions, as a git diff.\n\n- finish the side project\n+ finish a side project\n- read 24 books\n+ own 24 books\n\n3 lines changed, 0 behaviors.\n\nwhich resolution has been in your file the longest?",
+  "hashtags": [
+    "#newyearsresolutions",
+    "#git",
+    "#devhumor",
+    "#programmerhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "v2027",
+    "header": [
+      "resolutions.md",
+      "2026 → 2027"
+    ],
+    "items": [
+      [
+        " ",
+        "1. sleep like an adult"
+      ],
+      [
+        "-",
+        "2. finish the side project"
+      ],
+      [
+        "+",
+        "2. finish a side project"
+      ],
+      [
+        "-",
+        "3. read 24 books"
+      ],
+      [
+        "+",
+        "3. own 24 books"
+      ],
+      [
+        "-",
+        "4. say no to “quick favors”"
+      ],
+      [
+        "+",
+        "4. say yes, but sigh first"
+      ],
+      [
+        " ",
+        "5. exercise"
+      ]
+    ],
+    "note": "3 lines changed, 0 behaviors",
+    "kicker": "line 5 has been unchanged since 2019"
+  }
+}

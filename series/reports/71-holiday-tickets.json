@@ -1,0 +1,60 @@
+{
+  "number": 71,
+  "eyebrow": "status report",
+  "title": "home for the holidays",
+  "module": "helpdesk",
+  "image": "71-holiday-tickets.png",
+  "caption": "home for the holidays, which means I'm the family's tech support.\n\nmom: \"the internet is gone.\" she closed the tab.\ndad: \"the printer.\" no further details were provided.\ngrandma: \"are you eating?\" priority 1.\n\nwhat's the first ticket your family opens when you get home?",
+  "hashtags": [
+    "#techsupport",
+    "#holidays",
+    "#devhumor",
+    "#relatable",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "on call",
+    "header": [
+      "queue: family",
+      "5 tickets before dessert"
+    ],
+    "items": [
+      [
+        "#001",
+        "Mom",
+        "“the internet is gone”",
+        "she closed the tab",
+        "resolved"
+      ],
+      [
+        "#002",
+        "Uncle",
+        "“I have an app idea, 50/50”",
+        "he brings the idea. I bring the app.",
+        "won’t fix"
+      ],
+      [
+        "#003",
+        "Dad",
+        "“the printer”",
+        "no further details were provided",
+        "haunted"
+      ],
+      [
+        "#004",
+        "Cousin",
+        "“you do computers, right?”",
+        "it was a microwave",
+        "escalated"
+      ],
+      [
+        "#005",
+        "Grandma",
+        "“are you eating?”",
+        "clear, concise, reproducible",
+        "priority 1"
+      ]
+    ],
+    "kicker": "paid in leftovers. best client I have."
+  }
+}

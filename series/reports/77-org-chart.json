@@ -1,0 +1,49 @@
+{
+  "number": 77,
+  "eyebrow": "status report",
+  "title": "org chart of my company",
+  "module": "org-chart",
+  "image": "77-org-chart.png",
+  "caption": "the org chart of a one-person company.\n\nsales: me, visibly uncomfortable.\nfinance: me, one eye closed.\nHR: me. aware of the situation.\nintern: the AI. extremely confident.\n\nwhich department would you fire first?",
+  "hashtags": [
+    "#solopreneur",
+    "#freelancedeveloper",
+    "#indiehacker",
+    "#devhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "headcount: 1",
+    "items": [
+      [
+        "founder & CEO",
+        "me"
+      ],
+      [
+        "sales",
+        "me, visibly uncomfortable"
+      ],
+      [
+        "engineering",
+        "me, headphones on"
+      ],
+      [
+        "finance",
+        "me, one eye closed"
+      ],
+      [
+        "support",
+        "me, in a nicer voice"
+      ],
+      [
+        "HR",
+        "me. aware of the situation."
+      ],
+      [
+        "intern",
+        "the AI. extremely confident."
+      ]
+    ],
+    "kicker": "the all-hands is very short. attendance is mixed."
+  }
+}

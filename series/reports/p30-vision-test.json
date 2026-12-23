@@ -1,0 +1,48 @@
+{
+  "eyebrow": "annual exam · headphones off",
+  "title": "vision test for developers",
+  "module": "eye-chart",
+  "image": "p30-vision-test.png",
+  "caption": "a vision test for developers. cover one eye and read down.\n\nline 1 takes a minute.\nline 7 takes three hours.\neveryone reads it eventually, usually out loud.\n\nwhat's the longest you've spent hunting a typo?",
+  "hashtags": [
+    "#debugging",
+    "#typo",
+    "#devhumor",
+    "#programmerhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "cover one eye",
+    "items": [
+      [
+        "I",
+        "0:01"
+      ],
+      [
+        "TW",
+        "0:20"
+      ],
+      [
+        "ASA",
+        "0:45"
+      ],
+      [
+        "TYPO",
+        "1:30"
+      ],
+      [
+        "INTHE",
+        "2:15"
+      ],
+      [
+        "CONFIG",
+        "2:50"
+      ],
+      [
+        "THEWHOLETIME",
+        "3:00"
+      ]
+    ],
+    "kicker": "everyone reads line 7 eventually. usually out loud."
+  }
+}

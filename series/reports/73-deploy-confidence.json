@@ -1,0 +1,45 @@
+{
+  "number": 73,
+  "eyebrow": "status report",
+  "title": "my confidence, in one deploy",
+  "module": "line-chart",
+  "image": "73-deploy-confidence.png",
+  "caption": "my confidence during one deploy, plotted.\n\ntests pass: 92%.\nsomeone asks \"are you sure?\": 6%.\nlive demo: 2%.\nthe code never changed.\n\nwhat drops your confidence faster: \"are you sure?\" or a live demo?",
+  "hashtags": [
+    "#deployment",
+    "#softwareengineer",
+    "#devhumor",
+    "#programmerhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "same code",
+    "items": [
+      [
+        "50%",
+        "wrote it"
+      ],
+      [
+        "72%",
+        "it compiled"
+      ],
+      [
+        "92%",
+        "tests pass"
+      ],
+      [
+        "6%",
+        "“are you sure?”"
+      ],
+      [
+        "58%",
+        "re-checked it all"
+      ],
+      [
+        "2%",
+        "live demo"
+      ]
+    ],
+    "kicker": "the code never changed. only the audience did."
+  }
+}

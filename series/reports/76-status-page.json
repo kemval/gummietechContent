@@ -1,0 +1,45 @@
+{
+  "number": 76,
+  "eyebrow": "status report",
+  "title": "my actual status page",
+  "module": "status-page",
+  "image": "76-status-page.png",
+  "caption": "my personal status page: all systems operational. updated by hand, by me.\n\nsaying \"sounds good\": operational.\nsmall talk: partial outage.\nposture: major outage.\nhaving an opinion: under maintenance.\n\nwhich of your systems is down right now?",
+  "hashtags": [
+    "#devops",
+    "#uptime",
+    "#devhumor",
+    "#relatable",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "last 30 days",
+    "header": [
+      "all systems operational",
+      "updated by hand. by me. to calm everyone down."
+    ],
+    "items": [
+      [
+        "saying “sounds good”",
+        "operational"
+      ],
+      [
+        "replying to messages",
+        "degraded"
+      ],
+      [
+        "small talk",
+        "partial outage"
+      ],
+      [
+        "posture",
+        "major outage"
+      ],
+      [
+        "having an opinion",
+        "under maintenance"
+      ]
+    ],
+    "kicker": "we are aware of the issue. it’s aware of us."
+  }
+}

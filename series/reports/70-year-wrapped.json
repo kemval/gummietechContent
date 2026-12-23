@@ -1,0 +1,41 @@
+{
+  "number": 70,
+  "eyebrow": "status report",
+  "title": "my year, wrapped",
+  "module": "wrapped",
+  "image": "70-year-wrapped.png",
+  "caption": "my developer year, wrapped. nobody asked for the data.\n\nmost played track: npm install. 611 plays, never once heard it finish.\nlongest streak: 41 days of \"I'll document it later.\"\nbugs I introduced: 0. source: me.\n\nwhat was your most played command this year?",
+  "hashtags": [
+    "#yearinreview",
+    "#npm",
+    "#devhumor",
+    "#programmerhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "skip intro",
+    "items": [
+      [
+        "npm install",
+        "most played track. 611 plays. never once heard it finish."
+      ],
+      [
+        "top 1%",
+        "of people who say “weird, it works now” and leave the room"
+      ],
+      [
+        "9",
+        "side projects started. the domains renew in march."
+      ],
+      [
+        "41 days",
+        "longest streak of “I’ll document it later”"
+      ],
+      [
+        "0",
+        "bugs I introduced. source: me."
+      ]
+    ],
+    "kicker": "same artist next year. no new material."
+  }
+}

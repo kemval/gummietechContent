@@ -1,0 +1,46 @@
+{
+  "number": 75,
+  "eyebrow": "status report",
+  "title": "my excuses, tier list",
+  "module": "tier-list",
+  "image": "75-excuses-tier-list.png",
+  "caption": "developer excuses, ranked in a tier list.\n\nS: \"it's a caching issue.\" cannot be disproven.\nA: \"must be DNS.\" sometimes true, which really helps.\nF: \"I made a mistake.\" untested in production. too risky.\n\nwhat's your S-tier excuse?",
+  "hashtags": [
+    "#tierlist",
+    "#dns",
+    "#devhumor",
+    "#programmerhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "peer reviewed",
+    "items": [
+      [
+        "S",
+        "“it’s a caching issue”",
+        "cannot be disproven. cannot be proven either."
+      ],
+      [
+        "A",
+        "“must be DNS”",
+        "sometimes true, which really helps"
+      ],
+      [
+        "B",
+        "“works on my machine”",
+        "a classic. retired with honors."
+      ],
+      [
+        "C",
+        "“the requirements changed”",
+        "they did. I never read the first ones."
+      ],
+      [
+        "F",
+        "“I made a mistake”",
+        "untested in production. too risky."
+      ]
+    ],
+    "kicker": "nobody has ever asked a follow-up about DNS"
+  }
+}

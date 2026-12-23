@@ -1,0 +1,57 @@
+{
+  "eyebrow": "network map · all lines delayed",
+  "title": "the road to “shipped”",
+  "module": "transit-map",
+  "image": "p31-road-to-shipped.png",
+  "caption": "the software project roadmap, as a metro line. all lines delayed.\n\nalignment: mind the gap.\nre-alignment: same platform. you are here.\nscope creek: floods every sprint.\nshipped: planned service.\n\nwhich station is your project stuck at?",
+  "hashtags": [
+    "#projectmanagement",
+    "#agile",
+    "#devhumor",
+    "#softwareengineering",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "no express",
+    "items": [
+      [
+        "Idea",
+        "departs hourly"
+      ],
+      [
+        "Kickoff",
+        "free pastries"
+      ],
+      [
+        "Alignment",
+        "mind the gap"
+      ],
+      [
+        "Re-alignment",
+        "same platform"
+      ],
+      [
+        "Quick Question Sq.",
+        "stops without warning"
+      ],
+      [
+        "Legal",
+        "no elevator"
+      ],
+      [
+        "Scope Creek",
+        "floods every sprint"
+      ],
+      [
+        "Nearly There",
+        "allow six weeks"
+      ],
+      [
+        "Shipped",
+        "planned service"
+      ]
+    ],
+    "note": "you are here: Re-alignment",
+    "kicker": "replacement bus: one developer, one person who can decide"
+  }
+}

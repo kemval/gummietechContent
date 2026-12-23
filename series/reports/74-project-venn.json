@@ -1,0 +1,39 @@
+{
+  "number": 74,
+  "eyebrow": "status report",
+  "title": "every project, as a venn",
+  "module": "venn",
+  "image": "74-project-venn.png",
+  "caption": "every client project, as a venn diagram.\n\nwhat they asked for: blockchain, somehow.\nwhat they need: a spreadsheet that works.\nwhat I quoted: \"about three weeks.\"\nin the middle: one button.\n\nwhat did your last project turn out to be, really?",
+  "hashtags": [
+    "#freelancedeveloper",
+    "#webdev",
+    "#clientwork",
+    "#devhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "to scale",
+    "items": [
+      [
+        "what they asked for",
+        "blockchain, somehow"
+      ],
+      [
+        "what they need",
+        "a spreadsheet that works"
+      ],
+      [
+        "what I quoted",
+        "“about three weeks”"
+      ]
+    ],
+    "overlaps": {
+      "asked + need": "“make it faster”",
+      "asked + quoted": "dark mode",
+      "need + quoted": "backups",
+      "all": "one button"
+    },
+    "kicker": "the job is finding the button before the invoice"
+  }
+}

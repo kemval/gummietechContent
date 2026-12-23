@@ -1,0 +1,27 @@
+{
+  "eyebrow": "the localhost gazette · notices",
+  "title": "in memoriam: the deadline",
+  "module": "obituary",
+  "image": "p28-in-memoriam-deadline.png",
+  "caption": "in memoriam: the project deadline. friday, 5 pm.\n\nit passed quietly, the way everyone in the meeting privately knew it would.\nit is survived by its scope, which is still growing.\n\nhow many \"hard\" deadlines has your project outlived?",
+  "hashtags": [
+    "#deadline",
+    "#projectmanagement",
+    "#devhumor",
+    "#freelancedeveloper",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "it was friday",
+    "header": [
+      "Friday, 5 pm",
+      "set in january · ignored in march"
+    ],
+    "items": [
+      "The Deadline passed quietly, the way everyone in the meeting privately knew it would.",
+      "It was preceded by two earlier Deadlines, both described as “hard.” It is survived by its scope, which is still growing."
+    ],
+    "note": "In lieu of flowers, the family asks that you send the homepage text you promised in february.",
+    "kicker": "services will be held next friday. tentatively."
+  }
+}

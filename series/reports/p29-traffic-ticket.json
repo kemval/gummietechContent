@@ -1,0 +1,59 @@
+{
+  "eyebrow": "citation no. 0451",
+  "title": "traffic ticket, branch main",
+  "module": "citation",
+  "image": "p29-traffic-ticket.png",
+  "caption": "got a ticket for pushing straight to main.\n\non a friday, at 4:58 pm.\nsaid \"it's just a config change.\"\nissued by: the linter. fine: one retro.\n\nwhat would your git ticket be for?",
+  "hashtags": [
+    "#git",
+    "#codereview",
+    "#devhumor",
+    "#programmerhumor",
+    "#gummietech"
+  ],
+  "slide": {
+    "badge": "pull over",
+    "header": [
+      "NOTICE OF VIOLATION",
+      "dept. of version control"
+    ],
+    "fields": [
+      [
+        "issued by",
+        "the linter"
+      ],
+      [
+        "badge",
+        "2 spaces"
+      ],
+      [
+        "speed",
+        "no review"
+      ]
+    ],
+    "items": [
+      [
+        true,
+        "pushed straight to main"
+      ],
+      [
+        true,
+        "on a friday, at 4:58 pm"
+      ],
+      [
+        true,
+        "said “it’s just a config change”"
+      ],
+      [
+        false,
+        "approved own pull request"
+      ],
+      [
+        true,
+        "did all of it while on mute"
+      ]
+    ],
+    "note": "fine: one retro. contest it in writing, in the pull request you should have opened",
+    "kicker": "let off with a warning. 212 warnings."
+  }
+}
