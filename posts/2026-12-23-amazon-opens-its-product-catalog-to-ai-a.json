@@ -8,9 +8,9 @@
     "You can text Instinct for product suggestions without linking an Amazon account.",
     "Amazon says Instinct can’t finalize a purchase inside the messaging app."
   ],
-  "what_happened": "Instinct now texts Amazon product suggestions through iMessage and RCS, without linking an Amazon account, but you must finish buying in the Amazon app.",
+  "what_happened": "Instinct now texts Amazon product suggestions through iMessage and RCS, without linking an Amazon account, but you finish buying in Amazon’s app or on Amazon.com.",
   "why_it_matters": "You can get Amazon product ideas directly in chat, making shopping queries quicker, though you still need the Amazon app to purchase.",
-  "what_to_do": "Text Instinct to say which other retailers you prefer.",
+  "what_to_do": "Tell Instinct where you prefer to shop; it remembers that for future chats.",
   "the_catch": "The service can’t finalize purchases in the chat, requiring a switch to Amazon’s app or website.",
   "caption": "Instinct now pulls Amazon’s product catalog into iMessage and RCS chats, letting you ask for recommendations without linking an Amazon account. Chat or app?",
   "keywords": [
@@ -32,12 +32,12 @@
   "beat": "ai",
   "picked_because": "Readers would miss the new AI shopping assistant that brings Amazon product recommendations directly into their iMessage and RCS chats, changing how they shop online.",
   "es": {
-    "domain": "compras de IA",
-    "hook": "Instinct ahora lleva el catálogo de Amazon a tus chats de iMessage.",
-    "what_happened": "Instinct ahora envía sugerencias de productos de Amazon a través de iMessage y RCS, sin vincular una cuenta de Amazon, pero debes finalizar la compra en la app de Amazon.",
-    "why_it_matters": "Puedes recibir ideas de productos de Amazon directamente en el chat, lo que acelera tus consultas de compra, aunque todavía necesitas la app de Amazon para comprar.",
-    "what_to_do": "Manda un mensaje a Instinct diciendo qué otros minoristas prefieres.",
-    "the_catch": "El servicio no puede finalizar compras en el chat, por lo que debes cambiar a la app o al sitio web de Amazon.",
-    "_en": "1260fe6201d4c021"
+    "domain": "compras con IA",
+    "hook": "Instinct ahora incorpora el catálogo de Amazon en tus conversaciones de iMessage.",
+    "what_happened": "Instinct ahora envía sugerencias de productos de Amazon a través de iMessage y RCS, sin necesidad de vincular una cuenta de Amazon, pero tú terminas la compra en la app de Amazon o en Amazon.com.",
+    "why_it_matters": "Puedes obtener ideas de productos de Amazon directamente en la conversación, lo que hace que tus consultas de compra sean más rápidas, aunque aún necesitas la app de Amazon para comprar.",
+    "what_to_do": "Indícale a Instinct dónde prefieres comprar; lo recordará para tus futuros chats.",
+    "the_catch": "El servicio no puede finalizar la compra en la conversación, por lo que debes pasar a la app o al sitio web de Amazon.",
+    "_en": "9338600eafd398f4"
   }
 }
