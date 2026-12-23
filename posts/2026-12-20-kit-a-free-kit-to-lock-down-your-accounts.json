@@ -55,5 +55,8 @@
     "the_catch": "Proton Authenticator necesita una cuenta de Proton para sincronizar tus códigos 2FA entre dispositivos. No es necesario iniciar sesión para usarlo.",
     "_en": "0a426614b049926d"
   },
-  "published_at": "2026-12-20"
+  "published_at": "2026-12-20",
+  "metrics": {
+    "asked_at": "2026-12-23"
+  }
 }
