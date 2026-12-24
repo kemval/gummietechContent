@@ -1,0 +1,49 @@
+{
+  "post_type": "breakdown",
+  "domain": "AI shopping",
+  "colorway": "signal",
+  "hook": "A chat assistant can search Amazon without an Amazon login.",
+  "the_question": "Ask Instinct, a texting assistant, for running shoes, and Amazon products come back in iMessage. No Amazon account is linked first.",
+  "the_intuition": "It looks like Instinct logs into your Amazon account, or keeps its own copy of the store's catalog, to find the products.",
+  "mechanism": [
+    "Instinct keeps what it knows from your chats, like budget, preferences or ZIP code. When a chat turns to shopping, it brings that to Amazon.",
+    "Amazon says the two assistants talk to each other through Amazon's Shopping Model Context Protocol (MCP). Amazon's Alexa for Shopping answers from its store.",
+    "Recommendations come back into the chat with a link. Checkout happens in Amazon's app or website, where a logged-in customer can buy."
+  ],
+  "why_it_matters": "Amazon's catalog becomes a tool another assistant can call. Account linking is not needed to browse. The purchase still ends on Amazon.",
+  "the_catch": "A news outlet's report, not a study. It says nothing can be bought in the chat, and media reports say recommendations include paid ads.",
+  "caption": "Instinct, a personal assistant you text, can now pull product recommendations from Amazon's catalog over iMessage and RCS. It passes your budget and preferences to Amazon's shopping assistant, but you still check out in Amazon's app or website. Would you rather shop in a chat or in the store's own app?",
+  "keywords": [
+    "AI shopping",
+    "AI agents",
+    "MCP",
+    "Amazon"
+  ],
+  "hashtags": [
+    "#ai",
+    "#aiagents",
+    "#shopping",
+    "#howitworks",
+    "#gummietech"
+  ],
+  "alt_text": "An eight-slide carousel explaining how the Instinct assistant gets Amazon product recommendations in iMessage: Instinct passes the user's preferences to Amazon's Alexa for Shopping through Amazon's Shopping MCP, then sends the user to Amazon's app or website to check out.",
+  "source_url": "https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/",
+  "attribution": "Amazon",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "ai",
+  "es": {
+    "domain": "compras con IA",
+    "hook": "Un asistente de chat puede buscar en Amazon sin iniciar sesión en Amazon",
+    "the_question": "Si le pides a Instinct, un asistente de mensajería, zapatillas para correr, aparecen productos de Amazon en iMessage. No necesitas vincular una cuenta de Amazon antes.",
+    "the_intuition": "Parece que Instinct inicia sesión en tu cuenta de Amazon o conserva una copia propia del catálogo de la tienda para encontrar los productos.",
+    "mechanism": [
+      "Instinct guarda lo que conoce de tus conversaciones, como tu presupuesto, tus preferencias o tu código postal. Cuando la charla se vuelve de compras, lleva esa información a Amazon.",
+      "Amazon dice que los dos asistentes se comunican mediante el Shopping Model Context Protocol (MCP) de Amazon. Alexa para compras de Amazon responde desde su tienda.",
+      "Las recomendaciones vuelven al chat con un enlace. El proceso de compra se lleva a cabo en la aplicación o en el sitio web de Amazon, donde un cliente con sesión iniciada puede comprar."
+    ],
+    "why_it_matters": "El catálogo de Amazon se convierte en una herramienta que otro asistente puede invocar. No es necesario vincular una cuenta para explorar el catálogo. La compra sigue finalizando en Amazon.",
+    "the_catch": "Este informe proviene de un medio de comunicación, no de un estudio. Señala que no puedes comprar nada directamente en el chat, y que los medios indican que las recomendaciones incluyen anuncios pagados.",
+    "_en": "45e5dc908cf09b93"
+  }
+}
