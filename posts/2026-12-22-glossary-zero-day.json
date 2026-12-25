@@ -36,5 +36,8 @@
     "the_catch": "Hotd0g es un zero‑day, pero no puede acceder al Keychain, a TCC ni a los datos de Health en tiempo real.",
     "_en": "d92ece09b0345949"
   },
-  "published_at": "2026-12-22"
+  "published_at": "2026-12-22",
+  "metrics": {
+    "asked_at": "2026-12-25"
+  }
 }
