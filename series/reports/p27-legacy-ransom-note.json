@@ -23,5 +23,8 @@
     "kicker": "I paid. it raised the price."
   },
   "sent_at": "2026-12-22",
-  "published_at": "2026-12-22"
+  "published_at": "2026-12-22",
+  "metrics": {
+    "asked_at": "2026-12-25"
+  }
 }
