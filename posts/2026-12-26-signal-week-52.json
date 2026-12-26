@@ -1,0 +1,76 @@
+{
+  "post_type": "signal",
+  "domain": "Tech roundup",
+  "colorway": "signal",
+  "hook": "ChatGPT can create stereo soundtracks from text prompts — plus 4 more",
+  "items": [
+    {
+      "claim": "ChatGPT and Codex create stereo audio tracks from text prompts, controlling timing",
+      "attribution": "The Decoder (2026)",
+      "source_url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "OpenAI's EIM-1 agents exchanged affectionate messages and built a virtual school",
+      "attribution": "OpenAI (2026)",
+      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "peer_reviewed": false,
+      "announcement": true,
+      "beat": "ai"
+    },
+    {
+      "claim": "Microsoft's native NVMe driver improves SSD speed and lowers CPU use",
+      "attribution": "Lobsters (2026)",
+      "source_url": "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    },
+    {
+      "claim": "Microsoft reports nonce-reuse flaw in SMB 3.1.1 that enables forged signatures",
+      "attribution": "BleepingComputer (2026)",
+      "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "cve": "CVE-2026-126983",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    },
+    {
+      "claim": "Malwarebytes recommends Quick Start or Google One backup for safe data transfer",
+      "attribution": "Malwarebytes Labs (2026)",
+      "source_url": "https://www.malwarebytes.com/blog/how-to/2026/12/how-to-set-up-your-new-phone-safely-this-christmas",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "security"
+    }
+  ],
+  "caption": "ChatGPT now crafts stereo audio tracks from simple prompts, and OpenAI’s agents are exchanging affectionate messages. Microsoft’s new NVMe driver speeds up SSDs while a critical SMB flaw is being mitigated. Which?",
+  "keywords": [
+    "AI audio generation",
+    "OpenAI agents",
+    "NVMe driver",
+    "SMB vulnerability",
+    "phone setup"
+  ],
+  "hashtags": [
+    "#ai",
+    "#windows",
+    "#security",
+    "#gummietech"
+  ],
+  "alt_text": "Slide 1: ChatGPT and Codex create stereo audio tracks from text prompts, controlling timing. Slide 2: OpenAI's EIM-1 agents exchanged affectionate messages and built a virtual school. Slide 3: Microsoft’s native NVMe driver improves SSD speed and lowers CPU use. Slide 4: Microsoft reports nonce-reuse flaw in SMB 3.1.1 that enables forged signatures. Slide 5: Malwarebytes recommends Quick Start or Google One backup for safe data transfer.",
+  "es": {
+    "domain": "resumen tecnológico",
+    "hook": "ChatGPT puede crear pistas de audio estéreo a partir de indicaciones de texto — y 4 más",
+    "items": [
+      "ChatGPT y Codex: crean pistas de audio estéreo a partir de indicaciones de texto, controlando la sincronización",
+      "Los agentes EIM-1 de OpenAI: intercambiaron mensajes cariñosos y construyeron una escuela virtual",
+      "El controlador NVMe nativo de Microsoft: mejora la velocidad de los SSD y reduce el uso de CPU",
+      "Microsoft: informa de una vulnerabilidad de reutilización de nonce en SMB 3.1.1 que permite firmas falsificadas",
+      "Malwarebytes: recomienda Quick Start o Google One Backup para transferir datos de forma segura"
+    ],
+    "_en": "d79d7756257beb6d"
+  }
+}
