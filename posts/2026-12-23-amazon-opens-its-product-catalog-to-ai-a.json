@@ -40,5 +40,8 @@
     "the_catch": "Disponible solo para usuarios de Instinct en EE. UU; el pago se hace en Amazon, donde los clientes con sesión iniciada pueden comprar directamente.",
     "_en": "b06e6d0800c5611d"
   },
-  "published_at": "2026-12-23"
+  "published_at": "2026-12-23",
+  "metrics": {
+    "asked_at": "2026-12-26"
+  }
 }
