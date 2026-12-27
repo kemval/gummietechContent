@@ -58,5 +58,8 @@
     "kicker": "paid in leftovers. best client I have."
   },
   "sent_at": "2026-12-24",
-  "published_at": "2026-12-24"
+  "published_at": "2026-12-24",
+  "metrics": {
+    "asked_at": "2026-12-27"
+  }
 }

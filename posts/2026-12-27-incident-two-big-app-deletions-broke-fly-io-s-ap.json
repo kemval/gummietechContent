@@ -46,5 +46,6 @@
     "the_fix": "Fly.io limitó la eliminación de máquinas a una a la vez por aplicación. Un trabajo que no obtiene el turno se reprograma de 15 a 45 segundos.",
     "the_catch": "El bloqueo era deliberado: impedía que las eliminaciones compitieran con una aplicación que estaba siendo restaurada. El problema era que los trabajos esperaban mientras mantenían una conexión.",
     "_en": "8fe04a4a437b8d5e"
-  }
+  },
+  "published_at": "2026-12-27"
 }
