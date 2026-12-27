@@ -1,0 +1,50 @@
+{
+  "post_type": "incident",
+  "domain": "Cloud infrastructure",
+  "colorway": "bloom",
+  "hook": "Two big app deletions broke Fly.io's API for about 45 minutes.",
+  "what_broke": "For about 45 minutes, Fly.io's API returned a large share of errors and timeouts. flyctl commands and deploys failed.",
+  "timeline": [
+    "05:04 UTC: Deleting two very large apps, about 2,400 Machines, sends worker connections from about 30 to about 2,350.",
+    "Roughly 47 minutes in: Pausing the job queue and restarting the workers a second time clears it for good.",
+    "Later that day: Fly.io cuts the worker fleet from 20 to 10 threads per process."
+  ],
+  "root_cause": "Removal jobs locked their app, so they ran one at a time. Each waiting job held a database connection until none were left.",
+  "the_fix": "Fly.io limited Machine removals to one at a time per app. A job without the slot reschedules itself 15 to 45 seconds later.",
+  "the_catch": "The lock was deliberate: it stopped removals racing with an app being restored. The trouble was waiting while holding a connection.",
+  "caption": "Fly.io says a cleanup job that waited in line while holding database connections took its API down for about 45 minutes. Ever been stuck behind a queue like that?",
+  "keywords": [
+    "Fly.io",
+    "post-mortem",
+    "database connections",
+    "background jobs",
+    "Postgres",
+    "outage"
+  ],
+  "hashtags": [
+    "#incidentreport",
+    "#postmortem",
+    "#devops",
+    "#infrastructure",
+    "#gummietech"
+  ],
+  "alt_text": "Incident report slides on a Fly.io outage: what broke, a three-step timeline, the root cause, the fix and the catch.",
+  "source_url": "https://fly.io/infra-log/app-deletion-db-connections/",
+  "attribution": "Fly.io, “App deletion cleanup jobs exhausted API database connections”, 17 Dec 2026",
+  "peer_reviewed": false,
+  "incident_report": true,
+  "es": {
+    "domain": "infraestructura en la nube",
+    "hook": "Dos eliminaciones de aplicaciones muy grandes dejaron inoperativa la API de Fly.io durante aproximadamente 45 minutos.",
+    "what_broke": "Durante unos 45 minutos, la API de Fly.io devolvía una gran proporción de errores y tiempos de espera. Los comandos flyctl y los despliegues fallaban.",
+    "timeline": [
+      "05:04 UTC: Al eliminar dos aplicaciones muy grandes, con alrededor de 2 400 máquinas, las conexiones de los workers pasaron de aproximadamente 30 a aproximadamente 2 350.",
+      "Aproximadamente 47 minutos después: al pausar la cola de trabajos y reiniciar los workers una segunda vez, el problema se resolvió definitivamente.",
+      "Más tarde ese mismo día: Fly.io redujo la flota de workers de 20 a 10 hilos por proceso."
+    ],
+    "root_cause": "Los trabajos de eliminación bloqueaban la aplicación, de modo que se ejecutaban uno a la vez. Cada trabajo en espera mantenía una conexión a la base de datos hasta que ya no quedó ninguna disponible.",
+    "the_fix": "Fly.io limitó la eliminación de máquinas a una a la vez por aplicación. Un trabajo que no obtiene el turno se reprograma de 15 a 45 segundos.",
+    "the_catch": "El bloqueo era deliberado: impedía que las eliminaciones compitieran con una aplicación que estaba siendo restaurada. El problema era que los trabajos esperaban mientras mantenían una conexión.",
+    "_en": "8fe04a4a437b8d5e"
+  }
+}
