@@ -56,5 +56,8 @@
     "kicker": "line 5 has been unchanged since 2019"
   },
   "sent_at": "2026-12-25",
-  "published_at": "2026-12-25"
+  "published_at": "2026-12-25",
+  "metrics": {
+    "asked_at": "2026-12-28"
+  }
 }
