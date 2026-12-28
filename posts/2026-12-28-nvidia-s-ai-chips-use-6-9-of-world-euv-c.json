@@ -9,7 +9,7 @@
     "making Nvidia’s AI chips took about 0.7 million exposures in 2023."
   ],
   "what_happened": "Epoch estimates Nvidia’s AI chips consumed 6–9% of global EUV lithography capacity in 2026, up from ~1% in 2023.",
-  "why_it_matters": "AI chips now take a growing share of the world's EUV chip-printing capacity, and memory (HBM) drives much of the rise.",
+  "why_it_matters": "Nvidia's AI chips take a growing share of the world's EUV chip-printing capacity, and memory (HBM) drives much of the rise.",
   "the_catch": "Nvidia and its suppliers publish few inputs, so the estimates rest on indirect evidence.",
   "caption": "Nvidia’s AI chips used up to nine percent of the world’s EUV lithography capacity in 2026, up from about one percent in 2023. Higher?",
   "keywords": [
@@ -27,15 +27,15 @@
   "source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
   "attribution": "Heydemann, Epoch AI",
   "peer_reviewed": false,
-  "announcement": true,
+  "announcement": false,
   "beat": "computing",
   "picked_because": "Readers would miss learning that Nvidia now consumes up to 9% of the world’s EUV lithography capacity, a shift that could tighten chip supply and affect countless devices.",
   "es": {
     "domain": "chips de IA",
-    "hook": "Los chips de IA de Nvidia utilizan hasta el 9 % de la capacidad global de EUV.",
+    "hook": "Los chips de IA de Nvidia usan hasta el 9 % de la capacidad global de litografía EUV.",
     "what_happened": "Epoch estima que los chips de IA de Nvidia consumieron entre el 6 % y el 9 % de la capacidad global de litografía EUV en 2026, frente a aproximadamente el 1 % en 2023.",
-    "why_it_matters": "Los chips de IA ahora ocupan una proporción creciente de la capacidad mundial de impresión de chips mediante EUV, y la memoria (HBM) impulsa gran parte del crecimiento.",
-    "the_catch": "Nvidia y sus proveedores publican pocos datos, por lo que las estimaciones se basan en evidencia indirecta.",
-    "_en": "98a0f077d9ad3974"
+    "why_it_matters": "Los chips de IA de Nvidia ocupan una parte cada vez mayor de la capacidad mundial de litografía EUV, y la memoria (HBM) impulsa gran parte del aumento.",
+    "the_catch": "Nvidia y sus proveedores publican pocos datos de entrada, por lo que las estimaciones se basan en evidencia indirecta.",
+    "_en": "2e315f091ca566c7"
   }
 }
