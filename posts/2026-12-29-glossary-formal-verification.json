@@ -34,5 +34,6 @@
     "example": "El lenguaje Rattle de Anthropic permite a los desarrolladores, o a los modelos de IA que trabajan para ellos, escribir especificaciones y pruebas junto al código. Rattle las verifica automáticamente.",
     "the_catch": "Una prueba no garantiza todo. Rattle asume que la CPU y el kernel de Linux están libres de errores y no cuenta con una auditoría de seguridad.",
     "_en": "5a69076bb15d7504"
-  }
+  },
+  "published_at": "2026-12-29"
 }
