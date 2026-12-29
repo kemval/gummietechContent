@@ -1,0 +1,38 @@
+{
+  "post_type": "term",
+  "domain": "software",
+  "colorway": "orbit",
+  "hook": "Proving code is correct with math, not just trying it out.",
+  "term": "Formal verification",
+  "definition": "Writing a specification and a mathematical proof that code meets it, then having a tool check the proof automatically.",
+  "example": "Anthropic's Rattle language lets developers, or the AI models working for them, write specifications and proofs alongside code. Rattle checks them automatically.",
+  "the_catch": "A proof is not a guarantee of everything. Rattle assumes the CPU and the Linux kernel are free of bugs, and has no security audit.",
+  "example_post": "2026-12-21-anthropic-built-rattle-a-rust-inspired-l",
+  "caption": "Formal verification means proving, with math, that code does what its specification says, and a tool checks the proof. Anthropic says Rattle is meant to show software can stay safe when AI models write most of the code. Would you trust a proof over a test suite?",
+  "keywords": [
+    "formal verification",
+    "Rattle",
+    "proofs"
+  ],
+  "hashtags": [
+    "#programming",
+    "#ai",
+    "#software",
+    "#gummietech"
+  ],
+  "alt_text": "A five-slide glossary carousel defining formal verification: proving with math that code meets its specification, an example from an earlier gummietech post about Anthropic's Rattle language, and the common mistake of treating a proof as a guarantee of everything.",
+  "source_url": "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/",
+  "attribution": "The Decoder",
+  "peer_reviewed": false,
+  "news_report": true,
+  "beat": "software",
+  "es": {
+    "domain": "software",
+    "hook": "Demostrar que el código es correcto con matemáticas, no solo probándolo.",
+    "term": "Verificación formal",
+    "definition": "Escribir una especificación y una prueba matemática que demuestren que el código la cumple, y luego usar una herramienta que verifique la prueba de forma automática.",
+    "example": "El lenguaje Rattle de Anthropic permite a los desarrolladores, o a los modelos de IA que trabajan para ellos, escribir especificaciones y pruebas junto al código. Rattle las verifica automáticamente.",
+    "the_catch": "Una prueba no garantiza todo. Rattle asume que la CPU y el kernel de Linux están libres de errores y no cuenta con una auditoría de seguridad.",
+    "_en": "5a69076bb15d7504"
+  }
+}
