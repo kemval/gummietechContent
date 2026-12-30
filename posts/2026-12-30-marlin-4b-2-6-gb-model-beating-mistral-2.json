@@ -5,7 +5,7 @@
   "hook": "Simeron says its 2.6 GB Marlin-4B beats Devstral Small 2 24B.",
   "hooks": [
     "Simeron says its 2.6 GB Marlin-4B beats Devstral Small 2 24B.",
-    "Simeron says Marlin-4B is 3.6× faster than Qwen3.5‑9B."
+    "Simeron says Marlin-4B decodes 3.6× faster than Qwen3.5-9B, by estimate."
   ],
   "what_happened": "Simeron says Marlin-4B (2.6 GB) averages 66.0% on six exams, above Devstral Small 2 24B's 65.1%, and decodes 114.9 tok/s on an M4 Max.",
   "try_it": "`ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`",
