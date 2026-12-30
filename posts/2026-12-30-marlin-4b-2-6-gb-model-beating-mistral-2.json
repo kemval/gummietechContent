@@ -2,17 +2,16 @@
   "post_type": "run",
   "domain": "language models",
   "colorway": "signal",
-  "hook": "Marlin-4B, a 2.6 GB model, beats larger language models.",
+  "hook": "Simeron says its 2.6 GB Marlin-4B beats Devstral Small 2 24B.",
   "hooks": [
-    "Marlin-4B, a 2.6 GB model, beats larger language models.",
-    "It outperformed 9‑billion‑parameter models while using a quarter of the memory.",
+    "Simeron says its 2.6 GB Marlin-4B beats Devstral Small 2 24B.",
     "Simeron says Marlin-4B is 3.6× faster than Qwen3.5‑9B."
   ],
-  "what_happened": "The Marlin‑4B model, only 2.6 GB, achieved higher scores than larger LLMs while decoding up to 3.6× faster on an Apple M4 Max.",
+  "what_happened": "Simeron says Marlin-4B (2.6 GB) averages 66.0% on six exams, above Devstral Small 2 24B's 65.1%, and decodes 114.9 tok/s on an M4 Max.",
   "try_it": "`ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`",
-  "why_it_matters": "It lets developers run strong language‑model performance on low‑memory devices, enabling faster inference without large GPUs.",
-  "the_catch": "",
-  "caption": "Marlin‑4B, a 2.6 GB language model, outperforms larger models and runs up to 3.6× faster on an Apple M4 Max. Local or cloud?",
+  "why_it_matters": "Simeron says it runs at 115 tok/s on an M4 Max and 60 tok/s on a free Colab T4 GPU.",
+  "the_catch": "Simeron's card says larger models still score higher, such as Qwen3.5-9B at 68.8% and Gemma 4 12B at 78.0%.",
+  "caption": "Simeron says its 2.6 GB Marlin-4B averages 66.0% on six exams, above Devstral Small 2 24B's 65.1%, and decodes 114.9 tok/s on an M4 Max. Larger models still score higher. Local or cloud?",
   "keywords": [
     "LLM",
     "efficiency",
@@ -24,12 +23,21 @@
     "#opensource",
     "#gummietech"
   ],
-  "alt_text": "The carousel explains that the 2.6 GB Marlin‑4B model beats larger language models and runs up to 3.6× faster on an Apple M4 Max.",
+  "alt_text": "The carousel says Simeron reports its 2.6 GB Marlin-4B averages 66.0% on six exams, above Devstral Small 2 24B, and decodes 114.9 tok/s on an M4 Max.",
   "source_url": "https://github.com/simeronAI/marlin",
   "code_url": "https://github.com/simeronAI/marlin",
   "attribution": "Simeron Technologies",
   "peer_reviewed": false,
   "announcement": true,
   "beat": "ai",
-  "picked_because": "Missing this story means not learning about a tiny yet powerful AI model that outperforms much larger ones, a development that could reshape many AI‑powered products used daily."
+  "picked_because": "Missing this story means not learning about a tiny yet powerful AI model that outperforms much larger ones, a development that could reshape many AI‑powered products used daily.",
+  "es": {
+    "domain": "modelos de lenguaje",
+    "hook": "Simeron dice que su Marlin-4B de 2,6 GB supera a Devstral Small 2 24B.",
+    "what_happened": "Simeron afirma que Marlin-4B (2,6 GB) promedia 66,0 % en seis exámenes, por encima del 65,1 % de Devstral Small 2 24B, y decodifica a 114,9 tok/s en un M4 Max.",
+    "try_it": "`ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`",
+    "why_it_matters": "Simeron indica que funciona a 115 tok/s en un M4 Max y a 60 tok/s en una GPU T4 de Colab gratuita.",
+    "the_catch": "La tarjeta de Simeron señala que los modelos más grandes siguen obteniendo mejores puntuaciones, como Qwen3.5-9B con 68,8 % y Gemma 4 12B con 78,0 %.",
+    "_en": "09925bf62ff38d28"
+  }
 }
