@@ -1,0 +1,35 @@
+{
+  "post_type": "run",
+  "domain": "language models",
+  "colorway": "signal",
+  "hook": "Marlin-4B, a 2.6 GB model, beats larger language models.",
+  "hooks": [
+    "Marlin-4B, a 2.6 GB model, beats larger language models.",
+    "It outperformed 9‑billion‑parameter models while using a quarter of the memory.",
+    "Simeron says Marlin-4B is 3.6× faster than Qwen3.5‑9B."
+  ],
+  "what_happened": "The Marlin‑4B model, only 2.6 GB, achieved higher scores than larger LLMs while decoding up to 3.6× faster on an Apple M4 Max.",
+  "try_it": "`ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`",
+  "why_it_matters": "It lets developers run strong language‑model performance on low‑memory devices, enabling faster inference without large GPUs.",
+  "the_catch": "",
+  "caption": "Marlin‑4B, a 2.6 GB language model, outperforms larger models and runs up to 3.6× faster on an Apple M4 Max. Local or cloud?",
+  "keywords": [
+    "LLM",
+    "efficiency",
+    "Marlin"
+  ],
+  "hashtags": [
+    "#llm",
+    "#efficiency",
+    "#opensource",
+    "#gummietech"
+  ],
+  "alt_text": "The carousel explains that the 2.6 GB Marlin‑4B model beats larger language models and runs up to 3.6× faster on an Apple M4 Max.",
+  "source_url": "https://github.com/simeronAI/marlin",
+  "code_url": "https://github.com/simeronAI/marlin",
+  "attribution": "Simeron Technologies",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "picked_because": "Missing this story means not learning about a tiny yet powerful AI model that outperforms much larger ones, a development that could reshape many AI‑powered products used daily."
+}
