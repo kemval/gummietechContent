@@ -76,7 +76,7 @@ jobs:
       # GitHub-side blip) and failed; the re-run uploaded a second
       # "github-pages" and deploy-pages refused the pair ("Multiple
       # artifacts named github-pages"). A fresh dispatch was the only way out.
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
           name: github-pages-${{ github.run_attempt }}
