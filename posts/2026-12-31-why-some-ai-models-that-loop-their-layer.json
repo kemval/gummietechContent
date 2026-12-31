@@ -7,7 +7,7 @@
   "the_intuition": "A looped model reruns the same layers several times, so extra passes should let it chain facts on its own.",
   "mechanism": [
     "Probes find Bob midway, but in a form meant for output, not input. Updating in place leaves only Alice in the memory later words read.",
-    "Marlin runs the first two loops, turns the midway state into a blend of input token embeddings, and rescales it to normal input size.",
+    "Marlin runs the first loops, turns the midway state into a blend of input token embeddings, and rescales it to normal input size.",
     "It places that result right after the start token. In the remaining loops, every prompt token can read Bob and the model answers Paris directly."
   ],
   "why_it_matters": "Simeron says brief fine-tuning lifts unseen synthetic two-hop accuracy from 0% to 95.5–99.6% on four looped models.",
@@ -34,16 +34,16 @@
   "beat": "ai",
   "es": {
     "domain": "modelos de lenguaje",
-    "hook": "Por qué algunos modelos de IA que repiten sus capas fallan en preguntas de dos pasos",
-    "the_question": "Un modelo con bucle sabe que Alice se casó con Bob y que Bob vive en París. Cuando se le pregunta dónde vive el cónyuge de Alice, sin proporcionar un razonamiento paso a paso, el modelo falla.",
+    "hook": "Por qué algunos modelos de IA que hacen bucles en sus capas fallan en preguntas de dos pasos",
+    "the_question": "Un modelo con bucle sabe que Alice está casada con Bob y que Bob vive en París. Cuando le preguntan dónde vive el cónyuge de Alice, sin texto paso a paso, falla.",
     "the_intuition": "Un modelo con bucle vuelve a ejecutar las mismas capas varias veces, por lo que pasadas adicionales deberían permitirle encadenar hechos por sí mismo.",
     "mechanism": [
-      "Las sondas encuentran a Bob a mitad del proceso, pero en una forma destinada a la salida, no a la entrada. Al actualizar in situ, solo Alice permanece en la memoria que luego leen las palabras posteriores.",
-      "Marlin ejecuta los dos primeros bucles, convierte el estado intermedio en una combinación de incrustaciones de tokens de entrada y lo reescala al tamaño normal de entrada.",
-      "Coloca ese resultado justo después del token de inicio. En los bucles restantes, cada token del prompt puede leer a Bob y el modelo responde París directamente."
+      "Las sondas encuentran a Bob a mitad del proceso, pero en una forma destinada a la salida, no a la entrada. Actualizar en el lugar deja solo a Alice en la memoria, de modo que las palabras posteriores solo leen a Alice.",
+      "Marlin ejecuta los primeros bucles, convierte el estado intermedio en una combinación de incrustaciones de tokens de entrada y lo reescala al tamaño normal de entrada.",
+      "Coloca ese resultado justo después del token de inicio. En los bucles restantes, cada token del prompt puede leer a Bob y el modelo responde directamente con París."
     ],
-    "why_it_matters": "Simeron afirma que un breve ajuste fino eleva la precisión sintética de dos saltos, que antes no se había visto, del 0 % al 95,5–99,6 % en cuatro modelos con bucle.",
-    "the_catch": "El artículo indica que los slots fijos se saturan en GSM8K y CRUXEval, y que Phase 2 sobreentrena en 60 cadenas griegas de bajo recurso.",
-    "_en": "c0d78dd68b915852"
+    "why_it_matters": "Simeron afirma que un ajuste fino breve eleva la precisión sintética de dos saltos, no vista antes, del 0 % al 95,5–99,6 % en cuatro modelos con bucle.",
+    "the_catch": "El artículo indica que las ranuras fijas se saturan en GSM8K y CRUXEval, y que la fase 2 sobreentrena en 60 cadenas griegas de recursos limitados.",
+    "_en": "35328934dc8a6b68"
   }
 }
