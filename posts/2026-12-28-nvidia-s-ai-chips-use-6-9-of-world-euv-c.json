@@ -38,5 +38,8 @@
     "the_catch": "Nvidia y sus proveedores publican pocos datos de entrada, por lo que las estimaciones se basan en evidencia indirecta.",
     "_en": "2e315f091ca566c7"
   },
-  "published_at": "2026-12-28"
+  "published_at": "2026-12-28",
+  "metrics": {
+    "asked_at": "2026-12-31"
+  }
 }
