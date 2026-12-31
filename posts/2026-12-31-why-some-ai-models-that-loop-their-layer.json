@@ -1,0 +1,49 @@
+{
+  "post_type": "breakdown",
+  "domain": "language models",
+  "colorway": "signal",
+  "hook": "Why some AI models that loop their layers fail two-step questions.",
+  "the_question": "A looped model knows Alice married Bob and Bob lives in Paris. Asked where Alice's spouse lives, without step-by-step text, it fails.",
+  "the_intuition": "A looped model reruns the same layers several times, so extra passes should let it chain facts on its own.",
+  "mechanism": [
+    "Probes find Bob midway, but in a form meant for output, not input. Updating in place leaves only Alice in the memory later words read.",
+    "Marlin runs the first two loops, turns the midway state into a blend of input token embeddings, and rescales it to normal input size.",
+    "It places that result right after the start token. In the remaining loops, every prompt token can read Bob and the model answers Paris directly."
+  ],
+  "why_it_matters": "Simeron says brief fine-tuning lifts unseen synthetic two-hop accuracy from 0% to 95.5–99.6% on four looped models.",
+  "the_catch": "Simeron's announcement, not a peer-reviewed study. Its paper says fixed slots saturate on GSM8K and CRUXEval; the second phase overfits on 60 low-resource Greek chains.",
+  "caption": "Looped models reuse the same layers several times, yet a paper cited by Simeron says they fail unseen two-hop questions like \"where does Alice's spouse live?\" without step-by-step text. Simeron's Marlin writes the midway answer into the model's memory before the last loops. Simeron says brief fine-tuning lifts accuracy from 0% to 95.5–99.6% on four looped models. Do you prefer a model that shows its steps or answers directly?",
+  "keywords": [
+    "looped language models",
+    "KV memory",
+    "Marlin",
+    "reasoning"
+  ],
+  "hashtags": [
+    "#ai",
+    "#llm",
+    "#machinelearning",
+    "#howitworks",
+    "#gummietech"
+  ],
+  "alt_text": "An eight-slide carousel explaining how Simeron's Marlin gives looped language models a memory: the midway answer is projected into input embeddings, placed after the start token, and read by every prompt token in the remaining loops. Marlin is Simeron's own work and not a peer-reviewed study.",
+  "source_url": "https://github.com/simeronAI/marlin",
+  "attribution": "Simeron Technologies",
+  "peer_reviewed": false,
+  "announcement": true,
+  "beat": "ai",
+  "es": {
+    "domain": "modelos de lenguaje",
+    "hook": "Por qué algunos modelos de IA que hacen bucle en sus capas fallan en preguntas de dos pasos",
+    "the_question": "Un modelo en bucle sabe que Alice está casada con Bob y que Bob vive en París. Al preguntarle dónde vive el cónyuge de Alice, sin razonamiento paso a paso, el modelo falla.",
+    "the_intuition": "Un modelo en bucle vuelve a ejecutar las mismas capas varias veces, de modo que iteraciones adicionales deberían permitirle encadenar hechos por sí mismo.",
+    "mechanism": [
+      "Las sondas encuentran a Bob a mitad del proceso, pero en una forma destinada a la salida, no a la entrada. Al actualizar en el mismo lugar, solo queda Alice en la memoria que luego leen las palabras posteriores.",
+      "Marlin ejecuta los dos primeros bucles, convierte el estado intermedio en una mezcla de embeddings de tokens de entrada y lo reescala al tamaño normal de entrada.",
+      "Lo coloca justo después del token de inicio. En los bucles restantes, cada token del prompt puede leer a Bob y el modelo responde directamente con París."
+    ],
+    "why_it_matters": "Simeron afirma que un ajuste fino breve eleva la precisión sintética de dos saltos, que antes era 0 %, a entre 95,5 % y 99,6 % en cuatro modelos con bucle.",
+    "the_catch": "El anuncio de Simeron no es un estudio revisado por pares. Su artículo indica que las ranuras fijas se saturan en GSM8K y CRUXEval; la segunda fase muestra sobreajuste en 60 cadenas griegas de bajo recurso.",
+    "_en": "519753d689796c53"
+  }
+}
