@@ -43,5 +43,8 @@
     "kicker": "we are aware of the issue. it’s aware of us."
   },
   "sent_at": "2026-12-29",
-  "published_at": "2026-12-29"
+  "published_at": "2026-12-29",
+  "metrics": {
+    "asked_at": "2027-01-01"
+  }
 }

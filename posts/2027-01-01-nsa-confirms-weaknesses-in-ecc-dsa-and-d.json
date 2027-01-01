@@ -39,5 +39,6 @@
     "what_to_do": "Migra a los estándares postcuánticos del NIST; si no puedes, cambia a los algoritmos que todavía aprueban las directrices revisadas del NIST",
     "the_catch": "El bloqueo de Chrome solo afecta a los certificados que se encadenan a una raíz en el Chrome Root Store, no a PKI privadas",
     "_en": "1969f67a1e2c35f2"
-  }
+  },
+  "published_at": "2027-01-01"
 }
