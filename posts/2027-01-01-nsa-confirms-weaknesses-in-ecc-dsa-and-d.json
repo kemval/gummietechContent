@@ -2,17 +2,17 @@
   "post_type": "drop",
   "domain": "cryptography",
   "colorway": "bloom",
-  "hook": "P-256 certificates will be blocked in Chrome starting March 2027.",
+  "hook": "Chrome blocks certificate chains with a P-256 CA key from March 15",
   "hooks": [
-    "P-256 certificates will be blocked in Chrome starting March 2027.",
+    "Chrome blocks certificate chains with a P-256 CA key from March 15",
     "AI labs discovered weaknesses in common encryption algorithms, prompting a security alert.",
     "Google says about 25% of unexpired TLS certificates trusted by Chrome use P-256 keys."
   ],
-  "what_happened": "US agencies warn AI‑lab‑found weaknesses in ECC, DSA and Diffie‑Hellman and urge fast move to post‑quantum crypto; Chrome will block P‑256 certificates from March 15 2027.",
-  "why_it_matters": "It forces organizations to replace vulnerable algorithms with post‑quantum ones or risk losing browser trust for their sites.",
-  "what_to_do": "Switch to NIST‑approved post‑quantum algorithms instead of P‑256 certificates.",
+  "what_happened": "Five US agencies say AI labs found weaknesses in some public-key cryptography, including DSA and P-256 elliptic curves, and urge faster post-quantum migration.",
+  "why_it_matters": "Chrome will block certificate chains with a P-256 CA key from March 15, 2027, so affected sites risk losing Chrome trust.",
+  "what_to_do": "Move to NIST's post-quantum standards; if you can't, switch to algorithms NIST's revised guidelines still approve.",
   "the_catch": "Chrome block only affects certificates chaining to a root in the Chrome Root Store, not private PKIs.",
-  "caption": "US agencies say AI labs uncovered weaknesses in elliptic‑curve, DSA and Diffie‑Hellman encryption, urging a rapid shift to post‑quantum cryptography and noting Chrome will block P‑256 certificates from March 2027. Will you switch now?",
+  "caption": "US agencies say AI labs uncovered weaknesses in elliptic‑curve, DSA and Diffie‑Hellman encryption, urging a rapid shift to post‑quantum cryptography and noting Chrome will block certificate chains with a P-256 CA key from March 2027. Will you switch now?",
   "keywords": [
     "encryption",
     "post‑quantum",
@@ -33,11 +33,11 @@
   "picked_because": "Readers would miss the warning that core encryption methods like ECC and Diffie‑Hellman may become insecure, affecting web traffic, software and remote logins worldwide.",
   "es": {
     "domain": "criptografía",
-    "hook": "Los certificados P‑256 serán bloqueados en Chrome a partir de marzo de 2027.",
-    "what_happened": "Agencias de EE. UU. advierten que laboratorios de IA detectaron vulnerabilidades en ECC, DSA y Diffie‑Hellman, e instan a una transición rápida a la criptografía post‑cuántica; Chrome bloqueará los certificados P‑256 a partir del 15 de marzo de 2027.",
-    "why_it_matters": "Obliga a las organizaciones a reemplazar los algoritmos vulnerables por algoritmos post‑cuánticos o arriesgarse a perder la confianza del navegador en sus sitios.",
-    "what_to_do": "Cámbiate a algoritmos post‑cuánticos aprobados por NIST en lugar de los certificados P‑256.",
-    "the_catch": "El bloqueo de Chrome solo afecta a los certificados que encadenan a una autoridad raíz en el Chrome Root Store, no a PKI privadas.",
-    "_en": "c7ef6ac65aa8a8a8"
+    "hook": "Chrome bloqueará cadenas de certificados con una clave CA P‑256 a partir del 15 de marzo",
+    "what_happened": "Cinco agencias estadounidenses afirman que laboratorios de IA descubrieron vulnerabilidades en cierta criptografía de clave pública, incluidos DSA y curvas elípticas P‑256, y piden una migración postcuántica más rápida",
+    "why_it_matters": "Chrome bloqueará a partir del 15 de marzo de 2027 las cadenas de certificados con una clave CA P‑256, por lo que los sitios afectados corren el riesgo de perder la confianza de Chrome",
+    "what_to_do": "Migra a los estándares postcuánticos del NIST; si no puedes, cambia a los algoritmos que aún están aprobados por las directrices revisadas del NIST",
+    "the_catch": "El bloqueo de Chrome solo afecta a los certificados que encadenan a una raíz en el Chrome Root Store, no a las PKI privadas",
+    "_en": "871f4549569700ff"
   }
 }
