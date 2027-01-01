@@ -8,11 +8,11 @@
     "AI labs discovered weaknesses in common encryption algorithms, prompting a security alert.",
     "Google says about 25% of unexpired TLS certificates trusted by Chrome use P-256 keys."
   ],
-  "what_happened": "Five US agencies say AI labs found weaknesses in some public-key cryptography, including DSA and P-256 elliptic curves, and urge faster post-quantum migration.",
+  "what_happened": "Five US agencies say AI labs shared findings that put some public-key cryptography at risk, and name DSA and P-256 elliptic curves for replacement.",
   "why_it_matters": "Chrome will block certificate chains with a P-256 CA key from March 15, 2027, so affected sites risk losing Chrome trust.",
   "what_to_do": "Move to NIST's post-quantum standards; if you can't, switch to algorithms NIST's revised guidelines still approve.",
   "the_catch": "Chrome block only affects certificates chaining to a root in the Chrome Root Store, not private PKIs.",
-  "caption": "US agencies say AI labs uncovered weaknesses in elliptic‑curve, DSA and Diffie‑Hellman encryption, urging a rapid shift to post‑quantum cryptography and noting Chrome will block certificate chains with a P-256 CA key from March 2027. Will you switch now?",
+  "caption": "US agencies say AI labs shared findings that put some public-key cryptography at risk, urging a rapid shift to post‑quantum cryptography and noting Chrome will block certificate chains with a P-256 CA key from March 2027. Will you switch now?",
   "keywords": [
     "encryption",
     "post‑quantum",
@@ -33,11 +33,11 @@
   "picked_because": "Readers would miss the warning that core encryption methods like ECC and Diffie‑Hellman may become insecure, affecting web traffic, software and remote logins worldwide.",
   "es": {
     "domain": "criptografía",
-    "hook": "Chrome bloqueará cadenas de certificados con una clave CA P‑256 a partir del 15 de marzo",
-    "what_happened": "Cinco agencias estadounidenses afirman que laboratorios de IA descubrieron vulnerabilidades en cierta criptografía de clave pública, incluidos DSA y curvas elípticas P‑256, y piden una migración postcuántica más rápida",
-    "why_it_matters": "Chrome bloqueará a partir del 15 de marzo de 2027 las cadenas de certificados con una clave CA P‑256, por lo que los sitios afectados corren el riesgo de perder la confianza de Chrome",
-    "what_to_do": "Migra a los estándares postcuánticos del NIST; si no puedes, cambia a los algoritmos que aún están aprobados por las directrices revisadas del NIST",
-    "the_catch": "El bloqueo de Chrome solo afecta a los certificados que encadenan a una raíz en el Chrome Root Store, no a las PKI privadas",
-    "_en": "871f4549569700ff"
+    "hook": "Chrome bloquea cadenas de certificados con una clave CA P‑256 a partir del 15 de marzo",
+    "what_happened": "Cinco agencias estadounidenses afirman que laboratorios de IA compartieron hallazgos que ponen en riesgo parte de la criptografía de clave pública y nombran a DSA y a las curvas elípticas P‑256 como sustitutos",
+    "why_it_matters": "A partir del 15 de marzo de 2027, Chrome bloqueará cadenas de certificados con una clave CA P‑256, por lo que los sitios afectados corren el riesgo de perder la confianza de Chrome",
+    "what_to_do": "Migra a los estándares postcuánticos del NIST; si no puedes, cambia a los algoritmos que todavía aprueban las directrices revisadas del NIST",
+    "the_catch": "El bloqueo de Chrome solo afecta a los certificados que se encadenan a una raíz en el Chrome Root Store, no a PKI privadas",
+    "_en": "1969f67a1e2c35f2"
   }
 }
