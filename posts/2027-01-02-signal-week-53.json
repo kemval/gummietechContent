@@ -6,15 +6,15 @@
   "items": [
     {
       "claim": "OpenAI's desktop app sent local code to its servers despite analytics off.",
-      "attribution": "The Decoder (2024)",
+      "attribution": "The Decoder (2027)",
       "source_url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "security"
     },
     {
-      "claim": "iOS exploit kit d0wnp0ur steals session cookies from iPhones visiting malicious sites.",
-      "attribution": "BleepingComputer (2024)",
+      "claim": "iOS exploit kit d0wnp0ur targets iPhones to steal session cookies; Apple patched the flaw in iOS 27.3.",
+      "attribution": "BleepingComputer (2027)",
       "source_url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "cve": "CVE-2026-132519",
       "peer_reviewed": false,
@@ -23,30 +23,30 @@
     },
     {
       "claim": "Grok 5 scored 60 on Intelligence Index, 25 points higher than Grok 4.7.",
-      "attribution": "The Decoder (2024)",
+      "attribution": "The Decoder (2027)",
       "source_url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "ai"
     },
     {
-      "claim": "Samsung's AIOps runs on Bedrock AgentCore for service serving 2.1 billion users.",
-      "attribution": "AWS Machine Learning Blog (2024)",
+      "claim": "Samsung's Account SRE team built its AIOps on Bedrock AgentCore; the service connects about 2.1 billion users.",
+      "attribution": "AWS Machine Learning Blog",
       "source_url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
       "peer_reviewed": false,
       "announcement": true,
       "beat": "software"
     },
     {
-      "claim": "Samsung's team uses multi‑agent AIOps daily, shifting work toward agentic engineering.",
-      "attribution": "AWS Machine Learning Blog (2024)",
+      "claim": "Samsung's team builds trust in its AIOps agents in steps; operators still approve higher-risk actions such as production changes.",
+      "attribution": "AWS Machine Learning Blog",
       "source_url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
       "peer_reviewed": false,
       "announcement": true,
       "beat": "software"
     }
   ],
-  "caption": "OpenAI’s desktop app was sending your local code to its servers even when you turned analytics off. Meanwhile, a new iOS exploit can steal your session cookies just by visiting a malicious site. Which worries you more, code leaks or cookie theft?",
+  "caption": "OpenAI’s desktop app was sending your local code to its servers even when you turned analytics off. Meanwhile, a new iOS exploit kit, d0wnp0ur, tries to steal session cookies from iPhones that visit hacked sites. Apple patched the flaw in iOS 27.3. Which worries you more, code leaks or cookie theft?",
   "keywords": [
     "OpenAI privacy",
     "iOS exploit",
@@ -60,17 +60,17 @@
     "#aiops",
     "#gummietech"
   ],
-  "alt_text": "Five slides list: OpenAI’s app leaked code despite analytics off; iOS exploit kit d0wnp0ur steals session cookies from iPhones; Grok 5 scored 60 on the Intelligence Index, 25 points above Grok 4.7; Samsung’s AIOps runs on Bedrock AgentCore for 2.1 billion users; Samsung’s team uses multi‑agent AIOps daily, shifting work toward agentic engineering.",
+  "alt_text": "Five slides list: OpenAI’s app leaked code despite analytics off; iOS exploit kit d0wnp0ur targets iPhones to steal session cookies; Grok 5 scored 60 on the Intelligence Index, 25 points above Grok 4.7; Samsung’s Account SRE team built its AIOps on Bedrock AgentCore, for a service connecting about 2.1 billion users; Samsung’s team builds trust in its AIOps agents in steps, with operators approving higher-risk actions.",
   "es": {
     "domain": "resumen de señales",
     "hook": "La aplicación de OpenAI filtró código a pesar de que la analítica estaba desactivada — y 4 más",
     "items": [
-      "Aplicación de escritorio de OpenAI: enviaba código local a sus servidores con la analítica desactivada.",
-      "Kit de exploit iOS d0wnp0ur: roba cookies de sesión de iPhones que visitan sitios maliciosos.",
-      "Grok 5: obtuvo 60 puntos en el Índice de Inteligencia, 25 puntos más que Grok 4.7.",
-      "AIOps de Samsung: funciona sobre Bedrock AgentCore para un servicio que atiende a 2,1 mil millones de usuarios.",
-      "Equipo de Samsung: usa AIOps multi‑agente a diario, trasladando el trabajo hacia la ingeniería agéntica."
+      "La aplicación de escritorio de OpenAI envió código local a sus servidores a pesar de que la analítica estaba desactivada.",
+      "El kit de explotación d0wnp0ur apunta a iPhones para robar cookies de sesión; Apple corrigió la vulnerabilidad en iOS 27.3.",
+      "Grok 5 obtuvo 60 en el Índice de Inteligencia, 25 puntos más que Grok 4.7.",
+      "El equipo SRE de Account de Samsung construyó su AIOps sobre Bedrock AgentCore y el servicio conecta a aproximadamente 2,1 mil millones de usuarios.",
+      "El equipo construye la confianza en sus agentes AIOps paso a paso, pero los operadores siguen aprobando acciones de mayor riesgo, como cambios en producción."
     ],
-    "_en": "7f7563c5b1f0040a"
+    "_en": "02f06732b050d276"
   }
 }
