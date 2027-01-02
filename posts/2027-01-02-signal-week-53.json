@@ -2,19 +2,19 @@
   "post_type": "signal",
   "domain": "Privacy & AI",
   "colorway": "signal",
-  "hook": "Your browser must add a privacy opt‑out switch — plus 4 more",
+  "hook": "California makes browsers add a privacy opt-out switch, plus 4 more",
   "items": [
     {
-      "claim": "California law mandates browsers to add a built‑in privacy opt‑out switch",
-      "attribution": "Engadget Cybersecurity (2024)",
+      "claim": "California law requires browsers to include an opt-out signal setting, but users must still turn it on themselves",
+      "attribution": "Engadget (2026)",
       "source_url": "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "security"
     },
     {
-      "claim": "Anthropic says it thwarted cyberattacks targeting its Gemini AI models",
-      "attribution": "BleepingComputer (2024)",
+      "claim": "Anthropic says attacks on it failed, as hackers breached Google and stole Gemini model code",
+      "attribution": "BleepingComputer (2026)",
       "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
       "peer_reviewed": false,
       "news_report": true,
@@ -29,8 +29,8 @@
       "beat": "software"
     },
     {
-      "claim": "SeedWorld lets users generate interactive 4D worlds with physics and sound",
-      "attribution": "The Decoder (2024)",
+      "claim": "ByteDance says its SeedWorld preview generates interactive 4D worlds with physics and sound, but only for invited partners so far",
+      "attribution": "The Decoder (2026)",
       "source_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
       "peer_reviewed": false,
       "news_report": true,
@@ -38,7 +38,7 @@
     },
     {
       "claim": "Anthropic disclosed a second Claude leak exposing chat titles and URLs",
-      "attribution": "The Decoder (2024)",
+      "attribution": "The Decoder (2027)",
       "source_url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
       "peer_reviewed": false,
       "news_report": true,
@@ -59,17 +59,17 @@
     "#hardware",
     "#gummietech"
   ],
-  "alt_text": "The carousel shows five slides: browsers must add a privacy opt‑out switch; Anthropic thwarted cyberattacks on its Gemini AI; a 4.26‑inch e‑paper keyboard saves notes to SD; SeedWorld creates interactive 4D worlds with physics and sound; and a second Claude leak exposed chat titles and URLs.",
+  "alt_text": "The carousel shows five slides: California requires browsers to include a privacy opt-out setting; Anthropic says attacks on it failed as Google's Gemini code was stolen; a 4.26‑inch e‑paper keyboard saves notes to SD; SeedWorld creates interactive 4D worlds with physics and sound; and a second Claude leak exposed chat titles and URLs.",
   "es": {
     "domain": "privacidad e IA",
-    "hook": "Tu navegador debe agregar un interruptor de exclusión de privacidad — y 4 más",
+    "hook": "California obliga a los navegadores a añadir un interruptor de exclusión de privacidad, y cuatro más",
     "items": [
-      "Ley de California: obliga a los navegadores a añadir un interruptor de exclusión de privacidad incorporado",
-      "Anthropic: afirma que frustró ciberataques dirigidos a sus modelos de IA Gemini",
-      "Teclado de papel electrónico de 4,26 pulgadas: un teclado de papel electrónico de 4,26 pulgadas con ESP32‑S3 puede guardar notas en una tarjeta SD",
-      "SeedWorld: permite a los usuarios generar mundos interactivos en 4D con física y sonido",
-      "Segunda filtración de Claude: Anthropic reveló una segunda filtración de Claude que expone los títulos de los chats y sus URL"
+      "Ley de California: La ley de California exige que los navegadores incluyan una configuración de señal de exclusión, pero los usuarios aún deben activarla manualmente",
+      "Anthropic: Anthropic afirma que los ataques contra ella fallaron, ya que hackers vulneraron a Google y robaron el código del modelo Gemini",
+      "Teclado e‑paper: Un teclado de papel electrónico de 4,26 pulgadas con ESP32‑S3 puede guardar notas en una tarjeta SD",
+      "SeedWorld: ByteDance indica que la vista previa de SeedWorld genera mundos 4D interactivos con física y sonido, pero solo para socios invitados hasta ahora",
+      "Segunda filtración de Claude: Anthropic reveló una segunda filtración de Claude que expone títulos de chats y URLs"
     ],
-    "_en": "b06f113492d02bb8"
+    "_en": "4cb8f33246121379"
   }
 }
