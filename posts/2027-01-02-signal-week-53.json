@@ -1,76 +1,75 @@
 {
   "post_type": "signal",
-  "domain": "Signal Roundup",
-  "colorway": "orbit",
-  "hook": "OpenAI’s app leaked code despite analytics off — plus 4 more",
+  "domain": "Privacy & AI",
+  "colorway": "signal",
+  "hook": "Your browser must add a privacy opt‑out switch — plus 4 more",
   "items": [
     {
-      "claim": "OpenAI's desktop app sent local code to its servers despite analytics off.",
-      "attribution": "The Decoder (2027)",
-      "source_url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+      "claim": "California law mandates browsers to add a built‑in privacy opt‑out switch",
+      "attribution": "Engadget Cybersecurity (2024)",
+      "source_url": "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "security"
     },
     {
-      "claim": "iOS exploit kit d0wnp0ur targets iPhones to steal session cookies; Apple patched the flaw in iOS 27.3.",
-      "attribution": "BleepingComputer (2027)",
-      "source_url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
-      "cve": "CVE-2026-132519",
+      "claim": "Anthropic says it thwarted cyberattacks targeting its Gemini AI models",
+      "attribution": "BleepingComputer (2024)",
+      "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "security"
     },
     {
-      "claim": "Grok 5 scored 60 on Intelligence Index, 25 points higher than Grok 4.7.",
-      "attribution": "The Decoder (2027)",
-      "source_url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+      "claim": "A 4.26‑inch e‑paper keyboard with ESP32‑S3 can save notes to SD",
+      "attribution": "Hackaday (2026)",
+      "source_url": "https://hackaday.com/2026/12/31/diy-e-paper-clamshell-typer/",
+      "peer_reviewed": false,
+      "news_report": true,
+      "beat": "software"
+    },
+    {
+      "claim": "SeedWorld lets users generate interactive 4D worlds with physics and sound",
+      "attribution": "The Decoder (2024)",
+      "source_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
       "peer_reviewed": false,
       "news_report": true,
       "beat": "ai"
     },
     {
-      "claim": "Samsung's Account SRE team built its AIOps on Bedrock AgentCore; the service connects about 2.1 billion users.",
-      "attribution": "AWS Machine Learning Blog",
-      "source_url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "claim": "Anthropic disclosed a second Claude leak exposing chat titles and URLs",
+      "attribution": "The Decoder (2024)",
+      "source_url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
       "peer_reviewed": false,
-      "announcement": true,
-      "beat": "software"
-    },
-    {
-      "claim": "Samsung's team builds trust in its AIOps agents in steps; operators still approve higher-risk actions such as production changes.",
-      "attribution": "AWS Machine Learning Blog",
-      "source_url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
-      "peer_reviewed": false,
-      "announcement": true,
-      "beat": "software"
+      "news_report": true,
+      "beat": "security"
     }
   ],
-  "caption": "OpenAI’s desktop app was sending your local code to its servers even when you turned analytics off. Meanwhile, a new iOS exploit kit, d0wnp0ur, tries to steal session cookies from iPhones that visit hacked sites. Apple patched the flaw in iOS 27.3. Which worries you more, code leaks or cookie theft?",
+  "caption": "California is forcing browsers to give you a built‑in privacy opt‑out. At the same time, Anthropic fended off attacks and new hardware lets you type on e‑paper. Which feature would you try first, the privacy switch or the e‑paper keyboard?",
   "keywords": [
-    "OpenAI privacy",
-    "iOS exploit",
-    "Grok 5",
-    "Bedrock AgentCore",
-    "AIOps"
+    "browser privacy",
+    "opt out switch",
+    "Anthropic security",
+    "e‑paper keyboard",
+    "SeedWorld"
   ],
   "hashtags": [
     "#privacy",
-    "#iossecurity",
-    "#aiops",
+    "#ai",
+    "#hardware",
     "#gummietech"
   ],
-  "alt_text": "Five slides list: OpenAI’s app leaked code despite analytics off; iOS exploit kit d0wnp0ur targets iPhones to steal session cookies; Grok 5 scored 60 on the Intelligence Index, 25 points above Grok 4.7; Samsung’s Account SRE team built its AIOps on Bedrock AgentCore, for a service connecting about 2.1 billion users; Samsung’s team builds trust in its AIOps agents in steps, with operators approving higher-risk actions.",
+  "alt_text": "The carousel shows five slides: browsers must add a privacy opt‑out switch; Anthropic thwarted cyberattacks on its Gemini AI; a 4.26‑inch e‑paper keyboard saves notes to SD; SeedWorld creates interactive 4D worlds with physics and sound; and a second Claude leak exposed chat titles and URLs.",
   "es": {
-    "domain": "resumen de señales",
-    "hook": "La aplicación de OpenAI filtró código a pesar de que la analítica estaba desactivada — y 4 más",
+    "domain": "privacidad e IA",
+    "hook": "Tu navegador debe agregar un interruptor de exclusión de privacidad — y 4 más",
     "items": [
-      "La aplicación de escritorio de OpenAI envió código local a sus servidores a pesar de que la analítica estaba desactivada.",
-      "El kit de explotación d0wnp0ur apunta a iPhones para robar cookies de sesión; Apple corrigió la vulnerabilidad en iOS 27.3.",
-      "Grok 5 obtuvo 60 en el Índice de Inteligencia, 25 puntos más que Grok 4.7.",
-      "El equipo SRE de Account de Samsung construyó su AIOps sobre Bedrock AgentCore y el servicio conecta a aproximadamente 2,1 mil millones de usuarios.",
-      "El equipo construye la confianza en sus agentes AIOps paso a paso, pero los operadores siguen aprobando acciones de mayor riesgo, como cambios en producción."
+      "Ley de California: obliga a los navegadores a añadir un interruptor de exclusión de privacidad incorporado",
+      "Anthropic: afirma que frustró ciberataques dirigidos a sus modelos de IA Gemini",
+      "Teclado de papel electrónico de 4,26 pulgadas: un teclado de papel electrónico de 4,26 pulgadas con ESP32‑S3 puede guardar notas en una tarjeta SD",
+      "SeedWorld: permite a los usuarios generar mundos interactivos en 4D con física y sonido",
+      "Segunda filtración de Claude: Anthropic reveló una segunda filtración de Claude que expone los títulos de los chats y sus URL"
     ],
-    "_en": "02f06732b050d276"
+    "_en": "b06f113492d02bb8"
   }
 }
