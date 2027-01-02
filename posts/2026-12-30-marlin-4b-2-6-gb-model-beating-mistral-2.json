@@ -40,5 +40,8 @@
     "the_catch": "La tarjeta de Simeron señala que los modelos más grandes siguen obteniendo mejores puntuaciones, como Qwen3.5-9B con 68,8 % y Gemma 4 12B con 78,0 %.",
     "_en": "09925bf62ff38d28"
   },
-  "published_at": "2026-12-30"
+  "published_at": "2026-12-30",
+  "metrics": {
+    "asked_at": "2027-01-02"
+  }
 }
